@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.1.0] - 2026-12-03
+
+### Added
+- `templates/PricingColumns.tsx`: 4-column hairline-divided pricing table with interactive `#5e6ad2` `Billed yearly` pill toggle and `tabular-nums` alignment.
+- `templates/CustomerEditorialGrid.tsx`: Filterable 3-column `16:9` monochrome/accent case-study grid with `.ln-arrow-cta` chevron motion.
+- Observed empirical tokens (`--ln-silver`, `--ln-surface-pill`, `--ln-inset-hairline`, `--ln-shadow-tight`, `--ln-radial-stage`, `--ease-snap`, `--ease-expo`) and `.ln-silver-text` / `.ln-stage-glow` / `.ln-arrow-cta` utilities.
+
+### Improved
+- `templates/WorkspaceShell.tsx` & `templates/CommandPalette.tsx`: Replaced hardcoded dark-only hexes with CSS variables (`var(--card)`, `var(--surface)`, `var(--popover)`, `var(--muted)`, `var(--border)`, `var(--foreground)`) for full Light & Dark mode parity, and upgraded the workspace badge to `@phosphor-icons/react` `Cube`.
+- `tokens.css`: Removed sluggish `blur(8px)` from `.ln-reveal` in favor of crisp compositor-only `420ms` translate + opacity settle.
+
 ## [2.0.0] - 2026-12-03
 
 ### Added

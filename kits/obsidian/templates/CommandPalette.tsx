@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MagnifyingGlass as Search, Plus, Tray as Inbox, Stack as Layers, CheckCircle as CheckCircle2, TerminalWindow as Terminal } from "@phosphor-icons/react";
+import {
+  CheckCircle as CheckCircle2,
+  MagnifyingGlass as Search,
+  Plus,
+  Stack as Layers,
+  TerminalWindow as Terminal,
+  Tray as Inbox,
+} from "@phosphor-icons/react";
 
 export interface CommandItem {
   id: string;
@@ -80,25 +87,25 @@ export function CommandPalette({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[540px] overflow-hidden rounded-[8px] border border-white/15 bg-[#141516] text-[#f7f8f8] shadow-2xl"
+        className="w-full max-w-[540px] overflow-hidden rounded-[8px] border border-[var(--border,rgba(255,255,255,0.14))] bg-[var(--popover,#141516)] text-[var(--popover-foreground,#f7f8f8)] shadow-2xl"
       >
-        <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-3.5 py-2.5">
-          <Search className="h-4 w-4 text-[#8a8f98]" />
+        <div className="flex items-center gap-2.5 border-b border-[var(--border,rgba(255,255,255,0.08))] px-3.5 py-2.5">
+          <Search className="h-4 w-4 text-[var(--muted-foreground,#8a8f98)]" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a command or search issues..."
-            className="w-full bg-transparent text-[13px] text-[#f7f8f8] placeholder-[#62666d] outline-none"
+            className="w-full bg-transparent text-[13px] text-[var(--foreground,#f7f8f8)] placeholder-[var(--muted-foreground,#8a8f98)] outline-none"
           />
-          <kbd className="rounded bg-[#222326] px-1.5 py-0.5 font-mono text-[10px] text-[#8a8f98]">
+          <kbd className="rounded bg-[var(--muted,#191a1b)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--muted-foreground,#8a8f98)]">
             ESC
           </kbd>
         </div>
 
         <div className="max-h-[300px] overflow-y-auto p-1.5">
           {filtered.length === 0 ? (
-            <div className="px-3 py-6 text-center text-xs text-[#8a8f98]">
+            <div className="px-3 py-6 text-center text-xs text-[var(--muted-foreground,#8a8f98)]">
               No matching commands.
             </div>
           ) : (
@@ -115,15 +122,17 @@ export function CommandPalette({
                     onClose();
                   }}
                   className={`flex w-full items-center justify-between rounded-[5px] px-2.5 py-2 text-left text-[13px] transition-colors cursor-pointer ${
-                    isSelected ? "bg-[#5e6ad2]/20 text-white" : "text-[#c9cdd4] hover:bg-[#191a1b]"
+                    isSelected
+                      ? "bg-[var(--accent,#5e6ad2)]/20 text-[var(--foreground,#f7f8f8)]"
+                      : "text-[var(--muted-foreground,#8a8f98)] hover:bg-[var(--muted,#191a1b)] hover:text-[var(--foreground,#f7f8f8)]"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
-                    <Icon className="h-3.5 w-3.5 text-[#8a8f98]" />
+                    <Icon className="h-3.5 w-3.5 text-[var(--muted-foreground,#8a8f98)]" />
                     <span className="font-medium">{item.label}</span>
                   </span>
                   {item.shortcut && (
-                    <kbd className="rounded border border-white/10 bg-[#191a1b] px-1.5 py-0.5 font-mono text-[10px] text-[#8a8f98]">
+                    <kbd className="rounded border border-[var(--border,rgba(255,255,255,0.08))] bg-[var(--muted,#191a1b)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--muted-foreground,#8a8f98)]">
                       {item.shortcut}
                     </kbd>
                   )}

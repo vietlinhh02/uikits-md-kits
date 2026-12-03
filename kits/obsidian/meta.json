@@ -1,7 +1,7 @@
 {
   "id": "obsidian",
   "name": "Obsidian \u2014 Precision Workspace",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "saas-workspace",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "react-dom",
     "@phosphor-icons/react"
   ],
-  "tagline": "Dark obsidian workspace system built for fast issue tracking and keyboard flows.",
+  "tagline": "Dark obsidian workspace system with hairline pricing columns, editorial case grids, and keyboard flows.",
   "supports": [
     "landing",
     "saas-app",
@@ -44,11 +44,11 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables blur & spring transforms",
+    "reducedMotion": "prefers-reduced-motion: reduce disables reveals and arrow slides",
     "keyboardNav": "Cmd/Ctrl+K opens command palette, J/K navigates rows, Esc closes panels, focus-visible indigo rings"
   },
   "motionProfile": [
-    "spring-micro-shift",
+    "arrow-chevron-slide",
     "cmdk-scale-in",
     "surface-ladder-hover",
     "staggered-list-reveal",
@@ -63,7 +63,6 @@
   "keywords": [
     "obsidian",
     "dark",
-    "obsidian",
     "saas",
     "workspace",
     "issue",
@@ -103,6 +102,8 @@
     "templates/ScrollReveal.tsx",
     "templates/CommandPalette.tsx",
     "templates/WorkspaceShell.tsx",
+    "templates/PricingColumns.tsx",
+    "templates/CustomerEditorialGrid.tsx",
     "templates/IssueBadge.tsx",
     "templates/Sparkline.tsx"
   ],

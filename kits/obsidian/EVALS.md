@@ -1,4 +1,4 @@
-# EVALS.md — Obsidian Precision Acceptance Suite (v2.0.0)
+# EVALS.md — Obsidian Precision Acceptance Suite (v2.1.0)
 
 1. **Landing**: Obsidian hero with hairline surface ladder (`#08090a` -> `#0f1011`), `<ScrollReveal>` (0 stuck `opacity: 0`), and `<IssueBadge>`.
 2. **Workspace**: `<WorkspaceShell>`, `<CommandPalette>` (`⌘K` + `Esc`), KPI cards with `<Sparkline>`, and issue queue with Loading/Empty/Error states.
