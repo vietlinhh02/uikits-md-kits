@@ -1,36 +1,46 @@
-# MOTION.md — Folio — Block Workspace Motion Primitives (v2.0.0)
+# MOTION.md — Folio — Block Workspace Motion Primitives (v2.1.0)
 
-## 1. Signature Motion: Slash Menu Pop & Block Settle
+Every interactive transition stays strictly GPU-composited (`transform`, `opacity`) so editing, slash filtering, and table scrolling stay locked at 60fps without `filter: blur()` paints.
 
-- **Primary Curve**: `cubic-bezier(0.22, 1, 0.36, 1)` (fast deceleration, zero overshoot).
-- **Duration Budget**:
-  - Micro-interactions (hover, toggle, badge): `150ms`–`200ms`
-  - Overlay & Command Palette entrance: `220ms`
-  - Scroll & Stagger Reveals: `420ms`–`520ms` with `65ms`–`75ms` stagger step
+---
+
+## 1. Signature Motion Curves & Timing Budgets
+
+| Primitive | Curve (`cubic-bezier`) | Duration | Usage |
+| :--- | :--- | :--- | :--- |
+| **Slash Pop-In (`--ease-spring`)** | `cubic-bezier(0.175, 0.885, 0.32, 1.275)` | `180ms` | `/` slash command menu, database status pills, AI suggestion chips |
+| **Brain / Card Pop (`--ease-pop`)** | `cubic-bezier(0.3, 1.6, 0.5, 1)` | `220ms` | Quick-action sparkle feedback and toast badges |
+| **Snappy Hover (`--ease-snappy`)** | `cubic-bezier(0.2, 0.8, 0.2, 1)` | `150ms`–`200ms` | `.fl-arrow-cta` `+3px` chevron slide & toolbar tab transitions |
+| **Sidebar / Drawer (`--ease-drawer`)** | `cubic-bezier(0.76, 0, 0.24, 1)` | `260ms` | Collapsible workspace sidebar & mobile drawer entrance |
+| **Block Scroll Reveal (`--ease-out`)** | `cubic-bezier(0.22, 1, 0.36, 1)` | `420ms` | `<ScrollReveal delayMs={65 * index}>` vertical settle |
+
+---
 
 ## 2. CSS Keyframes (`tokens.css`)
 
 ```css
-@keyframes flFadeRise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes flPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-@keyframes flSweep {
+@keyframes flShimmer {
   0% { transform: translateX(-100%); opacity: 0; }
-  35% { opacity: 0.9; }
+  35% { opacity: 0.85; }
   100% { transform: translateX(100%); opacity: 0; }
 }
 ```
 
-## 3. Reduced Motion Mandate
+---
 
-Always wrap animations and `<ScrollReveal />` transitions in:
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+## 3. Reduced Motion & No-JS Fallback
+
+Always preserve `@media (prefers-reduced-motion: reduce)` and `@media (scripting: none)` rules in `tokens.css`:
+- `ScrollReveal.tsx` checks `window.matchMedia("(prefers-reduced-motion: reduce)").matches` and immediately marks blocks visible (`opacity: 1; transform: none`).
+- Never gate critical reading content behind infinite opacity `0` states if `IntersectionObserver` is unavailable.

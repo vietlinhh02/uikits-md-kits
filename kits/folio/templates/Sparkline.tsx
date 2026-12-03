@@ -1,16 +1,49 @@
-"use client";
+export interface SparklineProps {
+  data: number[];
+  label?: string;
+  height?: number;
+}
 
-export function Sparkline({ data, stroke = "currentColor" }: { data: number[]; stroke?: string }) {
-  const max = Math.max(...data, 1);
-  const min = Math.min(...data, 0);
-  const pts = data.map((v, i) => {
-    const x = (i / Math.max(data.length - 1, 1)) * 120;
-    const y = 28 - ((v - min) / Math.max(max - min, 1)) * 24;
-    return `${x},${y}`;
-  }).join(" ");
+/**
+ * Folio SVG sparkline with soft translucent blue area fill and tabular caption accessibility.
+ */
+export function Sparkline({
+  data,
+  label = "Workspace editing velocity",
+  height = 36,
+}: SparklineProps) {
+  if (data.length < 2) return null;
+  const w = 160;
+  const h = height;
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const span = max - min || 1;
+
+  const points = data.map((v, i) => {
+    const x = (i / (data.length - 1)) * w;
+    const y = h - 4 - ((v - min) / span) * (h - 8);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+
+  const areaPoints = `0,${h} ${points.join(" ")} ${w},${h}`;
+
   return (
-    <svg viewBox="0 0 120 32" className="h-8 w-28 overflow-visible" role="img" aria-label="Trend sparkline">
-      <polyline fill="none" stroke={stroke} strokeWidth="1.75" points={pts} />
+    <svg
+      viewBox={`0 0 ${w} ${h}`}
+      role="img"
+      aria-label={label}
+      className="w-full overflow-visible"
+      style={{ height }}
+    >
+      <polygon points={areaPoints} fill="var(--chart-1, #2383e2)" fillOpacity="0.14" />
+      <polyline
+        fill="none"
+        stroke="var(--chart-1, #2383e2)"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points={points.join(" ")}
+      />
     </svg>
   );
 }

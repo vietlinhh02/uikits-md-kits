@@ -1,7 +1,7 @@
 {
   "id": "folio",
   "name": "Folio \u2014 Block Workspace",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "productivity-docs",
   "license": "MIT",
@@ -97,6 +97,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/BlockWorkspaceShell.tsx",
+    "templates/BlockSlashEditor.tsx",
+    "templates/DatabaseRollupView.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",

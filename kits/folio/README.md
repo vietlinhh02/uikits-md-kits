@@ -1,4 +1,4 @@
-# Folio — Block Workspace (`uikit-folio` v2.0.0)
+# Folio — Block Workspace (`uikit-folio` v2.1.0)
 
 Warm paper block-based workspace and knowledge base inspired by collaborative document studios.
 
