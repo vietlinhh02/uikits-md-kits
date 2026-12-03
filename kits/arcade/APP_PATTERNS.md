@@ -1,23 +1,17 @@
-# APP_PATTERNS.md — Arcade — Creator Commerce Application Patterns (v2.0.0)
+# APP_PATTERNS.md — Arcade — Creator Commerce Application Patterns (v2.1.0)
 
-## 1. AppShell & Navigation
-- Use `templates/CreatorStoreShell.tsx` for authenticated workspaces and consoles.
-- Include a sticky top bar (`h-14`), collapsible mobile drawer (`List` / `X` from `@phosphor-icons/react`), and `⌘K` search trigger.
+## 1. Creator Store Shell (`templates/CreatorStoreShell.tsx`)
+- Token-driven Light (`#ffffff`/`#f4f4f0`) ↔ Dark (`#141413`/`#1f1f1d`) parity with black ink enforced over pink/yellow accent controls.
+- Active tabs carry `aria-current="page"`; mobile drawer uses `role="dialog"`, `aria-modal="true"`, and `Esc` dismissal.
 
-## 2. Command Palette (`⌘K`)
-- `templates/CommandPalette.tsx` supports instant fuzzy filtering, `Esc` dismissal, and keyboard selection.
+## 2. Interactive Storefront Grid (`templates/BrutalistProductCard.tsx`)
+- Top filter bar pairs rounded category pills (`All`, `Icons`, `Templates`, `Audio`), live text search, and a `#ffc900` Shopping Bag counter badge.
+- Empty search results render a dashed `#f4f4f0` card with one-click `"Reset Filters"`.
 
-## 3. Data Tables & Metrics
-- Numeric cells, IDs, dates, and latency values MUST use `font-mono tabular-nums`.
-- Status indicators use `templates/StatusBadge.tsx` with semantic Phosphor icons (`CheckCircle`, `Warning`, `Clock`).
+## 3. Creator Payout & Fee Ledger (`templates/CreatorPayoutLedger.tsx`)
+- `#ffc900` bold summary header displays live Net Balance calculated dynamically across `7d` / `30d` / `All` filters.
+- Breakdown table lists Gross and Net (90%) with `font-mono tabular-nums`, ending with a tactile `Request Payout` CTA.
 
-## 4. Auth & Settings Forms
-- Pair OAuth buttons with official multi-path SVGs (no single-letter placeholders).
-- Inline validation displays crisp `--danger` (`#dc2626`) messages below offending inputs.
-
-## 5. Mandatory App States
-Every data view must implement:
-1. **Ready**: Populated metrics, sparkline, and interactive rows.
-2. **Loading**: `animate-pulse` skeleton matching final card geometry.
-3. **Empty**: Dashed container with Phosphor icon, explanation, and primary CTA.
-4. **Error**: High-contrast error banner with `Retry` action.
+## 4. Command Palette (`⌘K`) & Complete App States
+- `<CommandPalette />` binds `⌘K`/`Ctrl+K` with `Esc` close.
+- Every view implements **Ready**, **Loading**, **Empty**, and **Error** (`#dc341e`) states cleanly.

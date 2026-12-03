@@ -1,7 +1,7 @@
 {
   "id": "arcade",
   "name": "Arcade \u2014 Creator Commerce",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "ecommerce-creators",
   "license": "MIT",
@@ -68,7 +68,7 @@
     "brutalist",
     "creator",
     "marketplace",
-    "gumroad",
+    "digital-downloads",
     "pink",
     "amber",
     "store"
@@ -94,6 +94,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/CreatorStoreShell.tsx",
+    "templates/BrutalistProductCard.tsx",
+    "templates/CreatorPayoutLedger.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",

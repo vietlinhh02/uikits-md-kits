@@ -1,12 +1,17 @@
-# MOTION.md — Arcade — Creator Commerce Motion Primitives (v2.0.0)
+# MOTION.md — Arcade — Creator Commerce Motion Primitives (v2.1.0)
 
-## 1. Signature Motion: Brutalist Card Pop & Offset Press
+Snappy physical offset key-presses and crisp card translations replace blurry fades so every button feels stamped into cardstock.
 
-- **Primary Curve**: `cubic-bezier(0.22, 1, 0.36, 1)` (fast deceleration, zero overshoot).
-- **Duration Budget**:
-  - Micro-interactions (hover, toggle, badge): `150ms`–`200ms`
-  - Overlay & Command Palette entrance: `220ms`
-  - Scroll & Stagger Reveals: `420ms`–`520ms` with `65ms`–`75ms` stagger step
+---
+
+## 1. Signature Motion Curves & Timing Budgets
+
+| Primitive | Curve (`cubic-bezier`) | Duration | Usage |
+| :--- | :--- | :--- | :--- |
+| **Brutalist Press (`--ease-standard`)** | `cubic-bezier(0.4, 0, 0.2, 1)` | `140ms` | Offset button lift (`-1px,-1px`) and click stamp (`+1px,+1px`) |
+| **Card Enter (`--ease-out`)** | `cubic-bezier(0, 0, 0.2, 1)` | `380ms` | Scroll reveals & filter transition entrances |
+
+---
 
 ## 2. CSS Keyframes (`tokens.css`)
 
@@ -23,14 +28,8 @@
 }
 ```
 
-## 3. Reduced Motion Mandate
+---
 
-Always wrap animations and `<ScrollReveal />` transitions in:
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+## 3. Reduced Motion & Accessibility
+
+`@media (prefers-reduced-motion: reduce)` and `ScrollReveal.tsx` skip entrance slides immediately while retaining instant color inversion & crisp focus outlines.

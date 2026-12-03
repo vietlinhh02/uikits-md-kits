@@ -1,44 +1,47 @@
-# DESIGN.md — Arcade — Creator Commerce (v2.0.0)
+# DESIGN.md — Arcade — Creator Commerce (v2.1.0)
 
-## 1. Visual Thesis & Aesthetic Identity
-
-Neo-brutalist creator storefront on #f4f4f0 warm paper with crisp 1px/2px black borders, #ff90e8 bubblegum pink, #ffc900 amber badges, and hard offset shadows.
+Neo-brutalist creator storefront pairing crisp `#ffffff` and `#f4f4f0` warm paper with `2px` black borders, `#ff90e8` bubblegum pink, `#ffc900` sunshine yellow, `#f1f333` acid highlight, `#dc341e` crimson danger, `"ss04", "ss11"` display glyphs, and solid `4px 4px 0` offset shadows.
 
 ---
 
-## 2. Complete Color Token Matrix & Contrast Pairings
+## 1. Complete Color Token Matrix & Light/Dark Pairings
 
-| Token | Value | Role | Approved Contrast Usage |
+| Token | Light Mode (Paper) | Dark Mode (`.dark`) | Role & Approved Usage |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#f4f4f0` | Primary page & canvas background | Pair with `--ink` (`#000000`) |
-| `--surface` | `#ffffff` | Elevated panel, sidebar, and card surface | Pair with `--ink` and `--muted` |
-| `--ink` | `#000000` | Primary body copy, headlines, and active controls | High-contrast primary foreground |
-| `--muted` | `#4a4a47` | Secondary metadata, timestamps, captions | WCAG AA body/caption compliant |
-| `--accent` | `#ff90e8` | Primary interactive focus, links, active states | Focus rings & primary buttons |
-| `--highlight` | `#ffc900` | Secondary emphasis & data-viz series | Badges, highlights, secondary actions |
-| `--danger` | `#dc2626` | Validation errors, destructive buttons, alerts | Alert banners & error states |
-| `--border` | `color-mix(in srgb, #000000 14%, transparent)` | Hairline dividers and card outlines | Structural separation |
-
-> **Semantic Token Rule**: Always reference `var(--bg)`, `var(--surface)`, `var(--ink)`, `var(--muted)`, `var(--accent)`, and `var(--border)` so switching to `.dark` (`#141413` / `#1f1f1d` / `#f4f4f0`) works automatically.
+| `--background` | `#ffffff` | `#141413` | Primary storefront & hero canvas |
+| `--surface` / `--card` | `#f4f4f0` | `#1f1f1d` | Product card bodies, footers, & filter bars |
+| `--foreground` | `#000000` | `#f4f4f0` | Display headings, borders, & product titles (`21:1` AAA) |
+| `--muted-foreground` | `#4a4a47` | `#b5b5ae` | Creator `@handles`, sales counts, metadata |
+| `--primary` / `--accent` | `#ff90e8` (`#000000` ink) | `#ff90e8` (`#000000` ink) | Primary CTA fills, active category pills, card headers |
+| `--highlight` | `#ffc900` (`#000000` ink) | `#ffc900` (`#000000` ink) | Payout balance header, featured swatch fills, cart badge |
+| `--ar-acid` | `#f1f333` (`#000000` ink) | `#f1f333` (`#000000` ink) | Promotional highlights & audio product cards |
+| `--destructive` | `#dc341e` | `#f87171` | Payout holds, refund badges, inline validation |
+| `--border` | `#000000` (`2px`) | `#f4f4f0` (`2px`) | Signature hard structural outlines |
 
 ---
 
-## 3. Typography Scale & Tailwind Recipes
+## 2. Offset Shadows, Speech Bubbles & Radii Grammar
 
-| Role | Font Family | Size (Mobile → Desktop) | Weight | Tailwind Recipe |
+- **Card Offset Shadow (`--ar-shadow-card`)**: `4px 4px 0 #000000` light / `4px 4px 0 #ff90e8` dark.
+- **Pill Offset Shadow (`--ar-shadow-pill`)**: `2px 2px 0 #000000` light / `2px 2px 0 #ff90e8` dark.
+- **Empirically Observed Radii**: `4px` buttons · `6px` cards · `16px`–`24px` showcase tiles · `24px 24px 24px 4px` creator quote bubbles (`.ar-bubble`) · `9999px` category pills.
+
+---
+
+## 3. Typography Scale (`Inter` `"ss04", "ss11"` + `Space Mono`)
+
+| Role | Size (Mobile → Desktop) | Weight | Tracking | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hero H1** | `Inter` | `32px` → `48px` → `56px` | `600` | `text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.04]` |
-| **Section H2** | `Inter` | `24px` → `36px` | `600` | `text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.12]` |
-| **App Page H1** | `Inter` | `20px` → `24px` | `600` | `text-xl sm:text-2xl font-semibold tracking-tight` |
-| **Card Title** | `Inter` | `14px` → `16px` | `600` | `text-sm sm:text-base font-semibold` |
-| **Body Copy** | `Inter` | `14px` → `15px` | `400` | `text-sm leading-relaxed` |
-| **KPI Metric** | `Space Mono` | `24px` → `32px` | `600` | `font-mono text-2xl sm:text-3xl font-semibold tabular-nums` |
-| **Micro Label** | `Space Mono` | `10px` → `11px` | `500` | `font-mono text-[11px] uppercase tracking-wider` |
+| **Giant Earnings Counter** | `64px` → `192px` | `500` | `-0.4px` | Bold tabular revenue counters (`$2,492,567`) |
+| **Hero Display H1** | `42px` → `96px` | `400` | `-0.4px` | `"Go from 0 to $1"` light crisp neo-brutalist headline |
+| **Section H2** | `32px` → `72px` | `400` | `-0.4px` | Editorial feature bands |
+| **Card Title** | `14px` → `16px` | `700` | `-0.01em` | Bold legible titles inside bordered cards |
+| **Price & Payout Mono** | `12px` → `24px` | `700` | `0em` | Mandatory `font-mono tabular-nums` |
 
 ---
 
-## 4. Surface Geometry & Elevation
+## 4. Card Archetypes & WCAG Contrast
 
-- **Corner Radius**: Base `--radius: 0.25rem`. Keep buttons, inputs, and cards aligned to this radius discipline.
-- **Hairline Borders**: Use `1px solid var(--border)` rather than heavy drop shadows on data cards; reserve elevated shadows for floating overlays (`CommandPalette`, popovers).
-- **Spacing Rhythm**: Use `4px`/`8px` grid multiples (`gap-3`, `gap-4`, `p-4`, `p-6`).
+- **Creator Storefront Catalog (`templates/BrutalistProductCard.tsx`)**: Filter pills, instant search input, swatch header strips (`#ff90e8` / `#ffc900` / `#f1f333`), bag counter.
+- **Creator Payout Ledger (`templates/CreatorPayoutLedger.tsx`)**: Yellow summary header, `7d`/`30d`/`All` filter pills, 90%/10% fee ledger table, `Request Payout` CTA.
+- **Contrast Verified**: `#000000` on `#ff90e8` (**9.4:1 AAA**), `#000000` on `#ffc900` (**13.7:1 AAA**).
