@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero-banner.png" alt="uikits.md — Open UI Skill Registry · 16 Production Packs" width="100%" />
+  <img src="assets/hero-banner.png" alt="uikits.md — Open UI Skill Registry · 17 Production Packs" width="100%" />
 </p>
 
 <h1 align="center">uikits-md / kits</h1>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-09090b?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/UI_Skill_Packs-16-09090b?style=flat-square" alt="16 UI Skill Packs" />
+  <img src="https://img.shields.io/badge/UI_Skill_Packs-17-09090b?style=flat-square" alt="17 UI Skill Packs" />
   <img src="https://img.shields.io/badge/Accessibility-WCAG_2.2_AA%2B-09090b?style=flat-square" alt="WCAG 2.2 AA+" />
   <img src="https://img.shields.io/badge/Tokens-W3C_DTCG_%2B_CSS-09090b?style=flat-square" alt="W3C DTCG + CSS" />
   <a href="https://uikits.md"><img src="https://img.shields.io/badge/Live_Preview-uikits.md-09090b?style=flat-square" alt="uikits.md" /></a>
@@ -61,30 +61,31 @@ Read kits/canopy/SKILL.md and follow DESIGN.md, MOTION.md, APP_PATTERNS.md, and 
 
 ---
 
-## All 16 Production UI Skill Packs
+## All 17 Production UI Skill Packs
 
 <p align="center">
-  <img src="assets/kits-showcase.png" alt="16 Production UI Skill Packs Showcase" width="100%" />
+  <img src="assets/kits-showcase.png" alt="17 Production UI Skill Packs Showcase" width="100%" />
 </p>
 
 | Pack | Name | Category | Typography | Files | Browse |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **`alabaster`** | Alabaster — Warm Editorial | `ai-editorial` | `Inter` + `JetBrains Mono` | 24 | [kits/alabaster](./kits/alabaster) |
-| **`arcade`** | Arcade — Creator Commerce | `ecommerce-creators` | `Inter` + `Space Mono` | 24 | [kits/arcade](./kits/arcade) |
-| **`beacon`** | Beacon — Glass Launcher | `developer-tool` | `Inter` + `JetBrains Mono` | 24 | [kits/beacon](./kits/beacon) |
+| **`alabaster`** | Alabaster — Warm Editorial | `ai-editorial` | `Inter` + `JetBrains Mono` | 25 | [kits/alabaster](./kits/alabaster) |
+| **`arcade`** | Arcade — Creator Commerce | `ecommerce-creators` | `Inter` + `Space Mono` | 26 | [kits/arcade](./kits/arcade) |
+| **`beacon`** | Beacon — Glass Launcher | `developer-tool` | `Inter` + `JetBrains Mono` | 25 | [kits/beacon](./kits/beacon) |
+| **`blitz`** | Blitz — Browser Game Portal | `gaming-arcade` | `Space Grotesk` + `JetBrains Mono` | 26 | [kits/blitz](./kits/blitz) |
 | **`canopy`** | Canopy — Forest Technical | `devtools-ai` | `Geist` + `Geist Mono` | 26 | [kits/canopy](./kits/canopy) |
-| **`canvas`** | Canvas — Multiplayer Studio | `design-tools` | `Inter` + `JetBrains Mono` | 24 | [kits/canvas](./kits/canvas) |
-| **`chassis`** | Chassis — Industrial Hardware | `hardware-industrial` | `Space Grotesk` + `Space Mono` | 24 | [kits/chassis](./kits/chassis) |
-| **`chrono`** | Chrono — Scheduling & Booking | `productivity-scheduling` | `Inter` + `JetBrains Mono` | 24 | [kits/chrono](./kits/chrono) |
-| **`cipher`** | Cipher — Developer API Craft | `devtools-api` | `Inter` + `JetBrains Mono` | 24 | [kits/cipher](./kits/cipher) |
-| **`estate`** | Estate — Real Estate & Property | `real-estate` | `Inter` + `JetBrains Mono` | 24 | [kits/estate](./kits/estate) |
-| **`folio`** | Folio — Block Workspace | `productivity-docs` | `Inter` + `JetBrains Mono` | 24 | [kits/folio](./kits/folio) |
-| **`kiosk`** | Kiosk — Commerce Platform | `ecommerce-platform` | `Inter` + `JetBrains Mono` | 24 | [kits/kiosk](./kits/kiosk) |
-| **`ledger`** | Ledger — Fintech Studio | `fintech-api` | `Inter` + `JetBrains Mono` | 24 | [kits/ledger](./kits/ledger) |
-| **`monolith`** | Monolith — Stark Cloud | `cloud-infra` | `Geist` + `Geist Mono` | 24 | [kits/monolith](./kits/monolith) |
-| **`obsidian`** | Obsidian — Precision Workspace | `saas-workspace` | `Inter` + `JetBrains Mono` | 24 | [kits/obsidian](./kits/obsidian) |
-| **`relay`** | Relay — AI Chatbot & Support | `ai-chatbot` | `Inter` + `JetBrains Mono` | 24 | [kits/relay](./kits/relay) |
-| **`strata`** | Strata — Database Studio | `devtools-database` | `Inter` + `JetBrains Mono` | 24 | [kits/strata](./kits/strata) |
+| **`canvas`** | Canvas — Multiplayer Studio | `design-tools` | `Inter` + `JetBrains Mono` | 26 | [kits/canvas](./kits/canvas) |
+| **`chassis`** | Chassis — Industrial Hardware | `hardware-industrial` | `Space Grotesk` + `Space Mono` | 26 | [kits/chassis](./kits/chassis) |
+| **`chrono`** | Chrono — Scheduling & Booking | `productivity-scheduling` | `Inter` + `JetBrains Mono` | 26 | [kits/chrono](./kits/chrono) |
+| **`cipher`** | Cipher — Developer API Craft | `devtools-api` | `Inter` + `JetBrains Mono` | 26 | [kits/cipher](./kits/cipher) |
+| **`estate`** | Estate — Real Estate & Property | `real-estate` | `Inter` + `JetBrains Mono` | 26 | [kits/estate](./kits/estate) |
+| **`folio`** | Folio — Block Workspace | `productivity-docs` | `Inter` + `JetBrains Mono` | 26 | [kits/folio](./kits/folio) |
+| **`kiosk`** | Kiosk — Commerce Platform | `ecommerce-platform` | `Inter` + `JetBrains Mono` | 26 | [kits/kiosk](./kits/kiosk) |
+| **`ledger`** | Ledger — Fintech Studio | `fintech-api` | `Inter` + `JetBrains Mono` | 26 | [kits/ledger](./kits/ledger) |
+| **`monolith`** | Monolith — Stark Cloud | `cloud-infra` | `Geist` + `Geist Mono` | 25 | [kits/monolith](./kits/monolith) |
+| **`obsidian`** | Obsidian — Precision Workspace | `saas-workspace` | `Inter` + `JetBrains Mono` | 26 | [kits/obsidian](./kits/obsidian) |
+| **`relay`** | Relay — AI Chatbot & Support | `ai-chatbot` | `Inter` + `JetBrains Mono` | 26 | [kits/relay](./kits/relay) |
+| **`strata`** | Strata — Database Studio | `devtools-database` | `Inter` + `JetBrains Mono` | 26 | [kits/strata](./kits/strata) |
 
 ---
 
