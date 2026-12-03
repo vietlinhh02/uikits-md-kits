@@ -1,7 +1,7 @@
 {
   "id": "beacon",
   "name": "Beacon \u2014 Glass Launcher",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "developer-tool",
   "license": "MIT",
@@ -99,6 +99,7 @@
     "templates/ScrollReveal.tsx",
     "templates/GlassLauncher.tsx",
     "templates/ExtensionCard.tsx",
+    "templates/ProPricingGlass.tsx",
     "templates/HotkeyChord.tsx",
     "templates/Sparkline.tsx"
   ],

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.0] - 2026-12-03
+
+### Added
+- `templates/ProPricingGlass.tsx`: Free vs Pro (`$8` / `$16` AI toggle) frosted glass pricing comparison cards with specular top rim and `.rc-kbd` hotkey caps.
+- Observed empirical tokens in `tokens.css`: `--rc-beam-conic`, `--rc-radial-top`, `--rc-specular`, `--rc-crimson-aura`, `--rc-ease-spring` (`cubic-bezier(0.34, 1.56, 0.64, 1)`), and `--rc-ease-expo`.
+
+### Improved
+- `templates/ExtensionCard.tsx`: Replaced dark-only hardcodes with CSS variables (`var(--card)`, `var(--border)`, `var(--foreground)`, `var(--muted-foreground)`) for full Light & Dark mode parity plus `tabular-nums` install counters.
+
 ## [2.0.0] - 2026-12-03
 
 ### Added

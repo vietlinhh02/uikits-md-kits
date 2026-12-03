@@ -1,4 +1,4 @@
-# Beacon — Glass Launcher (`uikit-beacon` v2.0.0)
+# Beacon — Glass Launcher (`uikit-beacon` v2.1.0)
 
 Frosted dark-glass design system crafted for command launchers, extension marketplaces, and hotkey-driven developer tools. Features `#07080a` obsidian canvas, `#ff6363` crimson beam accents, `.rc-glass` translucent panels, `.rc-kbd` physical keycaps, Dark & Light modes, W3C DTCG tokens, Tailwind v4 `@theme`, Figma variables, and 5 drop-in React/TSX templates including `GlassLauncher`, `ExtensionCard`, `HotkeyChord`, and `Sparkline`.
 

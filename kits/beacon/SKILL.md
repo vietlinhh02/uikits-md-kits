@@ -5,7 +5,7 @@ license: MIT
 compatibility: "React 18+/19+, Next.js 14+/16+, Tailwind CSS v4, TypeScript 5+"
 metadata:
   id: "beacon"
-  version: "2.0.0"
+  version: "2.1.0"
   category: "developer-tool"
   status: "stable"
   author: "uikits-md"
@@ -14,7 +14,7 @@ metadata:
   preview: "/previews/beacon-hero.webp"
 ---
 
-# uikit-beacon — Master Execution Protocol (v2.0.0)
+# uikit-beacon — Master Execution Protocol (v2.1.0)
 
 You are building UI with the **Beacon — Glass Launcher** UI Skill Pack (`tokens/` + `templates/` + governance/eval specs). Pair with `registry/backbone/` (`uikit-backbone`) for full 27-component and 6-page-recipe coverage.
 
@@ -27,7 +27,7 @@ Craft deep `#07080a` obsidian canvases illuminated by diagonal crimson-coral `#f
 
 | User Task | Required Spec Files | Drop-In Templates to Copy / Use |
 | :--- | :--- | :--- |
-| **Desktop Tool Landing Page** | `DESIGN.md`, `MOTION.md`, `ASSETS.md`, `tokens.css` | `templates/ScrollReveal.tsx`, `templates/HotkeyChord.tsx` |
+| **Desktop Tool Landing Page** | `DESIGN.md`, `MOTION.md`, `ASSETS.md`, `tokens.css` | `templates/ScrollReveal.tsx`, `templates/HotkeyChord.tsx`, `templates/ProPricingGlass.tsx` |
 | **Command Launcher / Palette App** | `DESIGN.md`, `APP_PATTERNS.md`, `MOTION.md`, `tokens.css` | `templates/GlassLauncher.tsx`, `templates/HotkeyChord.tsx`, `templates/ExtensionCard.tsx` |
 | **Extension Store / Marketplace** | `DESIGN.md`, `APP_PATTERNS.md` (§2), `MOTION.md`, `tokens.css` | `templates/ExtensionCard.tsx`, `templates/HotkeyChord.tsx` |
 | **Auth, Pro Sync & Hotkey Settings** | `DESIGN.md`, `APP_PATTERNS.md` (§3–§4), `tokens.css` | `templates/HotkeyChord.tsx` |

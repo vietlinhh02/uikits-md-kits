@@ -34,7 +34,7 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
   const active = filtered.find((e) => e.id === selectedId) ?? filtered[0] ?? null;
 
   return (
-    <div className="overflow-hidden rounded-[14px] border border-white/12 bg-[#111215]/90 shadow-2xl backdrop-blur-2xl">
+    <div className="overflow-hidden rounded-[14px] border border-[var(--rc-border,rgba(255,255,255,0.12))] bg-[var(--rc-glass,rgba(17,18,21,0.9))] shadow-2xl backdrop-blur-2xl">
       {/* Search Row */}
       <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
         <div className="flex flex-1 items-center gap-2.5 min-w-0">

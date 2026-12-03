@@ -1,4 +1,4 @@
-# EVALS.md — Glass Launcher Acceptance Suite (v2.0.0)
+# EVALS.md — Glass Launcher Acceptance Suite (v2.1.0)
 
 1. **Launcher Landing**: `#07080a` obsidian hero, `.rc-glass` command overlay, `.rc-kbd` keycaps, and `<ScrollReveal>` (0 stuck `opacity: 0`).
 2. **Extension Store**: `<GlassLauncher>` search/filter, `<ExtensionCard>` grid, KPI cards with `<Sparkline>`, and Loading/Empty/Error states.
