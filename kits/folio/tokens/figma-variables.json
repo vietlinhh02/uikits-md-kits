@@ -1,0 +1,10 @@
+{
+  "collection": "Folio \u2014 Block Workspace",
+  "variables": {
+    "background": "#ffffff",
+    "surface": "#f7f6f3",
+    "ink": "#191918",
+    "accent": "#2383e2",
+    "highlight": "#eb5757"
+  }
+}

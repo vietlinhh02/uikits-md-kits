@@ -1,0 +1,10 @@
+{
+  "collection": "Strata \u2014 Database Studio",
+  "variables": {
+    "background": "#fcfcfc",
+    "surface": "#f4f5f4",
+    "ink": "#171717",
+    "accent": "#168053",
+    "highlight": "#3ecf8e"
+  }
+}

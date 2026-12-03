@@ -1,0 +1,10 @@
+{
+  "collection": "Chrono \u2014 Scheduling & Booking",
+  "variables": {
+    "background": "#ffffff",
+    "surface": "#f6f6f6",
+    "ink": "#242424",
+    "accent": "#111111",
+    "highlight": "#22c55e"
+  }
+}

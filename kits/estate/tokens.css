@@ -1,0 +1,14 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --ink: #1e2340;
+  --muted: #53535f;
+  --accent: #00deb6;
+  --highlight: #1e2340;
+  --danger: #dc2626;
+  --border: color-mix(in srgb, #1e2340 14%, transparent);
+  --radius: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

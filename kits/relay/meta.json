@@ -1,0 +1,99 @@
+{
+  "id": "relay",
+  "name": "Relay \u2014 AI Chatbot & Support",
+  "version": "2.0.0",
+  "status": "stable",
+  "category": "ai-chatbot",
+  "license": "MIT",
+  "compatibility": "React 18+/19+, Next.js 14+/16+, Tailwind CSS v4, TypeScript 5+",
+  "dependencies": [
+    "react",
+    "react-dom",
+    "@phosphor-icons/react"
+  ],
+  "iconLibrary": "@phosphor-icons/react",
+  "metadata": {
+    "author": "uikits-md",
+    "backbone": "uikit-backbone",
+    "iconLibrary": "@phosphor-icons/react",
+    "wcag": "2.2 AA",
+    "preview": "/previews/relay-hero.webp"
+  },
+  "tagline": "Sky-blue omnichannel AI chatbot and support inbox with DiceBear customer avatars, workflow pills, and 3-pane live chat.",
+  "supports": [
+    "landing",
+    "saas-app",
+    "dashboard",
+    "auth",
+    "forms",
+    "docs",
+    "settings",
+    "data-viz"
+  ],
+  "palette": {
+    "background": "#ffffff",
+    "surface": "#f0f7ff",
+    "ink": "#1e293b",
+    "accent": "#1b6ef3",
+    "highlight": "#22c55e"
+  },
+  "typography": {
+    "sans": "Inter",
+    "mono": "JetBrains Mono",
+    "display": "Inter"
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "marketingContainer": "1200px",
+    "appContainer": "1440px"
+  },
+  "accessibility": {
+    "contrastTarget": "WCAG 2.2 AA",
+    "reducedMotion": "prefers-reduced-motion: reduce",
+    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens search"
+  },
+  "motionProfile": [
+    "Message Stream & Pill Pop"
+  ],
+  "recommendedFor": [
+    "Sky-blue omnichannel AI chatbot and support inbox with DiceBear customer avatars, workflow pills, and 3-pane live chat."
+  ],
+  "keywords": [
+    "relay",
+    "chatbot",
+    "ai-agent",
+    "support",
+    "inbox",
+    "live-chat",
+    "helpdesk"
+  ],
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE.md",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "DESIGN.md",
+    "MOTION.md",
+    "APP_PATTERNS.md",
+    "ASSETS.md",
+    "ACCESSIBILITY.md",
+    "CONTENT.md",
+    "DATA_VIZ.md",
+    "EVALS.md",
+    "CHECKLIST.md",
+    "tokens.css",
+    "tokens/tokens.json",
+    "tokens/tailwind.css",
+    "tokens/figma-variables.json",
+    "lint.json",
+    "templates/ChatbotInboxShell.tsx",
+    "templates/CommandPalette.tsx",
+    "templates/StatusBadge.tsx",
+    "templates/ScrollReveal.tsx",
+    "templates/Sparkline.tsx"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "collection": "Beacon — Glass Launcher",
+  "modes": ["Dark", "Light"],
+  "variables": [
+    { "name": "color/background", "type": "COLOR", "valuesByMode": { "Dark": "#07080a", "Light": "#f8f8fa" } },
+    { "name": "color/surface", "type": "COLOR", "valuesByMode": { "Dark": "#111215", "Light": "#ffffff" } },
+    { "name": "color/ink", "type": "COLOR", "valuesByMode": { "Dark": "#ffffff", "Light": "#111215" } },
+    { "name": "color/accent", "type": "COLOR", "valuesByMode": { "Dark": "#ff6363", "Light": "#e11d48" } },
+    { "name": "color/highlight", "type": "COLOR", "valuesByMode": { "Dark": "#58a6ff", "Light": "#0284c7" } },
+    { "name": "color/destructive", "type": "COLOR", "valuesByMode": { "Dark": "#ff6363", "Light": "#dc2626" } },
+    { "name": "color/chart-1", "type": "COLOR", "valuesByMode": { "Dark": "#ff6363", "Light": "#e11d48" } },
+    { "name": "color/chart-2", "type": "COLOR", "valuesByMode": { "Dark": "#58a6ff", "Light": "#0284c7" } },
+    { "name": "color/chart-3", "type": "COLOR", "valuesByMode": { "Dark": "#59d499", "Light": "#059669" } },
+    { "name": "color/chart-4", "type": "COLOR", "valuesByMode": { "Dark": "#f59e0b", "Light": "#d97706" } },
+    { "name": "color/chart-5", "type": "COLOR", "valuesByMode": { "Dark": "#a78bfa", "Light": "#7c3aed" } },
+    { "name": "radius/default", "type": "FLOAT", "valuesByMode": { "Dark": 12, "Light": 12 } }
+  ]
+}

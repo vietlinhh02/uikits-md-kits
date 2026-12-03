@@ -1,0 +1,102 @@
+{
+  "id": "arcade",
+  "name": "Arcade \u2014 Creator Commerce",
+  "version": "2.0.0",
+  "status": "stable",
+  "category": "ecommerce-creators",
+  "license": "MIT",
+  "compatibility": "React 18+/19+, Next.js 14+/16+, Tailwind CSS v4, TypeScript 5+",
+  "dependencies": [
+    "react",
+    "react-dom",
+    "@phosphor-icons/react"
+  ],
+  "iconLibrary": "@phosphor-icons/react",
+  "metadata": {
+    "author": "uikits-md",
+    "backbone": "uikit-backbone",
+    "iconLibrary": "@phosphor-icons/react",
+    "wcag": "2.2 AA",
+    "preview": "/previews/arcade-hero.webp"
+  },
+  "tagline": "Neo-brutalist creator storefront on #f4f4f0 paper with crisp black borders, #ff90e8 pink, and offset shadows.",
+  "supports": [
+    "landing",
+    "saas-app",
+    "dashboard",
+    "auth",
+    "forms",
+    "docs",
+    "settings",
+    "data-viz"
+  ],
+  "palette": {
+    "background": "#f4f4f0",
+    "surface": "#ffffff",
+    "ink": "#000000",
+    "accent": "#ff90e8",
+    "highlight": "#ffc900"
+  },
+  "typography": {
+    "sans": "Inter",
+    "mono": "Space Mono",
+    "display": "Inter"
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "marketingContainer": "1200px",
+    "appContainer": "1440px"
+  },
+  "accessibility": {
+    "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
+    "reducedMotion": "prefers-reduced-motion: reduce disables reveal transforms",
+    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens quick search"
+  },
+  "motionProfile": [
+    "brutalist-press",
+    "card-pop",
+    "ticker-slide"
+  ],
+  "recommendedFor": [
+    "Neo-brutalist creator storefront on #f4f4f0 paper with crisp black borders, #ff90e8 pink, and offset shadows."
+  ],
+  "keywords": [
+    "arcade",
+    "brutalist",
+    "creator",
+    "marketplace",
+    "gumroad",
+    "pink",
+    "amber",
+    "store"
+  ],
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE.md",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "DESIGN.md",
+    "MOTION.md",
+    "APP_PATTERNS.md",
+    "ASSETS.md",
+    "ACCESSIBILITY.md",
+    "CONTENT.md",
+    "DATA_VIZ.md",
+    "EVALS.md",
+    "CHECKLIST.md",
+    "tokens.css",
+    "tokens/tokens.json",
+    "tokens/tailwind.css",
+    "tokens/figma-variables.json",
+    "lint.json",
+    "templates/CreatorStoreShell.tsx",
+    "templates/CommandPalette.tsx",
+    "templates/StatusBadge.tsx",
+    "templates/ScrollReveal.tsx",
+    "templates/Sparkline.tsx"
+  ]
+}

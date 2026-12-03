@@ -1,0 +1,10 @@
+{
+  "collection": "Canvas \u2014 Multiplayer Studio",
+  "variables": {
+    "background": "#ffffff",
+    "surface": "#f5f5f5",
+    "ink": "#111111",
+    "accent": "#0d99ff",
+    "highlight": "#a259ff"
+  }
+}

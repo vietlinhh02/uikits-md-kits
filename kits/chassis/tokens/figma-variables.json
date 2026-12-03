@@ -1,0 +1,10 @@
+{
+  "collection": "Chassis \u2014 Industrial Hardware",
+  "variables": {
+    "background": "#e5e5e3",
+    "surface": "#d8d8d5",
+    "ink": "#111111",
+    "accent": "#ff4d00",
+    "highlight": "#000000"
+  }
+}

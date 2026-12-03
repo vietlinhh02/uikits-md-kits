@@ -1,0 +1,334 @@
+/* Canopy — Forest Technical Design Tokens, Surfaces & Motion Primitives (v1.1.0) */
+
+:root {
+  --ink: #062314;
+  --ink-rgb: 6 35 20;
+  --green: #118d4f;
+  --green-rgb: 17 141 79;
+  --lime: #1be480;
+  --highlight: #4dea9c;
+  --accent-hi: #0d4327;
+  --accent-wash: rgba(27, 228, 128, 0.2);
+  --witness: #b3402a;
+  --amber: #b45309;
+  --ink-75: rgba(6, 35, 20, 0.75);
+  --ink-40: rgba(6, 35, 20, 0.55);
+  --ink-20: rgba(6, 35, 20, 0.20);
+  --ink-10: rgba(6, 35, 20, 0.12);
+  --ink-05: rgba(6, 35, 20, 0.05);
+  --page: #ffffff;
+  --app-bg: #fafbf9;
+  --surface: #f6fbf8;
+  --yc: #fb651e;
+}
+
+/* Structural dashed borders */
+.dashed-box {
+  border: 1px dashed rgba(6, 35, 20, 0.16);
+}
+
+.dashed-border-t {
+  border-top: 1px dashed rgba(6, 35, 20, 0.12);
+}
+
+.dashed-border-b {
+  border-bottom: 1px dashed rgba(6, 35, 20, 0.12);
+}
+
+/* L-shaped corner brackets */
+.corner-brackets-green {
+  background:
+    linear-gradient(#118d4f, #118d4f) 0 0 / 20px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 0 0 / 1.5px 20px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 0 / 20px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 0 / 1.5px 20px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 0 100% / 20px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 0 100% / 1.5px 20px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 100% / 20px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 100% / 1.5px 20px no-repeat;
+}
+
+.corner-brackets-ink {
+  background:
+    linear-gradient(#062314, #062314) 0 0 / 16px 1px no-repeat,
+    linear-gradient(#062314, #062314) 0 0 / 1px 16px no-repeat,
+    linear-gradient(#062314, #062314) 100% 0 / 16px 1px no-repeat,
+    linear-gradient(#062314, #062314) 100% 0 / 1px 16px no-repeat,
+    linear-gradient(#062314, #062314) 0 100% / 16px 1px no-repeat,
+    linear-gradient(#062314, #062314) 0 100% / 1px 16px no-repeat,
+    linear-gradient(#062314, #062314) 100% 100% / 16px 1px no-repeat,
+    linear-gradient(#062314, #062314) 100% 100% / 1px 16px no-repeat;
+}
+
+.corner-brackets-top-green {
+  background:
+    linear-gradient(#118d4f, #118d4f) 0 0 / 18px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 0 0 / 1.5px 18px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 0 / 18px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 0 / 1.5px 18px no-repeat;
+}
+
+.corner-brackets-bottom-green {
+  background:
+    linear-gradient(#118d4f, #118d4f) 0 100% / 18px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 0 100% / 1.5px 18px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 100% / 18px 1.5px no-repeat,
+    linear-gradient(#118d4f, #118d4f) 100% 100% / 1.5px 18px no-repeat;
+}
+
+/* Signature hero & bento atmospheric gradients */
+.hero-bg-layer {
+  position: absolute;
+  inset: -240px 0;
+  background: linear-gradient(
+    to top,
+    #072b19 240px,
+    #118d4f calc(240px + 30svh),
+    #4dea9c calc(240px + 80svh),
+    #ffffff calc(240px + 90svh)
+  );
+  filter: blur(76px);
+  pointer-events: none;
+}
+
+/* Zero-dependency inline SVG grain fallback when /assets/noise.webp is absent */
+.hero-grain-fallback {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 340px, #000 560px, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 340px, #000 560px, #000 100%);
+  pointer-events: none;
+}
+
+.hero-line {
+  background: #062314;
+  color: #ffffff;
+  border-radius: 2px;
+  padding: 2px 12px;
+  text-shadow: 0 -2px 2px rgba(255, 26, 29, 0.55), 0 2px 2px rgba(51, 99, 255, 0.55);
+}
+
+.bento-mesh {
+  background:
+    radial-gradient(ellipse 70% 50% at 35% 58%, rgba(77, 234, 156, 0.72) 0%, rgba(110, 239, 175, 0.45) 42%, rgba(226, 250, 238, 0.75) 78%, #ffffff 100%),
+    linear-gradient(180deg, #ffffff 0%, #c8f7de 24%, #6ee7aa 55%, #b8f5d6 85%, #ffffff 100%);
+}
+
+/* Motion keyframes & reveal primitives */
+@keyframes h2glitch {
+  0% { clip-path: inset(0 0 62%); text-shadow: -2px 0 #ff005a99, 2px 0 #00dcff99; transform: translate(3px); }
+  25% { clip-path: inset(38% 0 22%); text-shadow: 1.5px 0 #ff005a99, -1.5px 0 #00dcff99; transform: translate(-3px); }
+  50% { clip-path: inset(74% 0 0); text-shadow: -1.5px 0 #ff005a80, 1.5px 0 #00dcff80; transform: translate(2px); }
+  75% { clip-path: inset(10% 0 45%); text-shadow: 2px 0 #ff005a80, -2px 0 #00dcff80; transform: translate(-1px); }
+  to { clip-path: none; text-shadow: none; transform: none; }
+}
+
+@keyframes heroGlitch {
+  0% { clip-path: inset(0 0 58%); text-shadow: -6px 0 #ff005ae6, 6px 0 #00dcffe6; transform: translate(5px); }
+  20% { clip-path: inset(30% 0); text-shadow: 5px 0 #ff005ae6, -5px 0 #00dcffe6; transform: translate(-5px); }
+  40% { clip-path: inset(66% 0 0); text-shadow: -4px 0 #ff005ad9, 4px 0 #00dcffd9; transform: translate(3px); }
+  60% { clip-path: inset(12% 0 50%); text-shadow: 4px 0 #ff005acc, -4px 0 #00dcffcc; transform: translate(-3px); }
+  80% { clip-path: inset(44% 0 8%); text-shadow: -2px 0 #ff005ab3, 2px 0 #00dcffb3; transform: translate(2px); }
+  to { clip-path: none; text-shadow: 0 -2px 2px rgba(255, 26, 29, 0.55), 0 2px 2px rgba(51, 99, 255, 0.55); transform: none; }
+}
+
+@keyframes ctaDash {
+  to { stroke-dashoffset: -8px; }
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { background-color: rgba(6, 35, 20, 0.05); }
+  50% { background-color: rgba(27, 228, 128, 0.12); }
+}
+
+html.js-ready .scroll-reveal {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(14px);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, filter, transform;
+}
+
+html.js-ready .scroll-reveal.is-in {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+.h2-glitch {
+  animation: 0.18s step-end h2glitch;
+}
+
+.hero-line-enter {
+  animation: 0.24s step-end heroGlitch backwards;
+}
+
+.cta-rule {
+  stroke: #118d4f;
+  animation: 0.727s linear infinite ctaDash;
+}
+
+.skeleton-shimmer {
+  animation: 1.6s ease-in-out infinite skeletonPulse;
+}
+
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-body > div {
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h2-glitch, .hero-line-enter, .cta-rule, .skeleton-shimmer {
+    animation: none;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* shadcn/ui & Tailwind v4 Semantic Token Bridge */
+:root {
+  --background: #ffffff;
+  --foreground: #062314;
+  --card: #ffffff;
+  --card-foreground: #062314;
+  --popover: #ffffff;
+  --popover-foreground: #062314;
+  --primary: #062314;
+  --primary-foreground: #ffffff;
+  --secondary: #f6fbf8;
+  --secondary-foreground: #062314;
+  --muted: #f6fbf8;
+  --muted-foreground: rgba(6, 35, 20, 0.55);
+  --accent: #118d4f;
+  --accent-foreground: #ffffff;
+  --destructive: #b3402a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(6, 35, 20, 0.16);
+  --input: rgba(6, 35, 20, 0.2);
+  --ring: #118d4f;
+  --radius: 0.125rem;
+}
+
+/* v2.0.0 Token Extensions: Typography, Motion, Charts, Dark Mode, Forced-Colors & No-JS Safe Reveal */
+:root {
+  color-scheme: light;
+  --font-sans: var(--font-geist-sans, "Geist", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-geist-mono, "Geist Mono", ui-monospace, monospace);
+  --font-display: var(--font-bricolage, "Bricolage Grotesque", var(--font-sans));
+
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 780ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --focus-ring: #118d4f;
+  --selection-bg: rgba(27, 228, 128, 0.22);
+  --disabled-opacity: 0.5;
+
+  --chart-1: #118d4f;
+  --chart-2: #0284c7;
+  --chart-3: #d97706;
+  --chart-4: #475569;
+  --chart-5: #b3402a;
+  --chart-grid: rgba(6, 35, 20, 0.12);
+  --chart-axis: rgba(6, 35, 20, 0.6);
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --page: #062314;
+  --app-bg: #041a0f;
+  --surface: #0a311d;
+  --ink: #f0fdf4;
+
+  --background: #062314;
+  --foreground: #f0fdf4;
+  --card: #0a311d;
+  --card-foreground: #f0fdf4;
+  --popover: #0a311d;
+  --popover-foreground: #f0fdf4;
+  --primary: #4dea9c;
+  --primary-foreground: #062314;
+  --secondary: #0d4327;
+  --secondary-foreground: #f0fdf4;
+  --muted: #0d4327;
+  --muted-foreground: rgba(240, 253, 244, 0.65);
+  --accent: #4dea9c;
+  --accent-foreground: #062314;
+  --destructive: #f87171;
+  --destructive-foreground: #062314;
+  --border: rgba(77, 234, 156, 0.22);
+  --input: rgba(77, 234, 156, 0.28);
+  --ring: #4dea9c;
+  --focus-ring: #4dea9c;
+
+  --chart-1: #4dea9c;
+  --chart-2: #38bdf8;
+  --chart-3: #fbbf24;
+  --chart-4: #94a3b8;
+  --chart-5: #f87171;
+  --chart-grid: rgba(240, 253, 244, 0.14);
+  --chart-axis: rgba(240, 253, 244, 0.65);
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (scripting: none) {
+  .scroll-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-theme="dark"],
+  .dark {
+    --border: CanvasText;
+    --focus-ring: Highlight;
+    --accent: Highlight;
+  }
+}

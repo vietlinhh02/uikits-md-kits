@@ -1,0 +1,10 @@
+{
+  "collection": "Estate \u2014 Real Estate & Property",
+  "variables": {
+    "background": "#ffffff",
+    "surface": "#f5f6f8",
+    "ink": "#1e2340",
+    "accent": "#00deb6",
+    "highlight": "#1e2340"
+  }
+}

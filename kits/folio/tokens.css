@@ -1,0 +1,60 @@
+/* Folio — Block Workspace — Design Tokens, Surfaces & Motion Primitives (v2.0.0) */
+
+:root {
+  --bg: #ffffff;
+  --background: #ffffff;
+  --surface: #f7f6f3;
+  --ink: #191918;
+  --foreground: #191918;
+  --muted: #5c5b57;
+  --accent: #2383e2;
+  --highlight: #1f4d3a;
+  --danger: #eb5757;
+  --border: color-mix(in srgb, #191918 14%, transparent);
+  --radius: 0.5rem;
+}
+
+.dark, [data-theme="dark"] {
+  --bg: #191918;
+  --background: #191918;
+  --surface: #20201f;
+  --ink: #f4f4f2;
+  --foreground: #f4f4f2;
+  --border: color-mix(in srgb, #f4f4f2 14%, transparent);
+}
+
+.fl-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.fl-btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: var(--radius);
+  transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fl-btn-primary:hover {
+  opacity: 0.92;
+}
+
+@keyframes flFadeRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flSweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

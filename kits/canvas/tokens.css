@@ -1,0 +1,60 @@
+/* Canvas — Multiplayer Studio — Design Tokens, Surfaces & Motion Primitives (v2.0.0) */
+
+:root {
+  --bg: #ffffff;
+  --background: #ffffff;
+  --surface: #f5f5f5;
+  --ink: #111111;
+  --foreground: #111111;
+  --muted: #555555;
+  --accent: #0d99ff;
+  --highlight: #a259ff;
+  --danger: #f24e1e;
+  --border: color-mix(in srgb, #111111 14%, transparent);
+  --radius: 0.75rem;
+}
+
+.dark, [data-theme="dark"] {
+  --bg: #1e1e1e;
+  --background: #1e1e1e;
+  --surface: #252526;
+  --ink: #ffffff;
+  --foreground: #ffffff;
+  --border: color-mix(in srgb, #ffffff 14%, transparent);
+}
+
+.cv-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.cv-btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: var(--radius);
+  transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-btn-primary:hover {
+  opacity: 0.92;
+}
+
+@keyframes cvFadeRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cvSweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

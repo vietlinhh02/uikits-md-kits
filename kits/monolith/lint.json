@@ -1,0 +1,14 @@
+{
+  "geometry": "sharp",
+  "bannedClasses": [
+    "rounded-2xl",
+    "rounded-3xl",
+    "rounded-xl",
+    "shadow-xl"
+  ],
+  "requiredTokens": [
+    "--background",
+    "--foreground",
+    "--border"
+  ]
+}

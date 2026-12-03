@@ -1,0 +1,100 @@
+{
+  "id": "estate",
+  "name": "Estate \u2014 Real Estate & Property",
+  "version": "2.0.0",
+  "status": "stable",
+  "category": "real-estate",
+  "license": "MIT",
+  "compatibility": "React 18+/19+, Next.js 14+/16+, Tailwind CSS v4, TypeScript 5+",
+  "dependencies": [
+    "react",
+    "react-dom",
+    "@phosphor-icons/react"
+  ],
+  "iconLibrary": "@phosphor-icons/react",
+  "metadata": {
+    "author": "uikits-md",
+    "backbone": "uikit-backbone",
+    "iconLibrary": "@phosphor-icons/react",
+    "wcag": "2.2 AA",
+    "preview": "/previews/estate-hero.webp"
+  },
+  "tagline": "Modern property marketplace pairing deep #1e2340 search cards with #00deb6 mint-teal CTAs, AI home search, and listing grids.",
+  "supports": [
+    "landing",
+    "saas-app",
+    "dashboard",
+    "auth",
+    "forms",
+    "docs",
+    "settings",
+    "data-viz"
+  ],
+  "palette": {
+    "background": "#ffffff",
+    "surface": "#f5f6f8",
+    "ink": "#1e2340",
+    "accent": "#00deb6",
+    "highlight": "#00997d"
+  },
+  "typography": {
+    "sans": "Inter",
+    "mono": "JetBrains Mono",
+    "display": "Inter"
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "marketingContainer": "1200px",
+    "appContainer": "1440px"
+  },
+  "accessibility": {
+    "contrastTarget": "WCAG 2.2 AA",
+    "reducedMotion": "prefers-reduced-motion: reduce",
+    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens search"
+  },
+  "motionProfile": [
+    "Listing Card Rise & Map Pan"
+  ],
+  "recommendedFor": [
+    "Modern property marketplace pairing deep #1e2340 search cards with #00deb6 mint-teal CTAs, AI home search, and listing grids."
+  ],
+  "keywords": [
+    "estate",
+    "real-estate",
+    "property",
+    "homes",
+    "rent",
+    "buy",
+    "mortgage",
+    "listings"
+  ],
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE.md",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "DESIGN.md",
+    "MOTION.md",
+    "APP_PATTERNS.md",
+    "ASSETS.md",
+    "ACCESSIBILITY.md",
+    "CONTENT.md",
+    "DATA_VIZ.md",
+    "EVALS.md",
+    "CHECKLIST.md",
+    "tokens.css",
+    "tokens/tokens.json",
+    "tokens/tailwind.css",
+    "tokens/figma-variables.json",
+    "lint.json",
+    "templates/PropertyPortalShell.tsx",
+    "templates/CommandPalette.tsx",
+    "templates/StatusBadge.tsx",
+    "templates/ScrollReveal.tsx",
+    "templates/Sparkline.tsx"
+  ]
+}

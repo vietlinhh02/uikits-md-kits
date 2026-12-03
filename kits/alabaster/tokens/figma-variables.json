@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "collection": "Alabaster — Warm Editorial",
+  "modes": ["Light", "Dark"],
+  "variables": [
+    { "name": "color/background", "type": "COLOR", "valuesByMode": { "Light": "#faf9f5", "Dark": "#1a1917" } },
+    { "name": "color/surface", "type": "COLOR", "valuesByMode": { "Light": "#f0eee6", "Dark": "#242320" } },
+    { "name": "color/ink", "type": "COLOR", "valuesByMode": { "Light": "#141413", "Dark": "#f5f3ec" } },
+    { "name": "color/accent", "type": "COLOR", "valuesByMode": { "Light": "#d97757", "Dark": "#e08868" } },
+    { "name": "color/highlight", "type": "COLOR", "valuesByMode": { "Light": "#6a9bcc", "Dark": "#7db0e0" } },
+    { "name": "color/destructive", "type": "COLOR", "valuesByMode": { "Light": "#b3402a", "Dark": "#f87171" } },
+    { "name": "color/chart-1", "type": "COLOR", "valuesByMode": { "Light": "#d97757", "Dark": "#e08868" } },
+    { "name": "color/chart-2", "type": "COLOR", "valuesByMode": { "Light": "#6a9bcc", "Dark": "#7db0e0" } },
+    { "name": "color/chart-3", "type": "COLOR", "valuesByMode": { "Light": "#788c5d", "Dark": "#92a874" } },
+    { "name": "color/chart-4", "type": "COLOR", "valuesByMode": { "Light": "#b45309", "Dark": "#fbbf24" } },
+    { "name": "color/chart-5", "type": "COLOR", "valuesByMode": { "Light": "#b3402a", "Dark": "#f87171" } },
+    { "name": "radius/default", "type": "FLOAT", "valuesByMode": { "Light": 8, "Dark": 8 } }
+  ]
+}

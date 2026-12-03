@@ -1,0 +1,10 @@
+{
+  "collection": "Cipher \u2014 Developer API Craft",
+  "variables": {
+    "background": "#000000",
+    "surface": "#0a0a0c",
+    "ink": "#f0f0f0",
+    "accent": "#ffffff",
+    "highlight": "#38bdf8"
+  }
+}

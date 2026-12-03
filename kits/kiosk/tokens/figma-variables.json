@@ -1,0 +1,10 @@
+{
+  "collection": "Kiosk \u2014 Commerce Platform",
+  "variables": {
+    "background": "#000000",
+    "surface": "#111213",
+    "ink": "#ffffff",
+    "accent": "#95bf47",
+    "highlight": "#008060"
+  }
+}

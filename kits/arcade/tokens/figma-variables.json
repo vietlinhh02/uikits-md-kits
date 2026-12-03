@@ -1,0 +1,10 @@
+{
+  "collection": "Arcade \u2014 Creator Commerce",
+  "variables": {
+    "background": "#f4f4f0",
+    "surface": "#ffffff",
+    "ink": "#000000",
+    "accent": "#ff90e8",
+    "highlight": "#ffc900"
+  }
+}

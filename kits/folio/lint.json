@@ -1,0 +1,6 @@
+{
+  "forbidVibecodeGradients": true,
+  "forbidPlaceholders": true,
+  "requireIconLibrary": "@phosphor-icons/react",
+  "maxCornerRadiusRem": 0.5
+}

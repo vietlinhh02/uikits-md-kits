@@ -1,0 +1,11 @@
+{
+  "geometry": "rounded",
+  "bannedClasses": [
+    "rounded-3xl"
+  ],
+  "requiredTokens": [
+    "--background",
+    "--foreground",
+    "--accent"
+  ]
+}
