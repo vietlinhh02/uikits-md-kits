@@ -1,7 +1,7 @@
 {
   "id": "estate",
   "name": "Estate \u2014 Real Estate & Property",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "real-estate",
   "license": "MIT",
@@ -32,10 +32,10 @@
   ],
   "palette": {
     "background": "#ffffff",
-    "surface": "#f5f6f8",
-    "ink": "#1e2340",
+    "surface": "#f7f7f7",
+    "ink": "#222222",
     "accent": "#00deb6",
-    "highlight": "#00997d"
+    "highlight": "#1e2340"
   },
   "typography": {
     "sans": "Inter",
@@ -92,6 +92,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/PropertyPortalShell.tsx",
+    "templates/PropertyListingFilterGrid.tsx",
+    "templates/MortgageCalculatorCard.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",
