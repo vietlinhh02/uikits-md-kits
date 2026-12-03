@@ -1,6 +1,8 @@
 # DESIGN.md — Chassis — Industrial Hardware (v2.1.0)
 
-Molded matte brushed-aluminum hardware UI (`#d3d4d7` -> `#e5e5e5` -> `#eaeae8`) paired with pitch-black (`#000000` / `#f1f2f2`) OLED schematic meter bays, `8.67px` bevelled modules, `Space Mono` readouts, and `#ff4d00` safety-orange tactile detents.
+A four-page live audit (`/`, `/products`, `/guides`, `/contact`) observed a `#000000` schematic site shell (`#4d4d4d` on `/guides`), modular pale-gray aluminum surfaces (`#d3d4d7` 50x, `#e5e5e5` on `/products`, `#f5f5f5` product stage), `#0f0e12` obsidian rows, `#b2b2b2` `1px` grid dividers, `8.66939px` (`8.67px`) bezel radius alongside `0px` crisp form/tile fields, and thin geometric typography (`16px`/`24px`, weights `100` & `300`). The homepage can be replaced by seasonal campaigns; use product and guide pages to verify persistent patterns. Safety orange (`#ff4d00`) and `.dark` obsidian rig parity below are kit adaptations paired with the audited hardware grammar.
+
+Molded matte brushed-aluminum hardware UI (`#d3d4d7` -> `#e5e5e5` -> `#eaeae8`) paired with pitch-black (`#000000` / `#f1f2f2`) OLED schematic meter bays, `#0f0e12` obsidian index bands, `8.67px` bevelled modules, `Space Grotesk` (300–600) + `Space Mono` readouts, and `#ff4d00` safety-orange tactile detents.
 
 ---
 

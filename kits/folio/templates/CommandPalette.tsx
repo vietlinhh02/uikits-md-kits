@@ -23,7 +23,10 @@ export function CommandPalette({
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && open) onClose();
+      if (e.key === "Escape" && open) {
+        e.stopPropagation();
+        onClose();
+      }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -40,15 +43,15 @@ export function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-24 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-24"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] shadow-2xl"
+        className="w-full max-w-md overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground,var(--ink))] shadow-[var(--fl-shadow-popover)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
-          <MagnifyingGlass className="h-4 w-4 text-[var(--muted)]" />
+          <MagnifyingGlass className="h-4 w-4 text-[var(--muted-foreground,var(--muted))]" />
           <input
             type="text"
             autoFocus
@@ -57,7 +60,12 @@ export function CommandPalette({
             placeholder="Type a command or search..."
             className="w-full bg-transparent text-xs focus:outline-none"
           />
-          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--muted)] hover:text-[var(--ink)]">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground,var(--ink))]"
+          >
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -68,17 +76,19 @@ export function CommandPalette({
               key={a.id}
               type="button"
               onClick={() => { a.onSelect(); onClose(); }}
-              className="flex w-full items-center justify-between rounded-[var(--radius)] px-3 py-2 text-left text-xs hover:bg-[var(--bg)] cursor-pointer"
+              className="flex w-full items-center justify-between rounded-[var(--radius)] px-3 py-2 text-left text-xs hover:bg-[var(--background,var(--bg))] cursor-pointer"
             >
               <span className="inline-flex items-center gap-2">
                 <TerminalWindow className="h-3.5 w-3.5 text-[var(--accent)]" />
                 <span>{a.label}</span>
               </span>
-              {a.shortcut && <kbd className="font-mono text-[10px] text-[var(--muted)]">{a.shortcut}</kbd>}
+              {a.shortcut && (
+                <kbd className="font-mono text-[10px] text-[var(--muted-foreground,var(--muted))]">{a.shortcut}</kbd>
+              )}
             </button>
           ))}
           {filtered.length === 0 && (
-            <div className="px-3 py-6 text-center font-mono text-xs text-[var(--muted)]">
+            <div className="px-3 py-6 text-center font-mono text-xs text-[var(--muted-foreground,var(--muted))]">
               No matching commands
             </div>
           )}

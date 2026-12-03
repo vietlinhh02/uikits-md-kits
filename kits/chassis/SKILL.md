@@ -41,7 +41,7 @@ Always read `DESIGN.md` and `tokens.css` first, then load the exact companion sp
 ## 2. Bootstrap Procedure (Step 0 Before Writing Components)
 
 1. **Wire Fonts in `src/app/layout.tsx`**:
-   Load `Space_Grotesk` (`weight: ["400", "500", "600", "700"]`, `--font-space-grotesk`) and `Space_Mono` (`weight: ["400", "700"]`, `--font-space-mono`), attaching `.ch-root` to `<body>`.
+   Load `Space_Grotesk` (`weight: ["300", "400", "500", "600", "700"]`, `--font-space-grotesk`) and `Space_Mono` (`weight: ["400", "700"]`, `--font-space-mono`), attaching `.ch-root` to `<body>`.
 2. **Import `tokens.css` & `tokens/tailwind.css`**:
    Import after `@import "tailwindcss";` in `src/app/globals.css` so `--background`, `--surface`, `--card`, `--primary` (`#ff4d00`), `--ch-emboss`, `--ch-bezel-radius`, and `.ch-reveal` activate automatically.
 3. **Install Starter Primitives**:

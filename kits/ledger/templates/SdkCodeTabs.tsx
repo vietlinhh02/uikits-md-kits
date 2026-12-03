@@ -6,22 +6,23 @@ import { Check, Copy } from "@phosphor-icons/react";
 const SNIPPETS = {
   node: `const paymentIntent = await ledger.paymentIntents.create({\n  amount: 4200,\n  currency: "usd",\n  automatic_payment_methods: { enabled: true },\n});`,
   python: `intent = ledger.PaymentIntent.create(\n  amount=4200,\n  currency="usd",\n  automatic_payment_methods={"enabled": True},\n)`,
-  curl: `curl https://api.example.com/v1/payment_intents \\\n  -u sk_live_51N...: \\\n  -d amount=4200 \\\n  -d currency=usd`,
+  curl: `curl https://api.example.com/v1/payment_intents \\\n  -u EXAMPLE_API_KEY: \\\n  -d amount=4200 \\\n  -d currency=usd`,
 } as const;
 
 type Lang = keyof typeof SNIPPETS;
 
 export function SdkCodeTabs() {
   const [lang, setLang] = useState<Lang>("node");
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
 
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(SNIPPETS[lang]);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+      setCopyStatus("copied");
+      setTimeout(() => setCopyStatus("idle"), 2500);
     } catch {
-      // Ignore clipboard failures in locked environments
+      setCopyStatus("error");
+      setTimeout(() => setCopyStatus("idle"), 2500);
     }
   }
 
@@ -50,8 +51,8 @@ export function SdkCodeTabs() {
           onClick={handleCopy}
           className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#00d4ff] hover:text-white cursor-pointer"
         >
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-          <span>{copied ? "Copied" : "Copy"}</span>
+          {copyStatus === "copied" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          <span>{copyStatus === "copied" ? "Copied" : copyStatus === "error" ? "Copy failed" : "Copy"}</span>
         </button>
       </div>
 

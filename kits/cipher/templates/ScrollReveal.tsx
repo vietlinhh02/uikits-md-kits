@@ -27,11 +27,16 @@ export function ScrollReveal({ children, className = "", delayMs = 0 }: ScrollRe
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
-      setVisible(true);
-      return;
-    }
+    const checkVisible = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 24) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisible()) return;
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -43,11 +48,15 @@ export function ScrollReveal({ children, className = "", delayMs = 0 }: ScrollRe
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px 24px 0px" },
     );
 
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener("scroll", checkVisible, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", checkVisible);
+    };
   }, []);
 
   return (

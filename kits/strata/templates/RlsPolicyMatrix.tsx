@@ -24,10 +24,14 @@ FOR ${op}
 TO ${role}
 USING ${usingClause};`;
 
-  function copySql() {
-    navigator.clipboard?.writeText(sql);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+  async function copySql() {
+    try {
+      await navigator.clipboard?.writeText(sql);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (

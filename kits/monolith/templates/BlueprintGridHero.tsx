@@ -48,9 +48,6 @@ export function BlueprintGridHero({
             onClick={onDeploy}
             className="inline-flex items-center gap-2 rounded-full bg-[var(--primary,#171717)] px-5 py-2.5 text-xs font-medium text-[var(--primary-foreground,#ffffff)] transition-transform hover:opacity-90 active:scale-[0.98] cursor-pointer"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3" aria-hidden="true">
-              <path d="M12 2L2 20h20L12 2z" />
-            </svg>
             <span>Deploy now</span>
           </button>
           <button

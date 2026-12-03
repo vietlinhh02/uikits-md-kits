@@ -32,9 +32,7 @@ export function DeploymentShell({
       <header className="border-b border-[var(--border,#eaeaea)] bg-[var(--card,#ffffff)]">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2 text-xs sm:text-sm">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 text-[var(--foreground,#171717)]" aria-hidden="true">
-              <path d="M12 2L2 20h20L12 2z" />
-            </svg>
+            <span className="font-semibold tracking-tight text-[var(--foreground,#171717)]">Monolith</span>
             <span className="text-[var(--border,#eaeaea)]">/</span>
             <span className="font-medium text-[var(--foreground,#171717)]">{team}</span>
             <span className="text-[var(--border,#eaeaea)]">/</span>

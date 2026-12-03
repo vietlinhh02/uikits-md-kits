@@ -17,17 +17,17 @@ export function BuildLogStream({
   deploymentId: string;
   logs: BuildLogEntry[];
 }) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "ok" | "error">("idle");
 
   const handleCopy = async () => {
     const raw = logs.map((l) => `${l.time} [${l.phase}] ${l.message}`).join("\n");
     try {
       await navigator.clipboard.writeText(raw);
+      setCopyState("ok");
     } catch {
-      // ignore
+      setCopyState("error");
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    setTimeout(() => setCopyState("idle"), 1800);
   };
 
   return (
@@ -42,8 +42,8 @@ export function BuildLogStream({
           onClick={handleCopy}
           className="inline-flex items-center gap-1 rounded-[5px] border border-white/15 px-2 py-0.5 font-mono text-[10px] text-zinc-200 hover:bg-white/10 cursor-pointer"
         >
-          {copied ? <Check className="h-3 w-3 text-[#50e3c2]" /> : <Copy className="h-3 w-3" />}
-          <span>{copied ? "Copied" : "Copy logs"}</span>
+          {copyState === "ok" ? <Check className="h-3 w-3 text-[#50e3c2]" /> : <Copy className="h-3 w-3" />}
+          <span>{copyState === "ok" ? "Copied" : copyState === "error" ? "Copy failed" : "Copy logs"}</span>
         </button>
       </div>
 

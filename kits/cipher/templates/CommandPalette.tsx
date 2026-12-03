@@ -48,7 +48,7 @@ export function CommandPalette({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
-          <MagnifyingGlass className="h-4 w-4 text-[var(--muted)]" />
+          <MagnifyingGlass className="h-4 w-4 text-[var(--muted-foreground)]" />
           <input
             type="text"
             autoFocus
@@ -57,7 +57,7 @@ export function CommandPalette({
             placeholder="Type a command or search..."
             className="w-full bg-transparent text-xs focus:outline-none"
           />
-          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--muted)] hover:text-[var(--ink)]">
+          <button type="button" onClick={onClose} aria-label="Close" className="text-[var(--muted-foreground)] hover:text-[var(--foreground,var(--ink))]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -74,11 +74,11 @@ export function CommandPalette({
                 <TerminalWindow className="h-3.5 w-3.5 text-[var(--accent)]" />
                 <span>{a.label}</span>
               </span>
-              {a.shortcut && <kbd className="font-mono text-[10px] text-[var(--muted)]">{a.shortcut}</kbd>}
+              {a.shortcut && <kbd className="font-mono text-[10px] text-[var(--muted-foreground)]">{a.shortcut}</kbd>}
             </button>
           ))}
           {filtered.length === 0 && (
-            <div className="px-3 py-6 text-center font-mono text-xs text-[var(--muted)]">
+            <div className="px-3 py-6 text-center font-mono text-xs text-[var(--muted-foreground)]">
               No matching commands
             </div>
           )}

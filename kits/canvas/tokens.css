@@ -35,6 +35,7 @@
     transparent 30deg
   );
   --cv-inset-frame: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+  --cv-shadow-card: 0 4px 32px rgba(0, 0, 0, 0.1);
   --cv-shadow-stage: 0 24px 70px rgba(0, 0, 0, 0.1);
   --cv-focus-ring: 0 0 0 3px rgba(13, 153, 255, 0.28);
 
@@ -183,10 +184,14 @@
   --font-display: var(--cv-font-sans);
 
   --duration-fast: 150ms;
+  --duration-180: 180ms;
+  --duration-250: 250ms;
   --duration-base: 260ms;
+  --duration-400: 400ms;
   --duration-slow: 420ms;
   --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-swift: cubic-bezier(0.8, 0, 0.2, 1);
   --ease-out: var(--ease-glide);
 
   --focus-ring: #0d99ff;

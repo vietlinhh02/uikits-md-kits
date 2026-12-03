@@ -1,5 +1,7 @@
 # DESIGN.md — Cipher — Developer API Craft (v2.1.0)
 
+A five-page live audit observed a left-aligned editorial serif hero on a pure `#000000` canvas with a dimensional matte cube visual on the right: `96px` / `400` display at `1440px` and `64px` at `390px`, paired with `#141517` pricing cards and `rgba(24,25,28,0.88)` overlay surfaces. Dark-mode emulation (`prefers-color-scheme: dark`) confirmed a dark-first default (`#000000` background, `#f0f0f0` ink) without automatic light/dark shift; Cipher adds explicit `[data-theme="light"]` parity on top. The fonts below (`Newsreader`, `Inter`, `JetBrains Mono`) are open substitutes.
+
 Pitch-black (`#000000`) developer infrastructure design system pairing monumental `Newsreader` serif headlines (`-0.05em` H2 tracking) and `"ss01", "ss04", "ss05", "ss11"` UI typography with `#141517` cards, `.cp-card-sheen` silver top hairlines, cyan-ice washes (`rgba(214,235,253,0.19)`), and interactive API consoles.
 
 ---

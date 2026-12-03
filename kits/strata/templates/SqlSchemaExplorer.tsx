@@ -10,7 +10,7 @@ const SAMPLE_ROWS = [
 ] as const;
 
 /**
- * Supabase-inspired Postgres SQL & RLS Schema Explorer with #3ecf8e emerald badges
+ * Postgres-first SQL & RLS Schema Explorer with #3ecf8e emerald badges
  * and inset hairline elevation.
  */
 export function SqlSchemaExplorer() {
@@ -53,7 +53,7 @@ export function SqlSchemaExplorer() {
 
       <div className="overflow-x-auto">
         <table className="w-full text-left font-mono text-xs">
-          <thead className="border-b border-[var(--border)] bg-[var(--surface)] text-[10.5px] uppercase text-[var(--muted)]">
+          <thead className="border-b border-[var(--border)] bg-[var(--surface)] text-[10.5px] uppercase text-[var(--muted-foreground,#525252)]">
             <tr>
               <th className="px-4 py-2">id</th>
               <th className="px-4 py-2">email</th>
@@ -61,10 +61,10 @@ export function SqlSchemaExplorer() {
               <th className="px-4 py-2 text-right">policy</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)] bg-[var(--bg)]">
+          <tbody className="divide-y divide-[var(--border)] bg-[var(--background,var(--bg))]">
             {SAMPLE_ROWS.map((r) => (
               <tr key={r.id}>
-                <td className="px-4 py-2 tabular-nums text-[var(--muted)]">{r.id}</td>
+                <td className="px-4 py-2 tabular-nums text-[var(--muted-foreground,#525252)]">{r.id}</td>
                 <td className="px-4 py-2">{r.email}</td>
                 <td className="px-4 py-2">{r.plan}</td>
                 <td className="px-4 py-2 text-right text-[#168053] dark:text-[#3ecf8e]">{r.rls}</td>
@@ -74,7 +74,7 @@ export function SqlSchemaExplorer() {
         </table>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[var(--border)] px-4 py-2 font-mono text-[10.5px] text-[var(--muted)] tabular-nums">
+      <div className="flex items-center justify-between border-t border-[var(--border)] px-4 py-2 font-mono text-[10.5px] text-[var(--muted-foreground,#525252)] tabular-nums">
         <span>3 rows returned</span>
         <span>Execution: {ranAt}</span>
       </div>

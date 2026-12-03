@@ -1,6 +1,6 @@
 # DESIGN.md — Alabaster: Warm Alabaster
 
-Measured visual grammar observed directly from live `https://example.com/`.
+Warm editorial grammar informed by a live multi-page audit. Measurements below describe the observed marketing homepage at 1440px unless a different viewport or page is specified; font choices are open substitutes.
 
 ## 1. Color Matrix
 
@@ -22,20 +22,29 @@ Measured visual grammar observed directly from live `https://example.com/`.
 
 ## 2. Typography Scale (Measured Live)
 
+The source homepage uses a serif face for its primary headline and a sans-serif face for navigation, body copy and controls. Use the open `Newsreader` and `Inter` substitutes below; do not load the source site's proprietary fonts.
+
 - **Editorial Serif**: `Newsreader, Lora, Georgia, serif`
 - **UI Sans**: `Inter, system-ui, sans-serif`
 - **Mono**: `JetBrains Mono, ui-monospace, monospace`
 
 | Role | Size | Weight | Tracking | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Hero Serif (`h1`) | `clamp(34px, 4.8vw, 68px)` | `400`–`500` | `-0.02em` | Measured `56px`/`72px` on live `example.com` |
+| Hero Serif (`h1`) | `clamp(34px, 4.8vw, 68px)` | `400`–`500` | `-0.02em` | Observed homepage: approximately `41px` desktop and `25px` at `390px`; adapt to content rather than forcing a fixed size |
 | Section Display (`h2`) | `28px`–`38px` | `400` | `-0.015em` | Serif or calm UI Sans |
 | Long-Form Prose | `15px`–`16px` | `400` | `0em` | Max column width `68ch`, `line-height: 1.65` |
 | UI Controls & Chips | `13px`–`14px` | `500` | `0em` | Crisp charcoal or parchment fills |
 
 ---
 
-## 3. WCAG Contrast Verification
+## 3. Editorial Marketing Composition
+
+- Use an open page rather than enclosing each section in a card: a compact navigation is followed by a wide, left-aligned serif statement, with sans-serif body copy and controls.
+- Let large editorial media span the content rail below the statement; use original, licensed, or procedural art rather than reference-site assets.
+- Research and news pages can use denser editorial rows with category, date, title and generous horizontal rules. Preserve keyboard focus and useful text when imagery is unavailable.
+- Observed warm page backgrounds include `#faf9f5`, `#f5f4ed` and `#e8e6dc`; treat them as distinct page and section roles rather than a single card fill.
+
+## 4. WCAG Contrast Verification
 
 - `#141413` on `#faf9f5`: **17.6:1** (AAA)
 - `#5e5d59` on `#faf9f5`: **6.2:1** (AA)

@@ -1,6 +1,6 @@
 # DESIGN.md — Ledger: Fintech Studio (v2.1.0)
 
-Architectural visual specification built around a 4-column dashed structural grid, light-weight editorial typography, per-vertical accent ribbons, and chromatic twilight elevation.
+Architectural visual specification built around a four-column structural grid, light-weight editorial typography, per-vertical accent ribbons, and chromatic twilight elevation. The audited homepage used fine solid outer rails; dashed internal rails are a kit convention and should not be treated as universal across pages.
 
 ## 1. Color Matrix
 
@@ -26,7 +26,7 @@ Architectural visual specification built around a 4-column dashed structural gri
 
 ## 2. Subpage Accent Modes
 
-Marketing subpages preserve neutral surfaces (`#ffffff`, `#f8fafd`) and the 4-column dashed grid while swapping ribbon and CTA accents per product vertical:
+Marketing subpages preserve neutral surfaces (`#ffffff`, `#f8fafd`) while varying imagery and accents. The following colors are kit presets; verify a specific page before describing a preset as an observed value:
 
 | Vertical | Ribbon Stops | CTA Hex | Button Radius |
 | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ Marketing subpages preserve neutral surfaces (`#ffffff`, `#f8fafd`) and the 4-co
 
 | Element | Size | Weight | Tracking | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Hero Headline (`h1`) | `clamp(36px, 4.2vw, 52px)` | `300` | `-0.025em` to `-0.03em` | Dual-tone `#061b31` -> `#50617a` |
+| Hero Headline (`h1`) | `clamp(34px, 4.2vw, 52px)` | `300` | about `-0.02em` | Observed at `48px` desktop and `34px` mobile; dual-tone `#061b31` -> `#50617a` |
 | Section Display (`h2`) | `clamp(26px, 3vw, 36px)` | `300`/`400` | `-0.025em` | Anchored cleanly to dashed grid rails |
 | KPI Figure | `22px`–`32px` | `600` | `-0.02em` | Mandatory `tabular-nums` |
 | Table / Checkout Row | `12px`–`14px` | `400`/`500` | `0em` | Right-aligned numeric columns |

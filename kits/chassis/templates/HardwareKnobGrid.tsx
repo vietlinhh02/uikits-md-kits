@@ -123,7 +123,7 @@ export function HardwareKnobGrid({
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground,var(--ch-muted))]">
                   {ch.label}
                 </span>
                 <button
@@ -132,7 +132,7 @@ export function HardwareKnobGrid({
                   className={`rounded px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase cursor-pointer ${
                     ch.muted
                       ? "bg-[#d92d20] text-white"
-                      : "border border-[var(--border)] text-[var(--muted)] hover:text-[var(--ink)]"
+                      : "border border-[var(--border)] text-[var(--muted-foreground,var(--ch-muted))] hover:text-[var(--ink)]"
                   }`}
                 >
                   {ch.muted ? "MUTE" : "ON"}
@@ -181,7 +181,7 @@ export function HardwareKnobGrid({
         })}
       </div>
 
-      <div className="flex items-center justify-between font-mono text-[10px] text-[var(--muted)] pt-1">
+      <div className="flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground,var(--ch-muted))] pt-1">
         <span className="inline-flex items-center gap-1.5">
           <SlidersHorizontal className="h-3.5 w-3.5" />
           ANODIZED CNC MATRIX · 24-BIT / 96KHZ

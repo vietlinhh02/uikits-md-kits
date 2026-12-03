@@ -13,7 +13,7 @@
 
 ## 1. Visual Acquisition Hierarchy
 1. Check `public/media/` and `public/generated/` first (e.g., `/media/vercel-prism-grid.webp`).
-2. Use crisp monochrome SVG emblems (`MonolithIcon`, `GitHubIcon`, `GoogleIcon`) for customer logos and OAuth controls.
+2. Use crisp typographic wordmarks (`Monolith`) for brand headers, and `GitHubIcon` / `GoogleIcon` strictly for OAuth provider controls.
 3. For missing studio renders or editorial illustrations, invoke `image-generator` immediately using the brand-locked prompts below.
 
 ---

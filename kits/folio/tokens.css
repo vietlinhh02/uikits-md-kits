@@ -4,6 +4,7 @@
   /* Core Workspace Palette */
   --fl-bg: #ffffff;
   --fl-surface: #f6f5f4;
+  --fl-surface-100: #f9f9f8;
   --fl-surface-warm: #f7f6f3;
   --fl-ink: #191918;
   --fl-ink-body: rgba(0, 0, 0, 0.9);
@@ -13,6 +14,8 @@
   /* Editorial & Contextual Block Accents */
   --fl-cta-dark: #000000;
   --fl-accent: #2383e2;
+  --fl-blue-interactive: #0075de;
+  --fl-blue-soft: #e6f3fe;
   --fl-accent-hover: #1b6ec2;
   --fl-emerald: #1f4d3a;
   --fl-danger: #eb5757;
@@ -142,6 +145,32 @@
     transform: translateX(100%);
     opacity: 0;
   }
+}
+
+@keyframes flHeroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flCaretBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+[data-offscreen="true"] * {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

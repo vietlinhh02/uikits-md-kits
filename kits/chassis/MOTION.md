@@ -1,6 +1,6 @@
 # MOTION.md — Chassis — Industrial Hardware Motion Primitives (v2.1.0)
 
-Snappy, deterministic mechanical travel (`120ms` physical key press + `chBulge` detent pulse) strictly using GPU-composited properties (`transform`, `opacity`).
+Snappy, deterministic mechanical travel (`120ms` physical key press + `chBulge` detent pulse derived from the live `bulge` keyframe) strictly using GPU-composited properties (`transform`, `opacity`), with zero WebGL/canvas loops and automatic pause when offscreen or under `prefers-reduced-motion: reduce`.
 
 ---
 

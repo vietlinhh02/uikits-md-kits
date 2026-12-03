@@ -1,5 +1,7 @@
 # DESIGN.md — Arcade — Creator Commerce (v2.1.0)
 
+A five-page live audit (`/`, `/business-and-money`, `/help/article/136-find-your-products-url`, `/blog`, `/about`) observed a `#ffffff` page canvas with `#f4f4f0` warm-paper bands, `128x` white versus `7x` paper backgrounds, `2px`-scale ink rules, and pop fills measured at `#ffc900` (`6x`), `#f1f333` (`4x`), `#dc341e` (`4x`), and `#ff90e8` (`1x`). The `96px` hero headline renders weight `400` with `-0.4px` tracking (`60px` on a `390px` viewport), while the revenue counter reaches `192px` weight `500`. The source loads `ABC Favorit` (mapped to `Inter` here); dark-mode emulation reports `rgb(36, 36, 35)` body with `rgb(221, 221, 221)` ink, so the `.dark` tokens below are a kit adaptation rather than an observed automatic switch. Motion is CSS-led (`marquee`, `parallax-scroll`, `pulse`) with `cubic-bezier(.4,0,.2,1)` and `cubic-bezier(0,0,.2,1)`, plus Lottie spot art. Radii measure `4px` buttons, `6px` cards, `16px`–`24px` showcase tiles, and `24px 24px 24px 4px` creator bubbles.
+
 Neo-brutalist creator storefront pairing crisp `#ffffff` and `#f4f4f0` warm paper with `2px` black borders, `#ff90e8` bubblegum pink, `#ffc900` sunshine yellow, `#f1f333` acid highlight, `#dc341e` crimson danger, `"ss04", "ss11"` display glyphs, and solid `4px 4px 0` offset shadows.
 
 ---

@@ -1,5 +1,7 @@
 # DESIGN.md — Canvas — Multiplayer Studio (v2.1.0)
 
+A five-page marketing audit observed a `72px` / `400` headline at 1440px and `44px` at 390px, presented in a central interactive stage above large media panels. The stage in the capture was still animating, so verify its final state separately before reproducing details. The dark editor palette below is a kit choice, not evidence of automatic marketing-site dark mode.
+
 Crisp `#ffffff` multiplayer design studio featuring a subtle violet/lime radial ambient mesh (`--cv-mesh-ambient`), `inset 0 0 0 1px` artboard hairlines, `0 24px 70px rgba(0,0,0,0.1)` floating stage shadow, `400`-weight `-0.02em` hero display typography (`"kern" 1`), and `#1e1e1e` dark editor workspace.
 
 ---
@@ -25,9 +27,10 @@ Crisp `#ffffff` multiplayer design studio featuring a subtle violet/lime radial 
 
 - **Ambient Mesh Backdrop (`--cv-mesh-ambient`)**:
   `radial-gradient(circle at 20% 80%, rgba(77,73,252,0.125) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(228,255,151,0.082) 0%, transparent 50%)`
-- **Frame Outline (`--cv-inset-frame`)**: `inset 0 0 0 1px rgba(0,0,0,0.16)` light / `inset 0 0 0 1px rgba(255,255,255,0.14)` dark.
+- **Frame Outline (`--cv-inset-frame`)**: `inset 0 0 0 1px rgba(0, 0, 0, 0.16)` light / `inset 0 0 0 1px rgba(255, 255, 255, 0.14)` dark.
+- **Card Elevation (`--cv-shadow-card`)**: `0 4px 32px rgba(0, 0, 0, 0.1)`.
 - **Stage Elevation (`--cv-shadow-stage`)**: `0 24px 70px rgba(0, 0, 0, 0.1)`.
-- **Observed Radii**: `2px` pixel handles · `8px` buttons & inspector inputs · `16px` artboard cards · `24px` showcase containers · `9999px` collaborator cursor pills.
+- **Observed Radii**: `2px` pixel handles · `4px` chips · `8px` buttons & inspector inputs · `12px` studio panels · `16px`/`18px` artboard cards · `24px` showcase containers · `9999px` collaborator cursor pills.
 
 ---
 

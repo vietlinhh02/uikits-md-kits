@@ -189,17 +189,18 @@ export function DatabaseRollupView({ initialRows = INITIAL_ROWS }: { initialRows
                 </div>
                 <div className="space-y-2">
                   {items.map((item) => (
-                    <div
+                    <button
                       key={item.id}
+                      type="button"
                       onClick={() => cycleStatus(item.id)}
-                      className="rounded-[6px] border border-[var(--border)] bg-[var(--card,var(--bg))] p-2.5 text-xs shadow-[var(--fl-shadow-card)] cursor-pointer hover:border-[var(--accent)]"
+                      className="w-full text-left rounded-[6px] border border-[var(--border)] bg-[var(--card,var(--bg))] p-2.5 text-xs shadow-[var(--fl-shadow-card)] cursor-pointer hover:border-[var(--accent)]"
                     >
                       <div className="font-medium leading-snug">{item.title}</div>
                       <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)] tabular-nums">
                         <span>{item.owner}</span>
                         <span>{item.points} pts</span>
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>

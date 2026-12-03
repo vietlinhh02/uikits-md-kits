@@ -12,6 +12,8 @@ Every interactive transition stays strictly GPU-composited (`transform`, `opacit
 | **Brain / Card Pop (`--ease-pop`)** | `cubic-bezier(0.3, 1.6, 0.5, 1)` | `220ms` | Quick-action sparkle feedback and toast badges |
 | **Snappy Hover (`--ease-snappy`)** | `cubic-bezier(0.2, 0.8, 0.2, 1)` | `150ms`–`200ms` | `.fl-arrow-cta` `+3px` chevron slide & toolbar tab transitions |
 | **Sidebar / Drawer (`--ease-drawer`)** | `cubic-bezier(0.76, 0, 0.24, 1)` | `260ms` | Collapsible workspace sidebar & mobile drawer entrance |
+| **Hero Entrance (`--ease-out`)** | `cubic-bezier(0.22, 1, 0.36, 1)` | `540ms` | Hero stage & embedded document frame entrance |
+| **Hero Caret Blink** | `steps(2, start)` / `linear` | `900ms` infinite | Live editor caret indicator (paused when `[data-offscreen="true"]`) |
 | **Block Scroll Reveal (`--ease-out`)** | `cubic-bezier(0.22, 1, 0.36, 1)` | `420ms` | `<ScrollReveal delayMs={65 * index}>` vertical settle |
 
 ---

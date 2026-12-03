@@ -3,10 +3,10 @@
 ---
 
 ## 1. Native-Feel Command Launcher (`GlassLauncher.tsx`)
-- Framed inside an authentic dark macOS bezel (`AppleIcon` + `Finder File Edit View Go` + status bar items like `Lunch · 37m left · 9:41 AM`).
+- Frame the launcher in a neutral desktop-style bezel with a compact menu and status area; use original icons and sample content.
 - **Command Search Row**: `<Search />` + `Type to filter entries...` input + right type filter dropdown (`All Types`, `Commands`, `Colors`, `Extensions`).
 - **Split Results + Preview Inspector**:
-  - Left column: grouped entries (`Today`, `Workspace`) with crisp icon badge, command label, and subtitle/type tag. Supports `ArrowUp` / `ArrowDown` and click selection.
+  - Left column: grouped entries (`Today`, `Workspace`) with crisp icon badge, command label, and subtitle/type tag. Supports `ArrowUp` / `ArrowDown` and click selection; Escape clears the search and active type filter.
   - Right column: Rich live preview for selected entry (large rounded color swatch card for `#FF6363` / `#59D499`, live metadata key-value rows `Dimensions`, `Format`, `Shortcut`, or extension README preview).
 - **Action Footer Bar**: Left Beacon mark + status text, right `Open Command ↵` and `Actions ⌘ K`.
 

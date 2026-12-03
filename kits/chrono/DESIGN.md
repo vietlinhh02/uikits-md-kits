@@ -1,5 +1,7 @@
 # DESIGN.md — Chrono — Scheduling & Booking (v2.1.0)
 
+A four-page audit (`/`, `/features/app-store`, `/pricing`, `/customers`) observed `#ffffff` / `#f3f4f6` surfaces, `#fbfaf7` warm booking/story paper, `#242424` contrast bands on pricing, and a `prefers-color-scheme: dark` shift to `#0f0f0f`. Headline scale measured `80px` / `700` at 1440px (`42px` on 390px mobile, `72px` on app store, `56px` on pricing/customers); `Inter` serves as the open display substitute. Use original copy and artwork.
+
 Crisp architectural scheduling interface pairing `#ffffff` / `#f3f4f6` surfaces and warm `#fbfaf7` booking backdrops with `700`-weight tight-tracked typography, `#242424` high-contrast pricing containers, `inset 0 1px 0 0 rgba(255,255,255,0.16)` button bevels, and 3-pane slot selection.
 
 ---

@@ -46,8 +46,20 @@ export function ScrollReveal({ children, className = "", delayMs = 0 }: ScrollRe
       { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
 
+    const onScrollFallback = () => {
+      if (el.getBoundingClientRect().top <= window.innerHeight + 24) {
+        setVisible(true);
+        io.disconnect();
+        window.removeEventListener("scroll", onScrollFallback);
+      }
+    };
+
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener("scroll", onScrollFallback, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScrollFallback);
+    };
   }, []);
 
   return (

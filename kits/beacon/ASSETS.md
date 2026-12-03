@@ -5,7 +5,7 @@
 | UI Slot Type | Required Output (MUST) | Forbidden Fallback (BANNED) |
 | :--- | :--- | :--- |
 | **Diagonal Crimson Beams / Desktop Wallpaper / Avatars** | Real local `<img>` from `public/media/` or `public/generated/`, or auto-invoke `image-generator` first | Empty gray boxes, blurry rainbow CSS blobs pretending to be stippled optical rays, `placeholder.com` |
-| **Platform / OAuth / Store Logos (Apple, Google, GitHub, Beacon)** | Crisp official multi-path `<svg>` mark or verified logo PNG | Single plain text characters (`"G"`, `"A"`) or raw emoji substitutes |
+| **Platform / OAuth Marks (Apple, Google, GitHub)** | Crisp official multi-path `<svg>` mark or verified logo PNG; use clean typography (`Beacon`) for brand headers | Single plain text characters (`"G"`, `"A"`) or raw emoji substitutes |
 | **UI controls (`14px`–`24px`)** | `@phosphor-icons/react` icons (`weight="regular"`) in `#ffffff` / `#a1a1aa` / `#ff6363` | ASCII glyphs or unstyled unicode icons |
 | **Keycaps & Inspector Panels** | Native `.rc-kbd` / `.rc-glass` components | Static non-interactive screenshots inside active apps |
 
@@ -13,7 +13,7 @@
 
 ## 1. Visual Acquisition Hierarchy
 1. Check `public/media/` and `public/generated/` first (e.g., `/media/raycast-crimson-beams.webp`).
-2. Use crisp official SVG emblems (`BeaconIcon`, `AppleIcon`, `GoogleIcon`, `GitHubIcon`) across navbars and Pro login cards.
+2. Use typographic brand headers (`Beacon`) and official OAuth icons (`AppleIcon`, `GoogleIcon`, `GitHubIcon`) across Pro login cards.
 3. For missing wallpapers, store banners, or spot illustrations, invoke `image-generator` automatically with the templates below.
 
 ---

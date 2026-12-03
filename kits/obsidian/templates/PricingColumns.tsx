@@ -12,29 +12,29 @@ const TIERS = [
     unit: "",
     sublabel: "Free for everyone",
     highlighted: false,
-    features: ["Unlimited members", "2 teams", "250 issues", "Agent workflows", "Cycle insights"],
+    features: ["Unlimited members", "One team", "Shared issue tracking", "Agent workflows", "Cycle insights"],
     cta: "Get started",
   },
   {
     id: "basic",
-    name: "Basic",
-    monthly: "$12",
-    yearly: "$10",
+    name: "Team",
+    monthly: "$14",
+    yearly: "$11",
     unit: "per user/month",
     toggleable: true,
     highlighted: false,
-    features: ["All Free features +", "5 teams", "Unlimited issues", "Unlimited file uploads", "Admin roles"],
+    features: ["Everything in Free", "Multiple teams", "Project views", "Shared documents", "Admin roles"],
     cta: "Get started",
   },
   {
     id: "business",
-    name: "Business",
-    monthly: "$20",
-    yearly: "$16",
+    name: "Scale",
+    monthly: "$24",
+    yearly: "$19",
     unit: "per user/month",
     toggleable: true,
     highlighted: true,
-    features: ["All Basic features +", "Unlimited teams", "Private teams & guests", "Triage intelligence", "Insights & SLAs"],
+    features: ["Everything in Team", "Private projects", "Guest access", "Workflow insights", "Priority support"],
     cta: "Get started",
     secondaryCta: "Contact sales",
   },
@@ -46,7 +46,7 @@ const TIERS = [
     unit: "",
     sublabel: "Annual billing only",
     highlighted: false,
-    features: ["All Business features +", "Invoice / PO billing", "SAML & SCIM", "Granular admin controls", "Priority support"],
+    features: ["Everything in Scale", "Flexible billing", "Single sign-on", "Admin controls", "Onboarding support"],
     cta: "Contact sales",
   },
 ] as const;
@@ -63,12 +63,12 @@ export function PricingColumns({
   const [annual, setAnnual] = useState(true);
 
   return (
-    <div className="overflow-hidden rounded-[10px] border border-[var(--border,rgba(255,255,255,0.08))] bg-[var(--card,#0f1011)] text-[var(--foreground,#f7f8f8)]">
+    <div className="text-[var(--foreground,#f7f8f8)]">
       <div className="grid grid-cols-1 divide-y divide-[var(--border,rgba(255,255,255,0.08))] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
         {TIERS.map((tier) => {
           const price = annual ? tier.yearly : tier.monthly;
           return (
-            <div key={tier.id} className="flex flex-col justify-between p-6">
+            <div key={tier.id} className="flex flex-col justify-between px-6 py-6 first:pl-0 last:pr-0 max-lg:px-0">
               <div>
                 <h3 className="text-lg font-medium tracking-[-0.015em]">{tier.name}</h3>
                 <div className="mt-2 flex items-baseline gap-1.5">

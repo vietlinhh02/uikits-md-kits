@@ -8,7 +8,7 @@ const SLOTS_12H = ["09:30 AM", "10:30 AM", "01:00 PM", "03:30 PM"];
 const SLOTS_24H = ["09:30", "10:30", "13:00", "15:30"];
 
 /**
- * Cal.com-inspired 3-pane scheduling widget with duration pills, date grid,
+ * Chrono 3-pane scheduling widget with duration pills, date grid,
  * 12h/24h time format toggle, and instant booking confirmation.
  */
 export function BookingSlotPicker() {
@@ -20,19 +20,19 @@ export function BookingSlotPicker() {
   const slots = format24h ? SLOTS_24H : SLOTS_12H;
 
   return (
-    <div className="grid grid-cols-1 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] lg:grid-cols-[230px_1fr_210px]">
+    <div className="grid grid-cols-1 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--background,var(--cr-bg))] text-[var(--foreground,var(--cr-ink))] lg:grid-cols-[230px_1fr_210px]">
       {/* Host metadata pane */}
       <div className="border-b border-[var(--border)] bg-[var(--surface)] p-5 lg:border-b-0 lg:border-r space-y-3">
-        <div className="text-xs font-medium text-[var(--muted)]">Northstar Product</div>
+        <div className="text-xs font-medium text-[var(--muted-foreground,var(--cr-muted))]">Northstar Product</div>
         <h3 className="text-lg font-bold tracking-[-0.02em]">Architecture Sync</h3>
-        <div className="space-y-2 text-xs text-[var(--muted)]">
+        <div className="space-y-2 text-xs text-[var(--muted-foreground,var(--cr-muted))]">
           <div className="flex items-center gap-2 tabular-nums">
             <Clock className="h-3.5 w-3.5" />
             <span>30 min</span>
           </div>
           <div className="flex items-center gap-2">
             <VideoCamera className="h-3.5 w-3.5" />
-            <span>Cal Video</span>
+            <span>Chrono Video</span>
           </div>
           <div className="flex items-center gap-2">
             <Globe className="h-3.5 w-3.5" />
@@ -49,14 +49,14 @@ export function BookingSlotPicker() {
             <button
               type="button"
               onClick={() => setFormat24h(false)}
-              className={`rounded px-2 py-0.5 cursor-pointer ${!format24h ? "bg-[var(--accent)] text-white" : "text-[var(--muted)]"}`}
+              className={`rounded px-2 py-0.5 cursor-pointer ${!format24h ? "bg-[var(--accent)] text-[var(--accent-foreground,#ffffff)]" : "text-[var(--muted-foreground,var(--cr-muted))]"}`}
             >
               12h
             </button>
             <button
               type="button"
               onClick={() => setFormat24h(true)}
-              className={`rounded px-2 py-0.5 cursor-pointer ${format24h ? "bg-[var(--accent)] text-white" : "text-[var(--muted)]"}`}
+              className={`rounded px-2 py-0.5 cursor-pointer ${format24h ? "bg-[var(--accent)] text-[var(--accent-foreground,#ffffff)]" : "text-[var(--muted-foreground,var(--cr-muted))]"}`}
             >
               24h
             </button>
@@ -74,8 +74,8 @@ export function BookingSlotPicker() {
               }}
               className={`rounded-[10px] border py-2.5 font-mono text-xs tabular-nums transition-colors cursor-pointer ${
                 selectedDay === day
-                  ? "border-[var(--accent)] bg-[var(--accent)] font-semibold text-white"
-                  : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--ink)]"
+                  ? "border-[var(--accent)] bg-[var(--accent)] font-semibold text-[var(--accent-foreground,#ffffff)]"
+                  : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--foreground,var(--cr-ink))]"
               }`}
             >
               {day}
@@ -87,7 +87,7 @@ export function BookingSlotPicker() {
       {/* Slot picker */}
       <div className="flex flex-col justify-between p-5 space-y-3">
         <div className="space-y-2">
-          <div className="font-mono text-[11px] font-medium text-[var(--muted)] tabular-nums">
+          <div className="font-mono text-[11px] font-medium text-[var(--muted-foreground,var(--cr-muted))] tabular-nums">
             Dec {selectedDay} · Available
           </div>
           {slots.map((slot) => (

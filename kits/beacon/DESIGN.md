@@ -1,6 +1,6 @@
 # DESIGN.md — Beacon Glass Launcher Visual System
 
-*Measured directly against live `https://example.com/` (`rgb(7, 8, 10)` obsidian canvas, `Inter` `64px` weight `600` H1, diagonal crimson beams, translucent frosted macOS launcher).*
+*A current multi-page audit observed an `rgb(7, 8, 10)` homepage canvas, centered `Inter` headline and diagonal crimson artwork. At 1440px the headline measured `64px`, weight `600`, tracking `-1.28px`; at 390px it measured `36px`. The public homepage remained dark under dark-mode emulation; the kit’s light theme is an adaptation, not an observed automatic switch.*
 
 ---
 
@@ -26,8 +26,8 @@
 ## 2. Typography Architecture
 
 - **Primary UI & Display**: `Inter` (`--font-inter`)
-  - Hero H1: `clamp(38px, 4.8vw, 64px)`, `font-weight: 600`, `line-height: 1.05`, `letter-spacing: -0.035em`.
-  - Section H2 (`Take shortcuts, not detours.`): `24px`–`36px`, `font-weight: 500`, `letter-spacing: -0.025em`.
+  - Hero H1: `clamp(36px, 4.8vw, 64px)`, `font-weight: 600`, `line-height: 1`, `letter-spacing: -0.02em`, `font-feature-settings: "liga" 0, "ss02", "ss08"`.
+  - Section H2: `24px`–`36px`, `font-weight: 500`, `letter-spacing: -0.025em`.
   - Command Title: `13.5px`–`14px`, `font-weight: 500`, `#ffffff`.
 - **Technical Monospace**: `JetBrains Mono` (`--font-jetbrains-mono`)
   - Mandatory for `.rc-kbd` keycaps (`⌥ Space`, `⌘ K`), Homebrew hints (`brew install --cask beacon`), hex color swatches (`#FF6363`, `#59D499`), and timestamps.

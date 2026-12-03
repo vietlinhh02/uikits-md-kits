@@ -1,6 +1,6 @@
 # MOTION.md — Arcade — Creator Commerce Motion Primitives (v2.1.0)
 
-Snappy physical offset key-presses and crisp card translations replace blurry fades so every button feels stamped into cardstock.
+Snappy physical offset key-presses and crisp card translations replace blurry fades so every button feels stamped into cardstock. The live audit observed `marquee`, `marquee-scroll`, `parallax-scroll`, `pulse`, and `spin` keyframes, `cubic-bezier(.4,0,.2,1)` / `cubic-bezier(0,0,.2,1)` timing, Lottie spot art, and zero WebGL canvases. The preview mirrors that vocabulary with a pausable category marquee, a slow coin float, and IntersectionObserver reveals that pause offscreen and disappear under `prefers-reduced-motion: reduce`.
 
 ---
 

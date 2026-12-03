@@ -11,7 +11,7 @@ const TOOLS = [
 ] as const;
 
 /**
- * Figma-inspired multiplayer design stage with floating bottom tool dock,
+ * Canvas multiplayer design stage with floating bottom tool dock,
  * live collaborator cursor tags, and tabular-nums frame inspector.
  */
 export function MultiplayerStage() {

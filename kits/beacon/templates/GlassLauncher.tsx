@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { MagnifyingGlass as Search } from "@phosphor-icons/react";
 import { HotkeyChord } from "./HotkeyChord";
 
@@ -16,6 +16,7 @@ export interface LauncherEntry {
 }
 
 export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
+  const listId = useId();
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<string>("All Types");
   const [selectedId, setSelectedId] = useState<string>(entries[0]?.id ?? "");
@@ -33,26 +34,50 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
 
   const active = filtered.find((e) => e.id === selectedId) ?? filtered[0] ?? null;
 
+  function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape" && (query || typeFilter !== "All Types")) {
+      event.preventDefault();
+      event.stopPropagation();
+      setQuery("");
+      setTypeFilter("All Types");
+      return;
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    if (filtered.length === 0) return;
+    event.preventDefault();
+    const current = filtered.findIndex((entry) => entry.id === active?.id);
+    const offset = event.key === "ArrowDown" ? 1 : -1;
+    const next = (current + offset + filtered.length) % filtered.length;
+    setSelectedId(filtered[next]?.id ?? "");
+  }
+
   return (
     <div className="overflow-hidden rounded-[14px] border border-[var(--rc-border,rgba(255,255,255,0.12))] bg-[var(--rc-glass,rgba(17,18,21,0.9))] shadow-2xl backdrop-blur-2xl">
       {/* Search Row */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-        <div className="flex flex-1 items-center gap-2.5 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+        <div className="flex flex-1 items-center gap-2.5 min-w-[160px]">
           <Search className="h-4 w-4 shrink-0 text-zinc-400" />
           <input
             type="text"
+            role="combobox"
+            aria-label="Search commands"
+            aria-expanded={filtered.length > 0}
+            aria-controls={listId}
+            aria-activedescendant={active ? `${listId}-${active.id}` : undefined}
+            onKeyDown={onSearchKeyDown}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type to filter entries..."
             className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
           />
         </div>
-        <div className="flex items-center gap-1 shrink-0">
-          {(["All Types", "Colors", "Extensions"] as const).map((t) => (
+        <div className="flex flex-wrap items-center gap-1">
+          {(["All Types", "Commands", "Colors", "Extensions"] as const).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTypeFilter(t)}
+              aria-pressed={typeFilter === t}
               className={`rounded-[6px] px-2 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
                 typeFilter === t
                   ? "bg-white/14 text-white"
@@ -67,10 +92,10 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
 
       {/* Split List + Inspector */}
       <div className="grid grid-cols-1 md:grid-cols-[1.05fr_1fr] min-h-[290px]">
-        <div className="border-b md:border-b-0 md:border-r border-white/10 p-2 space-y-0.5">
+        <div id={listId} role="listbox" aria-label="Search results" className="border-b md:border-b-0 md:border-r border-white/10 p-2 space-y-0.5">
           {filtered.length === 0 ? (
             <div className="p-6 text-center font-mono text-xs text-zinc-500">
-              No matching entries. Clear search to reset.
+              No matching entries. Press Escape to clear filters.
             </div>
           ) : (
             filtered.map((entry) => {
@@ -78,6 +103,9 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
               return (
                 <button
                   key={entry.id}
+                  id={`${listId}-${entry.id}`}
+                  role="option"
+                  aria-selected={selected}
                   type="button"
                   onClick={() => setSelectedId(entry.id)}
                   className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-left transition-colors cursor-pointer ${

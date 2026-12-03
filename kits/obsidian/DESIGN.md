@@ -1,6 +1,6 @@
 # DESIGN.md — Obsidian Precision Workspace (v2.1.0)
 
-Machined dark-first design grammar grounded in multi-page audits of obsidian-grade engineering workspaces: 4-step luminance ladder, `1px inset` hairline borders, `#d0d6e0` silver-chrome secondary typography, hairline-divided pricing columns, and monochrome editorial cards.
+Machined dark-first design grammar grounded in multi-page audits of obsidian-grade engineering workspaces: 4-step luminance ladder, `1px inset` hairline borders, `#d0d6e0` silver-chrome secondary typography, hairline-divided pricing columns, and monochrome editorial cards. The pricing page was observed at 1440px with a 48px / 510-weight heading, 16px body text and a 72px header; these are route-specific observations, not global fixed values.
 
 ## 1. Color Matrix & Surface Ladder
 
@@ -43,8 +43,8 @@ Machined dark-first design grammar grounded in multi-page audits of obsidian-gra
 
 ## 3. Marketing Subpage Archetypes
 
-1. **Hero & Embedded 3-Pane Window (`/`)**: Clean `#08090a` void with subtle `radial-gradient(50% 50% at 50% 0%, rgba(255,255,255,0.04), transparent)` stage sheen, white `Sign up` pill (`#f7f8f8` on `#08090a`), and `1px` bordered `#0f1011` workspace window.
-2. **Vertical Hairline-Divided Pricing (`templates/PricingColumns.tsx`)**: 4-column `divide-x` layout (`Free $0`, `Basic $10`, `Business $16`, `Enterprise Custom`) with `#5e6ad2` `Billed yearly` pill toggle and highlighted `Business` white CTA pill + `#2e2e32` secondary pill.
+1. **Hero & Embedded 3-Pane Window (`/`)**: Left-aligned headline and supporting text above a wide embedded workspace, on a clean `#08090a` void with subtle `radial-gradient(50% 50% at 50% 0%, rgba(255,255,255,0.04), transparent)` stage sheen, white `Sign up` pill (`#f7f8f8` on `#08090a`), and `1px` bordered `#0f1011` workspace window.
+2. **Vertical Hairline-Divided Pricing (`templates/PricingColumns.tsx`)**: 4-column `divide-x` layout (four sample tiers, with prices chosen for the project) with `#5e6ad2` `Billed yearly` pill toggle and highlighted tier white CTA pill + `#2e2e32` secondary pill.
 3. **Monochrome / Solid-Stage Customer Editorial Grid (`templates/CustomerEditorialGrid.tsx`)**: Category filter tabs (`Featured`, `SaaS`, `AI`, `Fintech`, `Enterprise`) over 3-column `16:9` cards with centered geometric brand marks and `.ln-arrow-cta` chevron motion.
 
 ---

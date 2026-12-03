@@ -10,7 +10,7 @@
 - Token-driven `var(--popover)` container (`max-w-[540px]`) over `bg-black/60 backdrop-blur-xs`, with `ArrowUp`/`ArrowDown`/`Enter`/`Escape` navigation.
 
 ## 3. Four-Column Hairline-Divided Pricing (`templates/PricingColumns.tsx`)
-- `divide-y` / `divide-x` hairline columns (`Free $0`, `Basic $10`, `Business $16`, `Enterprise Custom`) with interactive **`Billed yearly` `#5e6ad2` pill switch**, checkmarked feature lists, and highlighted `Business` primary white pill + secondary `#2e2e32` `Contact sales` pill.
+- `divide-y` / `divide-x` hairline columns (four project-defined sample tiers) without an enclosing card border, with interactive **`Billed yearly` `#5e6ad2` pill switch**, checkmarked feature lists, and highlighted tier primary white pill + secondary `#2e2e32` `Contact sales` pill.
 
 ## 4. Filterable Customer Editorial Grid (`templates/CustomerEditorialGrid.tsx`)
 - Horizontal filter tabs (`Featured`, `SaaS`, `AI`, `Fintech`, `Enterprise`) driving a 3-column grid of `16:9` monochrome/accent case study cards with centered geometric brand marks and `.ln-arrow-cta` links.

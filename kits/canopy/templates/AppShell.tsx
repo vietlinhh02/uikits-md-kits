@@ -94,19 +94,7 @@ export function AppShell({
     <div className="flex h-full flex-col justify-between">
       <div>
         <div className="flex h-14 items-center justify-between border-b border-dashed border-[var(--border,rgba(6,35,20,0.15))] px-4">
-          <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--foreground,#062314)]">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <rect width="20" height="20" fill="#062314" />
-              <path d="M5 10L10 5L15 10L10 15L5 10Z" stroke="#4dea9c" strokeWidth="1.5" />
-              <circle cx="10" cy="10" r="1.5" fill="#4dea9c" />
-            </svg>
+          <div className="flex items-center font-mono text-xs font-semibold text-[var(--foreground,#062314)]">
             <span>{brandName}</span>
           </div>
           <button

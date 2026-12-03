@@ -9,7 +9,7 @@ export function StatusBadge({ label, tone = "neutral" }: { label: string; tone?:
     success: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
     warning: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
     error: "border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400",
-    neutral: "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)]",
+    neutral: "border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)]",
   };
 
   return (

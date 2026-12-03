@@ -46,17 +46,20 @@ export function MeshHeroBackdrop({
     };
 
     resize();
-    window.addEventListener("resize", resize);
+
 
     const io = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !reducedMotion && !rafId) rafId = requestAnimationFrame(draw);
+        if (!isVisible && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       },
       { threshold: 0.05 }
     );
     io.observe(canvas);
 
     const draw = () => {
+      rafId = 0;
       const rect = canvas.getBoundingClientRect();
       const w = rect.width;
       const h = rect.height;
@@ -102,12 +105,14 @@ export function MeshHeroBackdrop({
       }
     };
 
+    const handleResize = () => { resize(); if (reducedMotion) draw(); };
+    window.addEventListener("resize", handleResize);
     draw();
 
     return () => {
       cancelAnimationFrame(rafId);
       io.disconnect();
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [variant]);
 
