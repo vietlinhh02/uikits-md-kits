@@ -1,7 +1,7 @@
 {
   "id": "strata",
   "name": "Strata \u2014 Database Studio",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "devtools-database",
   "license": "MIT",
@@ -40,7 +40,7 @@
   "typography": {
     "sans": "Inter",
     "mono": "JetBrains Mono",
-    "display": "Inter"
+    "display": "Manrope"
   },
   "breakpoints": {
     "sm": "640px",
@@ -94,6 +94,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/DatabaseStudioShell.tsx",
+    "templates/SqlSchemaExplorer.tsx",
+    "templates/RlsPolicyMatrix.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",
