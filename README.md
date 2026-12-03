@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero-banner.png" alt="uikits.md — Open UI Skill Registry · 17 Production Packs" width="100%" />
+  <img src="assets/hero-banner.png" alt="uikits.tech — Open UI Skill Registry · 18 Production Packs" width="100%" />
 </p>
 
 <h1 align="center">uikits-md / kits</h1>
@@ -11,10 +11,10 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-09090b?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/UI_Skill_Packs-17-09090b?style=flat-square" alt="17 UI Skill Packs" />
+  <img src="https://img.shields.io/badge/UI_Skill_Packs-18-09090b?style=flat-square" alt="18 UI Skill Packs" />
   <img src="https://img.shields.io/badge/Accessibility-WCAG_2.2_AA%2B-09090b?style=flat-square" alt="WCAG 2.2 AA+" />
   <img src="https://img.shields.io/badge/Tokens-W3C_DTCG_%2B_CSS-09090b?style=flat-square" alt="W3C DTCG + CSS" />
-  <a href="https://uikits.md"><img src="https://img.shields.io/badge/Live_Preview-uikits.md-09090b?style=flat-square" alt="uikits.md" /></a>
+  <a href="https://uikits.tech"><img src="https://img.shields.io/badge/Live_Preview-uikits.tech-09090b?style=flat-square" alt="uikits.tech" /></a>
 </p>
 
 ---
@@ -61,14 +61,15 @@ Read kits/canopy/SKILL.md and follow DESIGN.md, MOTION.md, APP_PATTERNS.md, and 
 
 ---
 
-## All 17 Production UI Skill Packs
+## All 18 Production UI Skill Packs
 
 <p align="center">
-  <img src="assets/kits-showcase.png" alt="17 Production UI Skill Packs Showcase" width="100%" />
+  <img src="assets/kits-showcase.png" alt="18 Production UI Skill Packs Showcase" width="100%" />
 </p>
 
 | Pack | Name | Category | Typography | Files | Browse |
 | :--- | :--- | :--- | :--- | :---: | :--- |
+| **`aether`** | Aether — Weightless Frontier | `ai-platform` | `Plus Jakarta Sans` + `JetBrains Mono` | 26 | [kits/aether](./kits/aether) |
 | **`alabaster`** | Alabaster — Warm Editorial | `ai-editorial` | `Inter` + `JetBrains Mono` | 25 | [kits/alabaster](./kits/alabaster) |
 | **`arcade`** | Arcade — Creator Commerce | `ecommerce-creators` | `Inter` + `Space Mono` | 26 | [kits/arcade](./kits/arcade) |
 | **`beacon`** | Beacon — Glass Launcher | `developer-tool` | `Inter` + `JetBrains Mono` | 25 | [kits/beacon](./kits/beacon) |
