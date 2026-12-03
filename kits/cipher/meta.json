@@ -1,7 +1,7 @@
 {
   "id": "cipher",
   "name": "Cipher \u2014 Developer API Craft",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "devtools-api",
   "license": "MIT",
@@ -97,6 +97,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/ApiConsoleShell.tsx",
+    "templates/SdkEmailTester.tsx",
+    "templates/WebhookDeliveryTable.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",

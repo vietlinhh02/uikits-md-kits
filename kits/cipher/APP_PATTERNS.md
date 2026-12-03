@@ -1,23 +1,17 @@
-# APP_PATTERNS.md — Cipher — Developer API Craft Application Patterns (v2.0.0)
+# APP_PATTERNS.md — Cipher — Developer API Craft Application Patterns (v2.1.0)
 
-## 1. AppShell & Navigation
-- Use `templates/ApiConsoleShell.tsx` for authenticated workspaces and consoles.
-- Include a sticky top bar (`h-14`), collapsible mobile drawer (`List` / `X` from `@phosphor-icons/react`), and `⌘K` search trigger.
+## 1. Console Shell & Navigation (`templates/ApiConsoleShell.tsx`)
+- Uses `var(--background)`, `var(--surface)`, `var(--foreground)`, `var(--border)`, and `var(--accent)` throughout for seamless Dark (`#000000`/`#141517`) ↔ Light (`#fafafa`/`#ffffff`) parity.
+- Sticky `h-14` header sets `aria-current="page"` on active tabs and opens a `role="dialog"` `aria-modal="true"` mobile drawer with `Esc` key dismissal.
 
-## 2. Command Palette (`⌘K`)
-- `templates/CommandPalette.tsx` supports instant fuzzy filtering, `Esc` dismissal, and keyboard selection.
+## 2. Interactive SDK Email Tester (`templates/SdkEmailTester.tsx`)
+- Language pills (`Node.js`, `Go`, `cURL`) toggle formatted API client snippets using semantic `--cp-surface-deep` code backgrounds.
+- Includes editable recipient input, live `"Send Test Email"` simulator, HTTP `200 OK` badge, and JSON `id` + millisecond latency readout (`tabular-nums`).
 
-## 3. Data Tables & Metrics
-- Numeric cells, IDs, dates, and latency values MUST use `font-mono tabular-nums`.
-- Status indicators use `templates/StatusBadge.tsx` with semantic Phosphor icons (`CheckCircle`, `Warning`, `Clock`).
+## 3. Signed Webhook Delivery Stream (`templates/WebhookDeliveryTable.tsx`)
+- Filter bar switches cleanly between `all`, `2xx`, and `errors` events.
+- Clicking any webhook row expands its signed `POST` destination URL and raw JSON body inline; `"Replay"` simulates re-delivery updating status to `HTTP 200`.
 
-## 4. Auth & Settings Forms
-- Pair OAuth buttons with official multi-path SVGs (no single-letter placeholders).
-- Inline validation displays crisp `--danger` (`#ef4444`) messages below offending inputs.
-
-## 5. Mandatory App States
-Every data view must implement:
-1. **Ready**: Populated metrics, sparkline, and interactive rows.
-2. **Loading**: `animate-pulse` skeleton matching final card geometry.
-3. **Empty**: Dashed container with Phosphor icon, explanation, and primary CTA.
-4. **Error**: High-contrast error banner with `Retry` action.
+## 4. Command Palette (`⌘K`) & Complete App States
+- `<CommandPalette />` binds `⌘K`/`Ctrl+K` with `Esc` close.
+- Every API log/analytics view implements **Ready** (`<Sparkline />` + table), **Loading** (`animate-pulse` rows), **Empty** (`"No events recorded in window"` + `Send Test Email` CTA), and **Error** (`#ff6465` alert banner + `Retry`).
