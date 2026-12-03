@@ -1,23 +1,16 @@
-# APP_PATTERNS.md — Kiosk — Commerce Platform Application Patterns (v2.0.0)
+# APP_PATTERNS.md — Kiosk — Commerce Platform Application Patterns (v2.1.0)
 
-## 1. AppShell & Navigation
-- Use `templates/MerchantConsoleShell.tsx` for authenticated workspaces and consoles.
-- Include a sticky top bar (`h-14`), collapsible mobile drawer (`List` / `X` from `@phosphor-icons/react`), and `⌘K` search trigger.
+## 1. Merchant Console Shell (`templates/MerchantConsoleShell.tsx`)
+- Token-driven Dark Obsidian-Teal (`#02090a`/`#061a1c`) ↔ Light Merchant (`#ffffff`/`#f4f4f5`) parity via CSS variables.
+- Active tabs expose `aria-current="page"`; mobile drawer uses `role="dialog"`, `aria-modal="true"`, and `Esc` dismissal.
 
-## 2. Command Palette (`⌘K`)
-- `templates/CommandPalette.tsx` supports instant fuzzy filtering, `Esc` dismissal, and keyboard selection.
+## 2. Express Checkout & Uplift (`templates/StorefrontConversionCard.tsx`)
+- Left express panel supports quantity `+`/`-`, `KIOSK20` (-20%) promo code toggle, dynamic subtotal/discount/total calculation, and instant order confirmation (`Order #KSK-4092 Confirmed`).
+- Right bento panel renders the `290.7deg` obsidian-teal gradient (`98.7%`, `+15.4%`, `310ms`).
 
-## 3. Data Tables & Metrics
-- Numeric cells, IDs, dates, and latency values MUST use `font-mono tabular-nums`.
-- Status indicators use `templates/StatusBadge.tsx` with semantic Phosphor icons (`CheckCircle`, `Warning`, `Clock`).
+## 3. Batch Fulfillment Queue (`templates/MerchantOrderFulfillment.tsx`)
+- Status pills (`All`, `Unfulfilled`, `Ready`, `Shipped`) filter rows live; per-row checkboxes drive the bottom `Dispatch Labels` batch trigger.
 
-## 4. Auth & Settings Forms
-- Pair OAuth buttons with official multi-path SVGs (no single-letter placeholders).
-- Inline validation displays crisp `--danger` (`#ef4444`) messages below offending inputs.
-
-## 5. Mandatory App States
-Every data view must implement:
-1. **Ready**: Populated metrics, sparkline, and interactive rows.
-2. **Loading**: `animate-pulse` skeleton matching final card geometry.
-3. **Empty**: Dashed container with Phosphor icon, explanation, and primary CTA.
-4. **Error**: High-contrast error banner with `Retry` action.
+## 4. Command Palette (`⌘K`) & Complete App States
+- `<CommandPalette />` binds `⌘K`/`Ctrl+K` with `Esc` close.
+- Every view implements **Ready**, **Loading**, **Empty**, and **Error** (`#ef4444`) states cleanly.

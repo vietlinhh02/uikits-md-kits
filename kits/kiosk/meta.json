@@ -1,7 +1,7 @@
 {
   "id": "kiosk",
   "name": "Kiosk \u2014 Commerce Platform",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "ecommerce-platform",
   "license": "MIT",
@@ -94,6 +94,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/MerchantConsoleShell.tsx",
+    "templates/StorefrontConversionCard.tsx",
+    "templates/MerchantOrderFulfillment.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",
