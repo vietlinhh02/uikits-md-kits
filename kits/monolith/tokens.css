@@ -1,4 +1,4 @@
-/* uikit-monolith v1.0.0 — Design System Tokens (Monolith — Stark Cloud)
+/* uikit-monolith v2.1.0 — Design System Tokens (Monolith — Stark Cloud)
  * Grounded in live https://example.com/ (#fafafa canvas, #ffffff cards, #171717 ink, Geist + Geist Mono)
  */
 
@@ -14,7 +14,10 @@
   --vc-border-strong: rgba(0, 0, 0, 0.14);
 
   /* Functional accents */
-  --vc-blue: #0070f3;
+  --vc-blue: #0072f5;
+  --vc-blue-sky: #52aeff;
+  --vc-slate-muted: #4d4d4d;
+  --vc-customers-bg: #ebebeb;
   --vc-cyan: #50e3c2;
   --vc-amber: #f5a623;
   --vc-error: #ee0000;
@@ -27,9 +30,26 @@
 
   /* Motion */
   --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vc-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --vc-ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
   --vc-dur-fast: 150ms;
   --vc-dur-med: 280ms;
-  --vc-dur-reveal: 520ms;
+  --vc-dur-reveal: 460ms;
+}
+
+.vc-blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--vc-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vc-border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.vc-hatched-band {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    var(--vc-border) 8px 9px
+  );
 }
 
 .vc-root {

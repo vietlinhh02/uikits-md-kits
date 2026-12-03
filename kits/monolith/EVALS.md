@@ -1,4 +1,4 @@
-# EVALS.md — Stark Monochrome Acceptance Suite (v2.0.0)
+# EVALS.md — Stark Monochrome Acceptance Suite (v2.1.0)
 
 1. **Cloud Landing**: `#fafafa` monochrome hero, `Geist` weight-400 tight-tracked H1, `<DeployStatusPill>`, and `<ScrollReveal>` (0 stuck `opacity: 0`).
 2. **Deployment Console**: `<DeploymentShell>`, `<BuildLogStream>`, KPI cards with `<Sparkline>`, and Loading/Empty/Error states.

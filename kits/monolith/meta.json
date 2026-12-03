@@ -1,7 +1,7 @@
 {
   "id": "monolith",
   "name": "Monolith \u2014 Stark Cloud",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "cloud-infra",
   "license": "MIT",
@@ -96,6 +96,7 @@
     "tokens/figma-variables.json",
     "meta.json",
     "templates/ScrollReveal.tsx",
+    "templates/BlueprintGridHero.tsx",
     "templates/DeploymentShell.tsx",
     "templates/BuildLogStream.tsx",
     "templates/DeployStatusPill.tsx",

@@ -31,7 +31,7 @@ export function BuildLogStream({
   };
 
   return (
-    <div className="overflow-hidden rounded-[8px] border border-[#eaeaea] bg-[#111111] text-zinc-100">
+    <div className="overflow-hidden rounded-[8px] border border-[var(--border,#eaeaea)] bg-[#111111] text-zinc-100">
       <div className="flex items-center justify-between border-b border-white/10 bg-[#171717] px-3.5 py-2">
         <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-400">
           <Terminal className="h-3.5 w-3.5 text-zinc-300" />

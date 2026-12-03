@@ -1,4 +1,4 @@
-# Monolith — Stark Cloud (`uikit-monolith` v2.0.0)
+# Monolith — Stark Cloud (`uikit-monolith` v2.1.0)
 
 Stark monochrome design system for cloud deployments, build log streams, and developer infrastructure consoles. Features `#fafafa` / `#000000` monochrome contrast, `1px` `#eaeaea` hairlines, `Geist` + `Geist Mono` typography, Light & Dark modes, W3C DTCG tokens, Tailwind v4 `@theme`, Figma variables, and 5 drop-in React/TSX templates including `DeploymentShell`, `BuildLogStream`, and `Sparkline`.
 

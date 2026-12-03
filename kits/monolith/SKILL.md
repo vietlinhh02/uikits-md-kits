@@ -5,7 +5,7 @@ license: MIT
 compatibility: "React 18+/19+, Next.js 14+/16+, Tailwind CSS v4, TypeScript 5+"
 metadata:
   id: "monolith"
-  version: "2.0.0"
+  version: "2.1.0"
   category: "cloud-infra"
   status: "stable"
   author: "uikits-md"
@@ -14,7 +14,7 @@ metadata:
   preview: "/previews/monolith-hero.webp"
 ---
 
-# uikit-monolith — Master Execution Protocol (v2.0.0)
+# uikit-monolith — Master Execution Protocol (v2.1.0)
 
 You are building UI with the **Monolith — Stark Cloud** UI Skill Pack (`tokens/` + `templates/` + governance/eval specs). Pair with `registry/backbone/` (`uikit-backbone`) for full 27-component and 6-page-recipe coverage.
 
@@ -27,7 +27,7 @@ Build ultra-clean `#fafafa` surfaces, `#ffffff` hairline cards (`1px solid #eaea
 
 | User Task | Required Spec Files | Drop-In Templates to Copy / Use |
 | :--- | :--- | :--- |
-| **Cloud Landing / Platform Page** | `DESIGN.md`, `MOTION.md`, `ASSETS.md`, `tokens.css` | `templates/ScrollReveal.tsx`, `templates/DeployStatusPill.tsx` |
+| **Cloud Landing / Platform Page** | `DESIGN.md`, `MOTION.md`, `ASSETS.md`, `tokens.css` | `templates/BlueprintGridHero.tsx`, `templates/ScrollReveal.tsx`, `templates/DeployStatusPill.tsx` |
 | **Deployment Console / Dashboard** | `DESIGN.md`, `APP_PATTERNS.md`, `MOTION.md`, `tokens.css` | `templates/DeploymentShell.tsx`, `templates/BuildLogStream.tsx`, `templates/DeployStatusPill.tsx` |
 | **Auth (`/login`, `/signup`)** | `DESIGN.md`, `APP_PATTERNS.md` (§3), `tokens.css` | `templates/DeployStatusPill.tsx` |
 | **Env Vars, Domains & Settings** | `DESIGN.md`, `APP_PATTERNS.md` (§4–§5), `tokens.css` | `templates/DeploymentShell.tsx` |
@@ -48,8 +48,8 @@ Build ultra-clean `#fafafa` surfaces, `#ffffff` hairline cards (`1px solid #eaea
 
 ## 3. The 12-Point Automatic First-Pass Contract
 
-1. **Stark Neutral Ground (`#fafafa`) + Pure Card Lift (`#ffffff`)**: Separate surfaces exclusively via crisp `1px solid #eaeaea` hairlines—never fuzzy dark shadows or saturated backgrounds.
-2. **Regular Weight `400` Display Tracking**: Style hero H1 headings (`clamp(36px, 4.5vw, 64px)`) with `font-weight: 400` and tight `-0.04em` letter spacing (`Agentic Infrastructure`), matching live `example.com`.
+1. **Stark Neutral Ground (`#fafafa`) + Orthogonal Blueprint Grid (`BlueprintGridHero.tsx`)**: Separate surfaces via crisp `1px solid var(--border)` orthogonal grid rails, corner `+` crosshairs, and `-45deg` diagonal hatched spacer bands (`.vc-hatched-band`).
+2. **Regular Weight `400` Tight `-0.055em` Display Tracking**: Style hero H1 (`64px`) with `font-weight: 400`, `"calt" 0, "rlig", "ss11"`, and tight `-0.055em` to `-0.06em` tracking alongside `#4d4d4d` muted subcopy.
 3. **Marketing Pill vs Console Square Restraint**: Marketing hero CTAs (`Deploy now`, `Talk to sales`) use `rounded-full` pills; operational dashboard inputs, project rows, log blocks, and env buttons use sharp `6px–8px` radii.
 4. **Pure Triangle Emblem + Monochrome Partner Bar**: Render Monolith's sharp geometric triangle SVG (`M12 2L2 20h20L12 2z`) alongside monochrome neutral partner wordmarks (`Northstar`, `Canopy`, `Meridian`, `Solstice`, `Forge`).
 5. **High-Signal Semantic Status Pills**: Reserve color strictly for status semantics — `#50e3c2` (`Ready`), `#f5a623` (`Building` with subtle pulse), `#ee0000` (`Error`), and `#0070f3` (`Edge Blue` focus/links).
