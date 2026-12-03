@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0] - 2026-12-03
+
+### Improved
+- `templates/AppShell.tsx`: Replaced hardcoded light-mode hexes (`#062314`, `#fafbf9`, `#f6fbf8`, `#118d4f`) with semantic CSS variables (`var(--background)`, `var(--surface)`, `var(--card)`, `var(--border)`, `var(--foreground)`, `var(--accent)`) for seamless `[data-theme="dark"]` / `.dark` parity.
+- `tokens.css`: Removed `filter: blur(10px)` from `.scroll-reveal` transitions in favor of crisp compositor-only `520ms` translate + opacity settle (preserving atmospheric `.bento-mesh` ambient glow).
+
 ## [2.0.0] - 2026-12-02
 
 ### Added

@@ -1,4 +1,4 @@
-# ACCESSIBILITY.md — Forest Technical WCAG 2.2 AA Contract (v2.0.0)
+# ACCESSIBILITY.md — Forest Technical WCAG 2.2 AA Contract (v2.1.0)
 
 1. **Skip Link & Landmarks (All Pages)**: Every page—including standalone Marketing/Landing pages that do not use `AppShell`—MUST render `<a href="#main-content" className="sr-only focus:not-sr-only ...">Skip to content</a>` as the first focusable element and `<main id="main-content">`.
 2. **Active Navigation**: Current nav items carry `aria-current="page"`.

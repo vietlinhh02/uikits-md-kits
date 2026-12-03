@@ -1,4 +1,4 @@
-# EVALS.md — Canopy Forest Technical Acceptance Suite (v2.0.0)
+# EVALS.md — Canopy Forest Technical Acceptance Suite (v2.1.0)
 
 1. **Landing**: Hero with `.hero-bg-layer`, `.hero-line`, `<TypewriterHeading>`, `<WireframeCanvas>`, `<ScrollReveal>` (0 stuck `opacity: 0`).
 2. **Dashboard**: `<AppShell>`, KPI cards with `<Sparkline>`, `<NodeGraph>` with zoom & cluster legend, and data table with Loading/Empty/Error states.

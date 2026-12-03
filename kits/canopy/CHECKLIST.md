@@ -33,7 +33,7 @@ Run every verification check below before declaring any `uikit-canopy` build com
 
 ---
 
-## 5. Brand-Safety, License & Accessibility Gate (v2.0.0)
+## 5. Brand-Safety, License & Accessibility Gate (v2.1.0)
 - [ ] `<body>` and surface containers use semantic CSS variables (`bg-[var(--background)]`, `text-[var(--foreground)]`, `bg-[var(--surface)]`) so `[data-theme="dark"]` / `.dark` switches cleanly.
 - [ ] Every page (including standalone Landing pages) renders a keyboard-first `<a href="#main-content">` skip link.
 - [ ] Zero third-party trademarks or borrowed product copy in final deployed UI (`NOTICE.md`).

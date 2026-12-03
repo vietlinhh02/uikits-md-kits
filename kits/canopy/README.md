@@ -1,4 +1,4 @@
-# Canopy — Forest Technical (`uikit-canopy` v2.0.0)
+# Canopy — Forest Technical (`uikit-canopy` v2.1.0)
 
 Technical editorial design system for AI devtools, code graphs, and developer consoles. Features sharp `0–2px` geometry, dashed structural grids, L-shaped corner brackets, Forest Technical light & dark themes, W3C DTCG tokens, Tailwind v4 `@theme`, Figma variables, and 7 drop-in React/TSX templates including `NodeGraph` and `Sparkline`.
 

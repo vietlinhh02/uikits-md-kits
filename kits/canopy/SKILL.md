@@ -5,7 +5,7 @@ license: MIT
 compatibility: "React 18+/19+, Next.js 14+/16+, Tailwind CSS v4, TypeScript 5+"
 metadata:
   id: "canopy"
-  version: "2.0.0"
+  version: "2.1.0"
   category: "devtools-ai"
   status: "stable"
   author: "uikits-md"
@@ -14,7 +14,7 @@ metadata:
   preview: "/previews/canopy-hero.webp"
 ---
 
-# uikit-canopy — Master Execution Protocol (v2.0.0)
+# uikit-canopy — Master Execution Protocol (v2.1.0)
 
 You are building UI with the **Canopy — Forest Technical** UI Skill Pack (`tokens/` + `templates/` + governance/eval specs). Pair with `registry/backbone/` (`uikit-backbone`) for full 27-component and 6-page-recipe coverage.
 
