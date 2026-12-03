@@ -1,44 +1,49 @@
-# DESIGN.md — Chassis — Industrial Hardware (v2.0.0)
+# DESIGN.md — Chassis — Industrial Hardware (v2.1.0)
 
-## 1. Visual Thesis & Aesthetic Identity
-
-Molded matte aluminum hardware grid (#e5e5e3) paired with a pitch-black (#000000) wireframe schematic header, bevelled numbered modules, Space Mono technical readouts, and #ff4d00 safety-orange detents.
+Molded matte brushed-aluminum hardware UI (`#d3d4d7` -> `#e5e5e5` -> `#eaeae8`) paired with pitch-black (`#000000` / `#f1f2f2`) OLED schematic meter bays, `8.67px` bevelled modules, `Space Mono` readouts, and `#ff4d00` safety-orange tactile detents.
 
 ---
 
-## 2. Complete Color Token Matrix & Contrast Pairings
+## 1. Complete Color Token Matrix & Light/Dark Pairings
 
-| Token | Value | Role | Approved Contrast Usage |
+| Token | Light Mode (Aluminum) | Dark Mode (`.dark` Obsidian Rig) | Role & Approved Usage |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#e5e5e3` | Primary page & canvas background | Pair with `--ink` (`#111111`) |
-| `--surface` | `#eaeae8` | Elevated panel, sidebar, and card surface | Pair with `--ink` and `--muted` |
-| `--ink` | `#111111` | Primary body copy, headlines, and active controls | High-contrast primary foreground |
-| `--muted` | `#555552` | Secondary metadata, timestamps, captions | WCAG AA body/caption compliant |
-| `--accent` | `#ff4d00` | Primary interactive focus, links, active states | Focus rings & primary buttons |
-| `--highlight` | `#000000` | Secondary emphasis & data-viz series | Badges, highlights, secondary actions |
-| `--danger` | `#d92d20` | Validation errors, destructive buttons, alerts | Alert banners & error states |
-| `--border` | `color-mix(in srgb, #111111 14%, transparent)` | Hairline dividers and card outlines | Structural separation |
-
-> **Semantic Token Rule**: Always reference `var(--bg)`, `var(--surface)`, `var(--ink)`, `var(--muted)`, `var(--accent)`, and `var(--border)` so switching to `.dark` (`#111111` / `#1c1c1a` / `#eaeae8`) works automatically.
+| `--background` | `#d3d4d7` | `#111111` | Primary CNC aluminum / anodized chassis canvas |
+| `--surface` | `#e5e5e5` | `#1c1c1a` | Top transport shell, module grid stage, & sequencer tray |
+| `--card` | `#eaeae8` | `#1c1c1a` | Embossed hardware tile faces & rotary encoder bays |
+| `--ch-bay-black` | `#000000` | `#000000` | High-contrast OLED readout screen & schematic bar (`#f1f2f2` ink) |
+| `--foreground` | `#000000` | `#f1f2f2` | Sharp technical headers, knob indices, dial markers (`14.4:1` AAA) |
+| `--muted-foreground` | `#555552` | `#a1a19c` | Parameter units (`dB`, `Hz`, `BPM`), port labels |
+| `--primary` / `--accent` | `#ff4d00` | `#ff4d00` | Safety-orange Play button, armed step pads, active LED rings |
+| `--highlight` | `#000000` | `#f1f2f2` | Secondary monochrome switch detents & high-contrast outlines |
+| `--destructive` | `#d92d20` | `#f87171` | Channel `MUTE` LED, DSP clip alert, destructive reset |
+| `--border` | `rgba(0,0,0,0.16)` | `rgba(241,242,242,0.16)` | Precision module grid seams & control grooves |
 
 ---
 
-## 3. Typography Scale & Tailwind Recipes
+## 2. Structural Geometry, Embossing & Radii Grammar
+
+- **Empirically Observed Hardware Bezel Radius**: `8.67px` (`--ch-bezel-radius`) on module enclosures; `2px`–`4px` chamfered corners on keycaps and step pads.
+- **2-Sided Aluminum Emboss (`--ch-emboss`)**:
+  `inset 1px 1px 0 rgba(255,255,255,0.85), inset -1px -1px 0 rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08)`
+- **Tactile Keycap Shadow (`--ch-detent-shadow`)**: `0 2px 0 rgba(0, 0, 0, 0.18)`.
+
+---
+
+## 3. Typography Scale (`Space Grotesk` + `Space Mono`)
 
 | Role | Font Family | Size (Mobile → Desktop) | Weight | Tailwind Recipe |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hero H1** | `Space Mono` | `32px` → `48px` → `56px` | `600` | `text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.04]` |
-| **Section H2** | `Space Mono` | `24px` → `36px` | `600` | `text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.12]` |
-| **App Page H1** | `Space Grotesk` | `20px` → `24px` | `600` | `text-xl sm:text-2xl font-semibold tracking-tight` |
-| **Card Title** | `Space Grotesk` | `14px` → `16px` | `600` | `text-sm sm:text-base font-semibold` |
-| **Body Copy** | `Space Grotesk` | `14px` → `15px` | `400` | `text-sm leading-relaxed` |
-| **KPI Metric** | `Space Mono` | `24px` → `32px` | `600` | `font-mono text-2xl sm:text-3xl font-semibold tabular-nums` |
-| **Micro Label** | `Space Mono` | `10px` → `11px` | `500` | `font-mono text-[11px] uppercase tracking-wider` |
+| **Product Series H1** | `Space Grotesk` | `28px` → `44px` | `600` | `font-sans text-3xl sm:text-[44px] font-semibold tracking-tight leading-[1.08]` |
+| **Section H2** | `Space Grotesk` | `20px` → `28px` | `600` | `font-sans text-xl sm:text-3xl font-semibold tracking-tight` |
+| **Module Code** | `Space Mono` | `12px` → `14px` | `700` | `font-mono text-xs font-bold tracking-wider uppercase` |
+| **OLED Readout / BPM** | `Space Mono` | `12px` → `20px` | `700` | `font-mono text-sm font-bold tabular-nums` |
+| **Panel Engraving** | `Space Mono` | `10px` → `11px` | `400`/`500` | `font-mono text-[10.5px] uppercase tracking-[0.06em]` |
 
 ---
 
-## 4. Surface Geometry & Elevation
+## 4. Card Archetypes & WCAG Contrast
 
-- **Corner Radius**: Base `--radius: 0.25rem`. Keep buttons, inputs, and cards aligned to this radius discipline.
-- **Hairline Borders**: Use `1px solid var(--border)` rather than heavy drop shadows on data cards; reserve elevated shadows for floating overlays (`CommandPalette`, popovers).
-- **Spacing Rhythm**: Use `4px`/`8px` grid multiples (`gap-3`, `gap-4`, `p-4`, `p-6`).
+- **Rotary Encoder Grid (`templates/HardwareKnobGrid.tsx`)**: 4-column interactive SVG dials with `MUTE` LED toggle, Play/Pause transport, and BPM stepper.
+- **16-Step Pattern Sequencer (`templates/SequencerStepMatrix.tsx`)**: Tactile keycap matrix with beat quarter-note shading, active step ring, `RANDOM`, and `CLEAR`.
+- **Contrast Verified**: `#000000` on `#d3d4d7` (**14.4:1 AAA**), `#f1f2f2` on `#000000` (**18.7:1 AAA**).

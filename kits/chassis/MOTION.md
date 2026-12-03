@@ -1,36 +1,34 @@
-# MOTION.md — Chassis — Industrial Hardware Motion Primitives (v2.0.0)
+# MOTION.md — Chassis — Industrial Hardware Motion Primitives (v2.1.0)
 
-## 1. Signature Motion: Mechanical Detent & LED Pulse
+Snappy, deterministic mechanical travel (`120ms` physical key press + `chBulge` detent pulse) strictly using GPU-composited properties (`transform`, `opacity`).
 
-- **Primary Curve**: `cubic-bezier(0.22, 1, 0.36, 1)` (fast deceleration, zero overshoot).
-- **Duration Budget**:
-  - Micro-interactions (hover, toggle, badge): `150ms`–`200ms`
-  - Overlay & Command Palette entrance: `220ms`
-  - Scroll & Stagger Reveals: `420ms`–`520ms` with `65ms`–`75ms` stagger step
+---
+
+## 1. Signature Motion Curves & Timing Budgets
+
+| Primitive | Curve (`cubic-bezier`) | Duration | Usage |
+| :--- | :--- | :--- | :--- |
+| **Mechanical Detent (`--ease-detent`)** | `cubic-bezier(0.22, 1, 0.36, 1)` | `120ms`–`380ms` | Rotary dial rotation, step pad depress (`translateY(1px)`), scroll reveal |
+| **Arrow Glide (`--ease-snap`)** | `cubic-bezier(0.25, 1, 0.5, 1)` | `180ms` | Schematic navigation & arrow hover slide |
+
+---
 
 ## 2. CSS Keyframes (`tokens.css`)
 
 ```css
+@keyframes chBulge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
 @keyframes chFadeRise {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
-@keyframes chSweep {
-  0% { transform: translateX(-100%); opacity: 0; }
-  35% { opacity: 0.9; }
-  100% { transform: translateX(100%); opacity: 0; }
-}
 ```
 
-## 3. Reduced Motion Mandate
+---
 
-Always wrap animations and `<ScrollReveal />` transitions in:
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+## 3. Reduced Motion & Accessibility
+
+`@media (prefers-reduced-motion: reduce)` and `ScrollReveal.tsx` skip entrance slides immediately while retaining instant color/ring state feedback on tactile buttons.

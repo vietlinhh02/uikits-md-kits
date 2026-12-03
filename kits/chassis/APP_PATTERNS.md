@@ -1,23 +1,16 @@
-# APP_PATTERNS.md — Chassis — Industrial Hardware Application Patterns (v2.0.0)
+# APP_PATTERNS.md — Chassis — Industrial Hardware Application Patterns (v2.1.0)
 
-## 1. AppShell & Navigation
-- Use `templates/HardwareGridShell.tsx` for authenticated workspaces and consoles.
-- Include a sticky top bar (`h-14`), collapsible mobile drawer (`List` / `X` from `@phosphor-icons/react`), and `⌘K` search trigger.
+## 1. Hardware Grid Shell (`templates/HardwareGridShell.tsx`)
+- Token-driven Light (`#d3d4d7`/`#e5e5e5`) ↔ Dark (`#111111`/`#1c1c1a`) parity via semantic CSS variables.
+- Active tabs expose `aria-current="page"`; mobile drawer uses `role="dialog"`, `aria-modal="true"`, and `Esc` close.
 
-## 2. Command Palette (`⌘K`)
-- `templates/CommandPalette.tsx` supports instant fuzzy filtering, `Esc` dismissal, and keyboard selection.
+## 2. Rotary Encoder Console (`templates/HardwareKnobGrid.tsx`)
+- Top OLED pitch-black bay (`#000000`) shows transport Play/Pause status, active parameter name, and live BPM stepper.
+- Four embossed channel strips render live SVG rotation angles (`-135deg` to `+135deg`), `+`/`-` detents, and `MUTE`/`ON` toggle buttons.
 
-## 3. Data Tables & Metrics
-- Numeric cells, IDs, dates, and latency values MUST use `font-mono tabular-nums`.
-- Status indicators use `templates/StatusBadge.tsx` with semantic Phosphor icons (`CheckCircle`, `Warning`, `Clock`).
+## 3. 16-Step Sequencer Matrix (`templates/SequencerStepMatrix.tsx`)
+- Horizontal 16-beat pattern grid (`KICK`, `SNARE`, `SYNTH`) with `aria-pressed` state, safety-orange illuminated step detents, quarter-beat shading, and `RANDOM`/`CLEAR` rack controls.
 
-## 4. Auth & Settings Forms
-- Pair OAuth buttons with official multi-path SVGs (no single-letter placeholders).
-- Inline validation displays crisp `--danger` (`#d92d20`) messages below offending inputs.
-
-## 5. Mandatory App States
-Every data view must implement:
-1. **Ready**: Populated metrics, sparkline, and interactive rows.
-2. **Loading**: `animate-pulse` skeleton matching final card geometry.
-3. **Empty**: Dashed container with Phosphor icon, explanation, and primary CTA.
-4. **Error**: High-contrast error banner with `Retry` action.
+## 4. Command Palette (`⌘K`) & Complete App States
+- `<CommandPalette />` binds `⌘K`/`Ctrl+K` with `Esc` close.
+- Every hardware console implements **Ready** (`<Sparkline />` + encoders), **Loading** (`animate-pulse` rack), **Empty** (`"Rack bay empty"` + `Mount Module`), and **Error** (`#d92d20` DSP Overload alert + `Reset`).

@@ -1,6 +1,8 @@
-# ACCESSIBILITY.md — Chassis — Industrial Hardware (v2.0.0)
+# ACCESSIBILITY.md — Chassis — Industrial Hardware WCAG 2.2 AA Contract (v2.1.0)
 
-- **Contrast Target**: WCAG 2.2 AA (`4.5:1` body text, `3:1` large headings & UI controls).
-- **Landmarks**: Include `<SkipLink />` and `<main id="main-content">` on every page.
-- **Focus Visible**: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`.
-- **Keyboard**: `Esc` closes overlays, `⌘K` opens command palette, interactive buttons use `<button type="button">`.
+1. **Skip Link & Landmarks**: First child in `<HardwareGridShell />` is `<a href="#main-content" className="sr-only focus:not-sr-only ...">Skip to content</a>` paired with `<main id="main-content">`.
+2. **Toggle & Sequencer Semantics**: Sequencer pads use `aria-pressed`; channel `MUTE` & transport buttons expose explicit text/aria-labels; active nav tabs set `aria-current="page"`.
+3. **Drawer & Command Dialog**: Mobile nav drawer and `<CommandPalette />` implement `role="dialog"`, `aria-modal="true"`, and `Esc` close.
+4. **Rotary Encoder Keyboard Parity**: Always pair visual SVG dials with focusable `-` and `+` buttons (`aria-label="Decrease ..."`) so keyboard/screen-reader users can step exact values.
+5. **Focus Rings & Forced Colors**: `:focus-visible` renders `2px solid var(--focus-ring)` (`#ff4d00`) and honors `@media (forced-colors: active)` and `@media (prefers-reduced-motion: reduce)`.
+6. **Sparkline Semantics**: `<Sparkline />` sets `role="img"` + descriptive `aria-label`.

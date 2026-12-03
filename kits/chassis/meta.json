@@ -1,7 +1,7 @@
 {
   "id": "chassis",
   "name": "Chassis \u2014 Industrial Hardware",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "hardware-industrial",
   "license": "MIT",
@@ -96,6 +96,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/HardwareGridShell.tsx",
+    "templates/HardwareKnobGrid.tsx",
+    "templates/SequencerStepMatrix.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",

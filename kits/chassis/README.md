@@ -1,4 +1,4 @@
-# Chassis — Industrial Hardware (`uikit-chassis` v2.0.0)
+# Chassis — Industrial Hardware (`uikit-chassis` v2.1.0)
 
 Molded matte aluminum grid and pitch-black technical schematic bar with safety-orange hardware accents.
 
