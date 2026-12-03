@@ -1,12 +1,17 @@
-# MOTION.md — Canvas — Multiplayer Studio Motion Primitives (v2.0.0)
+# MOTION.md — Canvas — Multiplayer Studio Motion Primitives (v2.1.0)
 
-## 1. Signature Motion: Cursor Glide & Artboard Stagger
+Lightweight GPU-composited glides keep multi-artboard inspection, tool selection, and cursor badges fluid alongside interactive canvas surfaces.
 
-- **Primary Curve**: `cubic-bezier(0.22, 1, 0.36, 1)` (fast deceleration, zero overshoot).
-- **Duration Budget**:
-  - Micro-interactions (hover, toggle, badge): `150ms`–`200ms`
-  - Overlay & Command Palette entrance: `220ms`
-  - Scroll & Stagger Reveals: `420ms`–`520ms` with `65ms`–`75ms` stagger step
+---
+
+## 1. Signature Motion Curves & Timing Budgets
+
+| Primitive | Curve (`cubic-bezier`) | Duration | Usage |
+| :--- | :--- | :--- | :--- |
+| **Cursor Glide (`--ease-glide`)** | `cubic-bezier(0.22, 1, 0.36, 1)` | `150ms`–`420ms` | Collaborator pill floats, artboard stagger reveals, tool focus |
+| **Chevron & Panel Snap (`--ease-snap`)** | `cubic-bezier(0.25, 1, 0.5, 1)` | `160ms`–`200ms` | `.cv-arrow-cta` `+3px` slide & direction button toggles |
+
+---
 
 ## 2. CSS Keyframes (`tokens.css`)
 
@@ -23,14 +28,8 @@
 }
 ```
 
-## 3. Reduced Motion Mandate
+---
 
-Always wrap animations and `<ScrollReveal />` transitions in:
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+## 3. Reduced Motion & Accessibility
+
+`@media (prefers-reduced-motion: reduce)` and `ScrollReveal.tsx` disable reveal transforms immediately while keeping active selection highlights instant.

@@ -1,5 +1,5 @@
-# DATA_VIZ.md — Canvas — Multiplayer Studio (v2.0.0)
+# DATA_VIZ.md — Canvas — Multiplayer Studio Analytics (v2.1.0)
 
-- Use `templates/Sparkline.tsx` for compact trend charts with `role="img"` and descriptive `aria-label`.
-- Series primary stroke: `#0d99ff`; secondary comparison stroke: `#a259ff`.
-- Format all axis values and KPIs with `font-mono tabular-nums`.
+- **Series Palette**: `--chart-1` (`#0d99ff`), `--chart-2` (`#a259ff`), `--chart-3` (`#14ae5c`), `--chart-4` (`#f24e1e`), `--chart-5` (`#f59e0b`).
+- **Templates**: Use `templates/Sparkline.tsx` for component library adoption trends, token coverage rates, and weekly multiplayer saves.
+- **States & A11y**: Every chart defines `role="img"` + `aria-label` and maintains strict `tabular-nums`.

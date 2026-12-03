@@ -1,60 +1,275 @@
-/* Canvas — Multiplayer Studio — Design Tokens, Surfaces & Motion Primitives (v2.0.0) */
+/* Canvas — Multiplayer Studio — Design Tokens, Surfaces & Motion Primitives (v2.1.0) */
 
 :root {
-  --bg: #ffffff;
-  --background: #ffffff;
-  --surface: #f5f5f5;
-  --ink: #111111;
-  --foreground: #111111;
-  --muted: #555555;
-  --accent: #0d99ff;
-  --highlight: #a259ff;
-  --danger: #f24e1e;
-  --border: color-mix(in srgb, #111111 14%, transparent);
-  --radius: 0.75rem;
+  /* Core Multiplayer Studio Palette */
+  --cv-bg: #ffffff;
+  --cv-surface: #f5f5f5;
+  --cv-surface-stage: #fafafa;
+  --cv-dark-studio: #1e1e1e;
+  --cv-dark-rail: #252526;
+  --cv-dark-chrome: #2c2c2c;
+  --cv-ink: #111111;
+  --cv-muted: #555555;
+
+  /* Canvas Cursor & Frame Accents */
+  --cv-accent: #0d99ff;
+  --cv-violet: #a259ff;
+  --cv-green: #14ae5c;
+  --cv-danger: #f24e1e;
+
+  /* Empirically Audited Multi-Radial Ambient Mesh & Artboard Elevation */
+  --cv-mesh-ambient: radial-gradient(
+      circle at 20% 80%,
+      rgba(77, 73, 252, 0.125) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(228, 255, 151, 0.082) 0%,
+      transparent 50%
+    );
+  --cv-conic-draft: repeating-conic-gradient(
+    rgb(0, 182, 255) 0deg,
+    rgb(0, 182, 255) 18deg,
+    transparent 18deg,
+    transparent 30deg
+  );
+  --cv-inset-frame: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+  --cv-shadow-stage: 0 24px 70px rgba(0, 0, 0, 0.1);
+  --cv-focus-ring: 0 0 0 3px rgba(13, 153, 255, 0.28);
+
+  /* Fonts */
+  --cv-font-sans: var(--font-inter, "Inter", "SF Pro Display", system-ui, sans-serif);
+  --cv-font-mono: var(--font-jetbrains-mono, "JetBrains Mono", ui-monospace, monospace);
 }
 
-.dark, [data-theme="dark"] {
-  --bg: #1e1e1e;
-  --background: #1e1e1e;
-  --surface: #252526;
-  --ink: #ffffff;
-  --foreground: #ffffff;
-  --border: color-mix(in srgb, #ffffff 14%, transparent);
+.cv-root {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--cv-font-sans);
+  font-feature-settings: "kern" 1;
+  -webkit-font-smoothing: antialiased;
 }
 
 .cv-surface {
   background-color: var(--surface);
   border: 1px solid var(--border);
+  box-shadow: var(--cv-inset-frame);
   border-radius: var(--radius);
 }
 
+.cv-stage-backdrop {
+  background-color: var(--cv-surface-stage);
+  background-image: var(--cv-mesh-ambient);
+}
+
+.cv-artboard-card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--cv-inset-frame), var(--cv-shadow-stage);
+  border-radius: 16px;
+}
+
 .cv-btn-primary {
-  background-color: var(--accent);
-  color: #ffffff;
-  border-radius: var(--radius);
-  transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 8px;
+  transition:
+    opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cv-btn-primary:hover {
   opacity: 0.92;
 }
 
+.cv-arrow-cta svg,
+.cv-arrow-cta .cv-chevron {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-arrow-cta:hover svg,
+.cv-arrow-cta:hover .cv-chevron {
+  transform: translateX(3px);
+}
+
+.cv-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compositor-Only Artboard Reveal (Zero Blur Lag) */
+.cv-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 420ms var(--ease-glide, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 420ms var(--ease-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--cv-delay, 0ms);
+}
+
+.cv-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @keyframes cvFadeRise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes cvSweep {
-  0% { transform: translateX(-100%); opacity: 0; }
-  35% { opacity: 0.9; }
-  100% { transform: translateX(100%); opacity: 0; }
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .cv-reveal,
+  .cv-btn-primary,
+  .cv-arrow-cta svg {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+/* shadcn/ui & Tailwind v4 Semantic Token Bridge */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --background: #ffffff;
+  --foreground: #111111;
+  --surface: #f5f5f5;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #0d99ff;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #111111;
+  --ink: #111111;
+  --muted: #f5f5f5;
+  --muted-foreground: #555555;
+  --accent: #0d99ff;
+  --accent-foreground: #ffffff;
+  --highlight: #a259ff;
+  --danger: #f24e1e;
+  --destructive: #f24e1e;
+  --destructive-foreground: #ffffff;
+  --border: rgba(17, 17, 17, 0.14);
+  --input: rgba(17, 17, 17, 0.18);
+  --ring: #0d99ff;
+  --radius: 0.75rem;
+
+  --font-sans: var(--cv-font-sans);
+  --font-mono: var(--cv-font-mono);
+  --font-display: var(--cv-font-sans);
+
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out: var(--ease-glide);
+
+  --focus-ring: #0d99ff;
+  --selection-bg: rgba(13, 153, 255, 0.2);
+  --disabled-opacity: 0.5;
+
+  --chart-1: #0d99ff;
+  --chart-2: #a259ff;
+  --chart-3: #14ae5c;
+  --chart-4: #f24e1e;
+  --chart-5: #f59e0b;
+  --chart-grid: rgba(17, 17, 17, 0.08);
+  --chart-axis: #555555;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --background: #1e1e1e;
+  --foreground: #ffffff;
+  --surface: #252526;
+  --card: #252526;
+  --card-foreground: #ffffff;
+  --popover: #2c2c2c;
+  --popover-foreground: #ffffff;
+  --primary: #0d99ff;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2c2c;
+  --secondary-foreground: #ffffff;
+  --ink: #ffffff;
+  --muted: #2c2c2c;
+  --muted-foreground: #a1a1aa;
+  --accent: #0d99ff;
+  --accent-foreground: #ffffff;
+  --highlight: #a259ff;
+  --danger: #ff6b4a;
+  --destructive: #ff6b4a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.18);
+  --ring: #0d99ff;
+  --focus-ring: #0d99ff;
+
+  --cv-bg: #1e1e1e;
+  --cv-surface: #252526;
+  --cv-surface-stage: #181818;
+  --cv-ink: #ffffff;
+  --cv-muted: #a1a1aa;
+  --cv-inset-frame: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --cv-shadow-stage: 0 24px 70px rgba(0, 0, 0, 0.55);
+
+  --chart-1: #0d99ff;
+  --chart-2: #c084fc;
+  --chart-3: #34d399;
+  --chart-4: #fb7185;
+  --chart-5: #fbbf24;
+  --chart-grid: rgba(255, 255, 255, 0.1);
+  --chart-axis: #a1a1aa;
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (scripting: none) {
+  .cv-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-theme="dark"],
+  .dark {
+    --border: CanvasText;
+    --focus-ring: Highlight;
+    --accent: Highlight;
   }
 }

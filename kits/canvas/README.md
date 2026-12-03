@@ -1,4 +1,4 @@
-# Canvas — Multiplayer Studio (`uikit-canvas` v2.0.0)
+# Canvas — Multiplayer Studio (`uikit-canvas` v2.1.0)
 
 Crisp white multiplayer design canvas with staggered artboards, live cursors, and vibrant toolbars.
 

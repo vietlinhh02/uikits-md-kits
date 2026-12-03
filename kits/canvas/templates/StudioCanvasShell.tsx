@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { List, MagnifyingGlass, X } from "@phosphor-icons/react";
 
 export interface NavItem {
@@ -9,6 +9,10 @@ export interface NavItem {
   badge?: string;
 }
 
+/**
+ * Token-driven Canvas Multiplayer Studio shell with Light/Dark theme parity,
+ * accessible mobile dialog drawer (Esc dismissal), and ⌘K command trigger.
+ */
 export function StudioCanvasShell({
   brand,
   navItems,
@@ -26,11 +30,20 @@ export function StudioCanvasShell({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
+    <div className="min-h-screen bg-[var(--background,var(--bg))] text-[var(--foreground,var(--ink))] flex flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius)] focus:bg-[var(--accent)] focus:px-3 focus:py-1.5 focus:text-xs focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius)] focus:bg-[var(--primary)] focus:px-3 focus:py-1.5 focus:text-xs focus:text-white"
       >
         Skip to content
       </a>
@@ -40,37 +53,44 @@ export function StudioCanvasShell({
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle navigation"
-            className="sm:hidden rounded-[var(--radius)] border border-[var(--border)] p-1.5"
+            aria-label="Toggle studio navigation"
+            aria-expanded={mobileOpen}
+            className="sm:hidden rounded-[var(--radius)] border border-[var(--border)] p-1.5 cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <List className="h-4 w-4" />}
           </button>
           <span className="font-semibold tracking-tight text-sm">{brand}</span>
         </div>
 
-        <nav className="hidden sm:flex items-center gap-1.5" aria-label="Workspace navigation">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelect(item.id)}
-              className={`rounded-[var(--radius)] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                activeId === item.id
-                  ? "bg-[var(--accent)] text-white"
-                  : "text-[var(--muted)] hover:text-[var(--ink)]"
-              }`}
-            >
-              <span>{item.label}</span>
-              {item.badge && <span className="ml-1.5 font-mono text-[10px] opacity-80">{item.badge}</span>}
-            </button>
-          ))}
+        <nav className="hidden sm:flex items-center gap-1.5" aria-label="Studio navigation">
+          {navItems.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => onSelect(item.id)}
+                className={`rounded-[var(--radius)] px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-[var(--primary)] text-white"
+                    : "text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground,var(--ink))]"
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.badge && (
+                  <span className="ml-1.5 font-mono text-[10px] tabular-nums opacity-80">{item.badge}</span>
+                )}
+              </button>
+            );
+          })}
         </nav>
 
         {onOpenCommand && (
           <button
             type="button"
             onClick={onOpenCommand}
-            className="inline-flex items-center gap-2 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--background,var(--bg))] px-2.5 py-1 font-mono text-[11px] text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground,var(--ink))] cursor-pointer"
           >
             <MagnifyingGlass className="h-3.5 w-3.5" />
             <span>Search</span>
@@ -80,17 +100,33 @@ export function StudioCanvasShell({
       </header>
 
       {mobileOpen && (
-        <div className="sm:hidden border-b border-[var(--border)] bg-[var(--surface)] p-3 space-y-1">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => { onSelect(item.id); setMobileOpen(false); }}
-              className="block w-full rounded-[var(--radius)] px-3 py-2 text-left text-xs font-medium hover:bg-[var(--bg)]"
-            >
-              {item.label}
-            </button>
-          ))}
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile studio navigation"
+          className="sm:hidden border-b border-[var(--border)] bg-[var(--surface)] p-3 space-y-1"
+        >
+          {navItems.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => {
+                  onSelect(item.id);
+                  setMobileOpen(false);
+                }}
+                className={`block w-full rounded-[var(--radius)] px-3 py-2 text-left text-xs font-medium cursor-pointer ${
+                  isActive
+                    ? "bg-[var(--primary)] text-white"
+                    : "hover:bg-[var(--background,var(--bg))]"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       )}
 

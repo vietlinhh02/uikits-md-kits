@@ -1,23 +1,15 @@
-# APP_PATTERNS.md — Canvas — Multiplayer Studio Application Patterns (v2.0.0)
+# APP_PATTERNS.md — Canvas — Multiplayer Studio Application Patterns (v2.1.0)
 
-## 1. AppShell & Navigation
-- Use `templates/StudioCanvasShell.tsx` for authenticated workspaces and consoles.
-- Include a sticky top bar (`h-14`), collapsible mobile drawer (`List` / `X` from `@phosphor-icons/react`), and `⌘K` search trigger.
+## 1. Studio Shell (`templates/StudioCanvasShell.tsx`)
+- Token-driven Light (`#ffffff`/`#f5f5f5`) ↔ Dark (`#1e1e1e`/`#252526`) parity via CSS variables.
+- Sticky `h-14` chrome marks active tabs with `aria-current="page"` and renders mobile nav inside `role="dialog"` `aria-modal="true"` (`Esc` close).
 
-## 2. Command Palette (`⌘K`)
-- `templates/CommandPalette.tsx` supports instant fuzzy filtering, `Esc` dismissal, and keyboard selection.
+## 2. Multiplayer Stage (`templates/MultiplayerStage.tsx`)
+- Left tool switcher (`Cursor`, `Frame`, `Pen`, `Text`), center bounded artboard displaying active collaborator pills (`Marcus` in `#a259ff`), and coordinate telemetry.
 
-## 3. Data Tables & Metrics
-- Numeric cells, IDs, dates, and latency values MUST use `font-mono tabular-nums`.
-- Status indicators use `templates/StatusBadge.tsx` with semantic Phosphor icons (`CheckCircle`, `Warning`, `Clock`).
+## 3. Auto-Layout & Token Inspector (`templates/TokenInspectorPanel.tsx`)
+- Live Row/Column direction buttons, `gap` range (`4`–`24px`), corner radius range (`0`–`24px`), and swatch token buttons driving real-time flex geometry inside `.cv-stage-backdrop`.
 
-## 4. Auth & Settings Forms
-- Pair OAuth buttons with official multi-path SVGs (no single-letter placeholders).
-- Inline validation displays crisp `--danger` (`#f24e1e`) messages below offending inputs.
-
-## 5. Mandatory App States
-Every data view must implement:
-1. **Ready**: Populated metrics, sparkline, and interactive rows.
-2. **Loading**: `animate-pulse` skeleton matching final card geometry.
-3. **Empty**: Dashed container with Phosphor icon, explanation, and primary CTA.
-4. **Error**: High-contrast error banner with `Retry` action.
+## 4. Command Palette (`⌘K`) & Complete App States
+- `<CommandPalette />` binds `⌘K`/`Ctrl+K` with `Esc` close.
+- Every studio surface implements **Ready** (`<Sparkline />` + canvas), **Loading** (`animate-pulse` artboard), **Empty** (`"No layers on page"` + `+ New Frame`), and **Error** (`#f24e1e` sync alert + `Retry`).
