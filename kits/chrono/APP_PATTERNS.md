@@ -1,23 +1,16 @@
-# APP_PATTERNS.md — Chrono — Scheduling & Booking Application Patterns (v2.0.0)
+# APP_PATTERNS.md — Chrono — Scheduling & Booking Application Patterns (v2.1.0)
 
-## 1. AppShell & Navigation
-- Use `templates/BookingCalendarShell.tsx` for authenticated workspaces and consoles.
-- Include a sticky top bar (`h-14`), collapsible mobile drawer (`List` / `X` from `@phosphor-icons/react`), and `⌘K` search trigger.
+## 1. Scheduling Shell (`templates/BookingCalendarShell.tsx`)
+- Token-driven Light (`#ffffff`/`#f3f4f6`) ↔ Dark (`#111111`/`#1c1c1c`) parity via CSS custom properties.
+- Active navigation links expose `aria-current="page"`; mobile drawer uses `role="dialog"`, `aria-modal="true"`, and `Esc` dismissal.
 
-## 2. Command Palette (`⌘K`)
-- `templates/CommandPalette.tsx` supports instant fuzzy filtering, `Esc` dismissal, and keyboard selection.
+## 2. 3-Pane Booking Slot Picker (`templates/BookingSlotPicker.tsx`)
+- Divides into `[Host Meta] | [Monthly Grid] | [Available Time Slots]` on desktop (`divide-x`) and stacks cleanly at `390px`.
+- Interactive controls: date selection, `12h`/`24h` segmented toggle, timezone dropdown, and instant booking confirmation state (`Confirmed for ...`).
 
-## 3. Data Tables & Metrics
-- Numeric cells, IDs, dates, and latency values MUST use `font-mono tabular-nums`.
-- Status indicators use `templates/StatusBadge.tsx` with semantic Phosphor icons (`CheckCircle`, `Warning`, `Clock`).
+## 3. Weekly Availability Schedule (`templates/AvailabilityScheduleEditor.tsx`)
+- Uses semantic `role="switch"` toggles per weekday (`Monday`..`Saturday`) paired with start/end `<select>` time bounds, timezone switcher, `"Copy Mon to M–F"` shortcut, and notice buffer (`0m`/`15m`/`30m`).
 
-## 4. Auth & Settings Forms
-- Pair OAuth buttons with official multi-path SVGs (no single-letter placeholders).
-- Inline validation displays crisp `--danger` (`#ef4444`) messages below offending inputs.
-
-## 5. Mandatory App States
-Every data view must implement:
-1. **Ready**: Populated metrics, sparkline, and interactive rows.
-2. **Loading**: `animate-pulse` skeleton matching final card geometry.
-3. **Empty**: Dashed container with Phosphor icon, explanation, and primary CTA.
-4. **Error**: High-contrast error banner with `Retry` action.
+## 4. Command Palette (`⌘K`) & Complete App States
+- `<CommandPalette />` binds `⌘K`/`Ctrl+K` with `Esc` close.
+- Every scheduling view implements **Ready**, **Loading** (`animate-pulse` calendar grid), **Empty** (`"No slots available on this date"` + `Jump to next available day`), and **Error** (`#ef4444` conflict banner + `Retry`).

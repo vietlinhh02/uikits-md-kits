@@ -1,7 +1,7 @@
 {
   "id": "chrono",
   "name": "Chrono \u2014 Scheduling & Booking",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "productivity-scheduling",
   "license": "MIT",
@@ -93,6 +93,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/BookingCalendarShell.tsx",
+    "templates/BookingSlotPicker.tsx",
+    "templates/AvailabilityScheduleEditor.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",

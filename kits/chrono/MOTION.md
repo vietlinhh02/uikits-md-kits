@@ -1,12 +1,18 @@
-# MOTION.md — Chrono — Scheduling & Booking Motion Primitives (v2.0.0)
+# MOTION.md — Chrono — Scheduling & Booking Motion Primitives (v2.1.0)
 
-## 1. Signature Motion: Slot Snap & Calendar Fade
+Smooth modal decelerations and instant tactile slot snaps keep booking confirmation instantaneous while staying strictly GPU-composited (`transform`, `opacity`).
 
-- **Primary Curve**: `cubic-bezier(0.22, 1, 0.36, 1)` (fast deceleration, zero overshoot).
-- **Duration Budget**:
-  - Micro-interactions (hover, toggle, badge): `150ms`–`200ms`
-  - Overlay & Command Palette entrance: `220ms`
-  - Scroll & Stagger Reveals: `420ms`–`520ms` with `65ms`–`75ms` stagger step
+---
+
+## 1. Signature Motion Curves & Timing Budgets
+
+| Primitive | Curve (`cubic-bezier`) | Duration | Usage |
+| :--- | :--- | :--- | :--- |
+| **Booking Expo (`--ease-expo`)** | `cubic-bezier(0.16, 1, 0.3, 1)` | `150ms`–`420ms` | Calendar drawer transitions, modal popovers, scroll reveals |
+| **Slot Snap (`--ease-slot`)** | `cubic-bezier(0.19, 1, 0.22, 1)` | `160ms` | Time slot button presses, `12h`/`24h` switch slides |
+| **Widget Bounce (`--ease-bounce`)** | `cubic-bezier(0.2, 0.9, 0.25, 1.15)` | `220ms` | Inline hero booked pill & confirmation badges |
+
+---
 
 ## 2. CSS Keyframes (`tokens.css`)
 
@@ -23,14 +29,8 @@
 }
 ```
 
-## 3. Reduced Motion Mandate
+---
 
-Always wrap animations and `<ScrollReveal />` transitions in:
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+## 3. Reduced Motion & Accessibility
+
+Both `@media (prefers-reduced-motion: reduce)` and `ScrollReveal.tsx` skip entrance transforms immediately while keeping switch and focus feedback crisp.
