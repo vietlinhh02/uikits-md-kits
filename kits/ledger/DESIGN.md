@@ -1,41 +1,62 @@
-# DESIGN.md — Ledger: Fintech Ledger
+# DESIGN.md — Ledger: Fintech Studio (v2.1.0)
 
-Measured visual specification extracted directly from live `https://example.com/`.
+Architectural visual specification built around a 4-column dashed structural grid, light-weight editorial typography, per-vertical accent ribbons, and chromatic twilight elevation.
 
 ## 1. Color Matrix
 
 | Token | Hex / Value | Role |
 | :--- | :--- | :--- |
 | `--st-bg` | `#ffffff` | Primary marketing canvas & floating bento cards |
-| `--st-surface` | `#f6f9fc` | Alternating cool slate sections & dashboard sidebar |
-| `--st-dark` | `#0a2540` | Deep navy headlines, top announcement ribbon & dark footer |
-| `--st-code-bg` | `#1a1f36` | Dark indigo API & SDK code panel |
-| `--st-muted` | `#425466` | Supporting headline clause, paragraph body & table headers |
-| `--st-faint` | `#697386` | Secondary timestamps, order summary subtotals |
-| `--st-accent` | `#635bff` | Primary CTA fill, active link focus & chart bars |
-| `--st-cyan` | `#00d4ff` | Dark code syntax highlights & gradient edges |
-| `--st-emerald` | `#00d66f` | Instant checkout `Link` wallet pill & succeeded state |
+| `--st-surface-subdued` | `#f8fafd` | Alternating cool slate sections & dashboard sidebar |
+| `--st-ink-deep` | `#061b31` | Primary deep-navy ink, announcement bar & dark code canvas |
+| `--st-dark` | `#0a2540` | Elevated dark contrast cards (`Custom` tier) & dark-mode surface |
+| `--st-navy-cell` | `#0f3459` | Sub-cells inside split contrast navy cards |
+| `--st-muted` | `#50617a` | Supporting headline clause, body copy & table headers |
+| `--st-faint` | `#64748d` | Secondary timestamps, order summary subtotals |
+| `--st-accent` | `#533afd` | Single-voltage primary CTA fill, active link focus & chart bars |
+| `--st-cyan` | `#00d4ff` | Dark code syntax highlights & connect-mode ribbon edge |
+| `--st-sky` | `#0073e6` | Platform/marketplace subpage accent shift |
+| `--st-emerald` | `#00b894` | Instant checkout wallet pill & settled states |
 | `--st-ruby` | `#ea2261` | Ribbon accent gradient stop & error decline states |
 | `--st-border` | `#e3e8ee` | Crisp hairline card & ledger separators |
+| `--st-border-dashed` | `rgba(6, 27, 49, 0.10)` | 4-column architectural dashed grid rails |
+| `--st-card-accent-bar` | `linear-gradient(90deg, #abd1ff 0%, #8978ff 19.09%, #ff90a1 67.78%, #ff9940 95.67%)` | 13-band shutter top accent bar on highlighted cards |
 
 ---
 
-## 2. Typography Scale (Measured Live)
+## 2. Subpage Accent Modes
 
-- **Sans Family**: `sohne-var, Inter, "SF Pro Display", sans-serif` (`font-feature-settings: "ss01" 1`)
+Marketing subpages preserve neutral surfaces (`#ffffff`, `#f8fafd`) and the 4-column dashed grid while swapping ribbon and CTA accents per product vertical:
+
+| Vertical | Ribbon Stops | CTA Hex | Button Radius |
+| :--- | :--- | :--- | :--- |
+| **Core / Home** | `#7232f1 -> #fb76fa -> #ff9940 -> #ffcf5e` | `#533afd` | `4px` |
+| **Payments** | `#533afd -> #8978ff -> #00d4ff -> #7ef9e0` | `#8d63ff` | `9999px` |
+| **Billing** | `#ff6b4a -> #ff90a1 -> #8978ff -> #533afd` | `#533afd` | `4px` |
+| **Connect / Platforms** | `#0073e6 -> #00b4ff -> #00e5c3 -> #635bff` | `#0073e6` | `9999px` |
+
+---
+
+## 3. Typography Scale
+
+- **Sans Family**: `Inter, "SF Pro Display", sans-serif` (`font-feature-settings: "ss01" 1, "cv05" 1`)
 - **Mono Family**: `JetBrains Mono, ui-monospace, monospace`
 
 | Element | Size | Weight | Tracking | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Hero Headline (`h1`) | `clamp(32px, 4.2vw, 52px)` | `300` | `-0.03em` | Dual-tone `#0a2540` -> `#425466` |
-| Section Display (`h2`) | `clamp(24px, 3vw, 38px)` | `500` | `-0.025em` | Cool slate contrast sections |
-| KPI Figure | `22px`–`32px` | `600` | `-0.02em` | Strict `tabular-nums` |
+| Hero Headline (`h1`) | `clamp(36px, 4.2vw, 52px)` | `300` | `-0.025em` to `-0.03em` | Dual-tone `#061b31` -> `#50617a` |
+| Section Display (`h2`) | `clamp(26px, 3vw, 36px)` | `300`/`400` | `-0.025em` | Anchored cleanly to dashed grid rails |
+| KPI Figure | `22px`–`32px` | `600` | `-0.02em` | Mandatory `tabular-nums` |
 | Table / Checkout Row | `12px`–`14px` | `400`/`500` | `0em` | Right-aligned numeric columns |
 
 ---
 
-## 3. Elevation, Radii & Spacing
+## 4. Card Archetypes & Elevation
 
-- **Buttons**: Sharp `4px`–`6px` radius on web app / modern hero actions (`Contact sales ›`, `Get started ›`), or `9999px` on subtle badge pills.
-- **Twilight Shadow**: `0 13px 27px -5px rgba(50, 50, 93, 0.16), 0 8px 16px -8px rgba(0, 0, 0, 0.18)`.
-- **WCAG Contrast**: `#0a2540` on `#ffffff` (**14.7:1 AAA**), `#ffffff` on `#635bff` (**4.9:1 AA**).
+1. **Live DOM Flow Bento (`templates/BentoFlowCard.tsx`)**: Render interactive flow diagrams in HTML/CSS/SVG with concentric radar rings and animated dashed connectors rather than static screenshots.
+2. **Split Light/Navy Contrast (`templates/SplitPricingCards.tsx`)**: Pair a crisp `#ffffff` Standard card against a deep `#0a2540` Custom card with `#0f3459` stacked sub-cells; highlight recommended SaaS tiers with `--st-card-accent-bar`.
+3. **Duotone Editorial Cards**: Apply a colored gradient scrim over case-study visuals, top-left brand mark, top-right content badge, `scale(1.05)` hover zoom (`320ms cubic-bezier(0.25, 1, 0.5, 1)`), and chevron slide CTA.
+4. **Chromatic Shadows**:
+   - Card resting: `0 18px 36px -18px rgba(0, 0, 0, 0.1), 0 30px 45px -30px rgba(50, 50, 93, 0.25)`
+   - Elevated / Split Pricing: `0 30px 60px -12px rgba(50, 50, 93, 0.25), 0 18px 36px -18px rgba(0, 0, 0, 0.3)`
+5. **WCAG Contrast**: `#061b31` on `#ffffff` (**17.3:1 AAA**), `#ffffff` on `#533afd` (**5.7:1 AA**).

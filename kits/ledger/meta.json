@@ -1,7 +1,7 @@
 {
   "id": "ledger",
   "name": "Ledger \u2014 Fintech Studio",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "fintech-api",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "react-dom",
     "@phosphor-icons/react"
   ],
-  "tagline": "High-trust fintech design for payments, billing dashboards, and developer APIs.",
+  "tagline": "High-trust fintech design for payments, billing dashboards, split pricing, and developer APIs.",
   "supports": [
     "landing",
     "saas-app",
@@ -24,9 +24,9 @@
   ],
   "palette": {
     "background": "#ffffff",
-    "surface": "#f6f9fc",
-    "ink": "#0a2540",
-    "accent": "#635bff",
+    "surface": "#f8fafd",
+    "ink": "#061b31",
+    "accent": "#533afd",
     "highlight": "#00d4ff"
   },
   "typography": {
@@ -39,24 +39,25 @@
     "md": "768px",
     "lg": "1024px",
     "xl": "1280px",
-    "marketingContainer": "1140px",
+    "marketingContainer": "1180px",
     "appContainer": "1440px"
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables blur & mesh transforms",
+    "reducedMotion": "prefers-reduced-motion: reduce pauses canvas ribbons and disables reveals",
     "keyboardNav": "Tab-navigable SDK code switchers, Esc closes drawers, focus-visible blurple rings"
   },
   "motionProfile": [
     "twilight-card-lift",
-    "mesh-gradient-drift",
-    "sdk-tab-underline",
+    "canvas-silk-ribbon",
+    "arrow-chevron-slide",
+    "svg-dash-flow",
     "tabular-counter-roll"
   ],
   "recommendedFor": [
     "Fintech platforms, billing & usage dashboards",
     "Developer API portals & SDK documentation",
-    "SaaS pricing, checkout & treasury apps",
+    "SaaS pricing, split contrast & treasury apps",
     "B2B financial analytics & revenue reporting"
   ],
   "keywords": [
@@ -70,7 +71,6 @@
     "gradient",
     "blurple",
     "light",
-    "ledger",
     "dashboard",
     "saas",
     "checkout",
@@ -98,6 +98,8 @@
     "meta.json",
     "templates/ScrollReveal.tsx",
     "templates/MeshHeroBackdrop.tsx",
+    "templates/BentoFlowCard.tsx",
+    "templates/SplitPricingCards.tsx",
     "templates/LedgerAppShell.tsx",
     "templates/SdkCodeTabs.tsx",
     "templates/Sparkline.tsx"

@@ -1,4 +1,4 @@
-# EVALS.md — Fintech Ledger Acceptance Suite (v2.0.0)
+# EVALS.md — Fintech Ledger Acceptance Suite (v2.1.0)
 
 1. **Landing**: Silk-ribbon hero (`<MeshHeroBackdrop>`), dual-tone weight-300 H1, `<ScrollReveal>` (0 stuck `opacity: 0`), and `<SdkCodeTabs>`.
 2. **Ledger Dashboard**: `<LedgerAppShell>`, KPI cards with `<Sparkline>`, `tabular-nums` ledger table with Loading/Empty/Error states.

@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0] - 2026-12-03
+
+### Added
+- `templates/BentoFlowCard.tsx`: Live DOM marketplace flow card with concentric radar rings, animated `.st-dash-flow` SVG connector, and `tabular-nums` rows.
+- `templates/SplitPricingCards.tsx`: Split Light (`Standard`) vs Deep Navy (`#0a2540` / `#0f3459` `Custom`) pricing cards with 13-band `.st-shutter-bar` and `.st-arrow-cta` chevron slide.
+- Architectural 4-column dashed grid tokens/utilities (`.st-grid-frame`, `.st-dashed-v`, `.st-dashed-b`, `--st-border-dashed`), `--st-card-accent-bar`, `--st-shadow-elevated`, and extracted easing curves (`--ease-snap`, `--ease-bento`, `--ease-expo`, `--ease-accordion`).
+
+### Improved
+- `templates/MeshHeroBackdrop.tsx`: Upgraded from static CSS `clip-path` polygon to animated HTML5 `<canvas>` silk-ribbon backdrop (`variant="home" | "payments" | "billing" | "connect"`) with `IntersectionObserver` pause, edge feather mask, and reduced-motion static fallback.
+- `templates/LedgerAppShell.tsx`: Replaced hardcoded light hexes with CSS variables (`var(--card)`, `var(--surface)`, `var(--border)`, `var(--foreground)`) for full Dark Mode parity and replaced bare square badge with `@phosphor-icons/react` `Vault` icon.
+- `tokens.css`: Removed blurry `blur(8px)` from `.st-reveal` in favor of crisp compositor-only `480ms` translate + opacity settle.
+
 ## [2.0.0] - 2026-12-03
 
 ### Added

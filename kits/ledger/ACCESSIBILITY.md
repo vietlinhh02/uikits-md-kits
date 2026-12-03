@@ -1,4 +1,4 @@
-# ACCESSIBILITY.md — Fintech Ledger WCAG 2.2 AA Contract (v2.0.0)
+# ACCESSIBILITY.md — Fintech Ledger WCAG 2.2 AA Contract (v2.1.0)
 
 1. **Skip Link & Landmarks (All Pages)**: Every page—including standalone Marketing/Landing pages without `LedgerAppShell`—MUST render `<a href="#main-content" className="sr-only focus:not-sr-only ...">Skip to content</a>` as the first focusable element and `<main id="main-content">`.
 2. **Active Navigation**: Current nav items carry `aria-current="page"`.
