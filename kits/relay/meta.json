@@ -1,7 +1,7 @@
 {
   "id": "relay",
   "name": "Relay \u2014 AI Chatbot & Support",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "category": "ai-chatbot",
   "license": "MIT",
@@ -32,9 +32,9 @@
   ],
   "palette": {
     "background": "#ffffff",
-    "surface": "#f0f7ff",
-    "ink": "#1e293b",
-    "accent": "#1b6ef3",
+    "surface": "#fcfcfd",
+    "ink": "#242f47",
+    "accent": "#0d66e9",
     "highlight": "#22c55e"
   },
   "typography": {
@@ -91,6 +91,8 @@
     "tokens/figma-variables.json",
     "lint.json",
     "templates/ChatbotInboxShell.tsx",
+    "templates/AiSupportCopilotThread.tsx",
+    "templates/KnowledgeBaseSources.tsx",
     "templates/CommandPalette.tsx",
     "templates/StatusBadge.tsx",
     "templates/ScrollReveal.tsx",
