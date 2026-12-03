@@ -1,0 +1,11 @@
+{
+  "collection": "Blitz — Browser Game Portal",
+  "variables": {
+    "background": "#0b0d14",
+    "surface": "#141824",
+    "surfaceElevated": "#1c2233",
+    "ink": "#f8fafc",
+    "accent": "#00e5ff",
+    "highlight": "#a3e635"
+  }
+}
