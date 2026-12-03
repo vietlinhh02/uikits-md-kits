@@ -1,4 +1,4 @@
-# Alabaster — Warm Editorial (`uikit-alabaster` v2.0.0)
+# Alabaster — Warm Editorial (`uikit-alabaster` v2.1.0)
 
 Warm paper editorial design system crafted for AI chat workspaces, split Chat + Live Artifact apps, and long-form reading surfaces. Features `#faf9f5` alabaster paper, `#141413` charcoal ink, `#d97757` terracotta accents, `Newsreader` editorial serif headings, Light & Dark modes, W3C DTCG tokens, Tailwind v4 `@theme`, Figma variables, and 5 drop-in React/TSX templates including `ChatArtifactShell`, `PromptComposer`, and `Sparkline`.
 

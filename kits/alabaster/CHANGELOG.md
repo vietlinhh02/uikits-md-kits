@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.1.0] - 2026-12-03
+
+### Added
+- `templates/ResearchSplitEditorial.tsx`: Warm oat `#f5f4ed` 50/50 editorial spotlight paired with a `1px` hairline publication index and `tabular-nums` dates.
+- Added `--cl-oat` (`#f5f4ed`), `--cl-focus-halo`, and `.cl-arrow-cta` chevron micro-slide tokens.
+
+### Improved
+- `templates/ChatArtifactShell.tsx`: Replaced hardcoded light-mode hexes (`#d97757`, `#dedcd1`, `bg-white`, `#faf9f5`) with CSS variables (`var(--card)`, `var(--surface)`, `var(--border)`, `var(--accent)`, `var(--foreground)`) for full Dark Mode parity.
+- `tokens.css`: Removed `blur(6px)` lag from `.cl-reveal`, replacing with crisp `480ms cubic-bezier(0.165, 0.84, 0.44, 1)` compositor-only settle.
+
 ## [2.0.0] - 2026-12-03
 
 ### Added

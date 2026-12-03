@@ -1,15 +1,16 @@
 :root {
-  /* Alabaster Warm Editorial Palette */
+  /* Alabaster Warm Editorial Palette (v2.1.0) */
   --cl-bg: #faf9f5;
+  --cl-oat: #f5f4ed;
   --cl-surface: #f0eee6;
-  --cl-surface-2: #e8e5db;
+  --cl-surface-2: #e8e6dc;
   --cl-card: #ffffff;
 
   /* Ink & Hierarchy */
   --cl-ink: #141413;
   --cl-ink-soft: #30302e;
   --cl-muted: #5e5d59;
-  --cl-faint: #87857e;
+  --cl-faint: #87867f;
 
   /* Warm Accents */
   --cl-accent: #d97757;
@@ -20,6 +21,7 @@
   /* Warm Borders & Focus */
   --cl-border: #dedcd1;
   --cl-border-strong: #c9c6b8;
+  --cl-focus-halo: 0 0 0 2px #faf9f5;
   --cl-focus-ring: 0 0 0 3px rgba(217, 119, 87, 0.22);
 
   /* Fonts */
@@ -32,47 +34,59 @@
   background-color: var(--cl-bg);
   color: var(--cl-ink);
   font-family: var(--cl-font-sans);
+  font-feature-settings: "liga" 1, "lnum" 1, "pnum" 1;
 }
 
 .cl-display {
   font-family: var(--cl-font-serif);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .cl-paper-card {
-  background-color: var(--cl-card);
-  border: 1px solid var(--cl-border);
+  background-color: var(--card, #ffffff);
+  border: 1px solid var(--border, #dedcd1);
   border-radius: 14px;
 }
 
 .cl-parchment {
-  background-color: var(--cl-surface);
-  border: 1px solid var(--cl-border);
+  background-color: var(--surface, #f0eee6);
+  border: 1px solid var(--border, #dedcd1);
   border-radius: 12px;
 }
 
+.cl-arrow-cta svg,
+.cl-arrow-cta .cl-chevron {
+  transition: transform 220ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cl-arrow-cta:hover svg,
+.cl-arrow-cta:hover .cl-chevron {
+  transform: translateX(3px);
+}
+
+/* Compositor-only calm settle (zero blur lag) */
 .cl-reveal {
   opacity: 0;
-  filter: blur(6px);
   transform: translateY(10px);
   transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 480ms cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 480ms cubic-bezier(0.165, 0.84, 0.44, 1);
   transition-delay: var(--cl-delay, 0ms);
 }
 
 .cl-reveal.is-in {
   opacity: 1;
-  filter: none;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cl-reveal {
     opacity: 1;
-    filter: none;
     transform: none;
+    transition: none;
+  }
+  .cl-arrow-cta svg,
+  .cl-arrow-cta .cl-chevron {
     transition: none;
   }
 }

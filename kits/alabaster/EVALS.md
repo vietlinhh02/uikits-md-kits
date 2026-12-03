@@ -1,4 +1,4 @@
-# EVALS.md — Warm Alabaster Acceptance Suite (v2.0.0)
+# EVALS.md — Warm Alabaster Acceptance Suite (v2.1.0)
 
 1. **Editorial Landing**: Warm alabaster hero (`#faf9f5`), `Newsreader` serif H1, `<EditorialCallout>`, and `<ScrollReveal>` (0 stuck `opacity: 0`).
 2. **Chat + Artifact Workspace**: `<ChatArtifactShell>`, `<PromptComposer>`, KPI cards with `<Sparkline>`, and Loading/Empty/Error states.

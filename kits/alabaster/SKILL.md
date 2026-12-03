@@ -5,7 +5,7 @@ license: MIT
 compatibility: "React 18+/19+, Next.js 14+/16+, Tailwind CSS v4, TypeScript 5+"
 metadata:
   id: "alabaster"
-  version: "2.0.0"
+  version: "2.1.0"
   category: "ai-editorial"
   status: "stable"
   author: "uikits-md"
@@ -14,7 +14,7 @@ metadata:
   preview: "/previews/alabaster-hero.webp"
 ---
 
-# uikit-alabaster — Master Execution Protocol (v2.0.0)
+# uikit-alabaster — Master Execution Protocol (v2.1.0)
 
 You are building UI with the **Alabaster — Warm Editorial** UI Skill Pack (`tokens/` + `templates/` + governance/eval specs). Pair with `registry/backbone/` (`uikit-backbone`) for full 27-component and 6-page-recipe coverage.
 
@@ -27,7 +27,7 @@ Build distraction-free, human-centric interfaces anchored on warm alabaster pape
 
 | User Task | Required Spec Files | Drop-In Templates to Copy / Use |
 | :--- | :--- | :--- |
-| **Marketing / Product Landing** | `DESIGN.md`, `MOTION.md`, `ASSETS.md`, `tokens.css` | `templates/ScrollReveal.tsx`, `templates/EditorialCallout.tsx` |
+| **Marketing / Product Landing** | `DESIGN.md`, `MOTION.md`, `ASSETS.md`, `tokens.css` | `templates/ScrollReveal.tsx`, `templates/EditorialCallout.tsx`, `templates/ResearchSplitEditorial.tsx` |
 | **AI Chat + Live Artifact App** | `DESIGN.md`, `APP_PATTERNS.md`, `MOTION.md`, `tokens.css` | `templates/ChatArtifactShell.tsx`, `templates/PromptComposer.tsx` |
 | **Auth / Workspace Onboarding** | `DESIGN.md`, `APP_PATTERNS.md` (§3), `tokens.css` | `templates/EditorialCallout.tsx` |
 | **Docs, Forms & Preferences** | `DESIGN.md`, `APP_PATTERNS.md` (§4–§5), `tokens.css` | `templates/EditorialCallout.tsx`, `templates/PromptComposer.tsx` |
@@ -56,7 +56,7 @@ Build distraction-free, human-centric interfaces anchored on warm alabaster pape
 6. **Soft Stone Borders & Organic Radii**: Connect components cleanly via `1px solid #dedcd1` hairline borders and comfortable `10px`–`18px` radii rather than sharp boxy dark-mode edges.
 7. **Calm Non-Jarring Feedback**: Use muted slate blue (`#6a9bcc`), sage olive (`#788c5d`), and warm terracotta (`#d97757`) callout banners via `EditorialCallout.tsx`.
 8. **Keyboard Composer Shortcuts**: Submit on `Enter`, insert newline on `Shift+Enter`, close artifact panel on `Escape`, and highlight focus smoothly with terracotta halos.
-9. **Gentle Calm Motion**: Apply `680ms` settle reveals (`ScrollReveal.tsx`), smooth artifact panel transitions, and tactile `.ui-btn` press feel.
+9. **Gentle Compositor Motion (Zero Blur Lag)**: Apply `480ms cubic-bezier(0.165, 0.84, 0.44, 1)` settle reveals (`ScrollReveal.tsx`, no `blur()`), `.cl-arrow-cta` chevron slides (`220ms cubic-bezier(0.25, 1, 0.5, 1)`), and smooth artifact drawer transitions.
 10. **Complete App State Parity**: Include styled shimmer skeletons (`#e8e5db`), calm Empty thread cards, and gentle inline validation messages.
 11. **Mandatory Real Image & Brand SVG Rule**: Whenever a UI slot expects an editorial photograph, hero visual, avatar, illustration, or OAuth/brand logo (Google, Apple, GitHub), you MUST supply a real verified image (`<img>` pointing to `public/media/` or `public/generated/`) or an official multi-path SVG mark. If the required raster image does not exist yet in `public/`, you MUST invoke your image-generation tool (`image-generator` / `generate_image`) automatically and save it before finishing — NEVER leave text-only fallbacks or blank boxes.
 12. **Zero Mobile Overflow**: Collapse sidebar and artifact panels gracefully at `390x844` and pass `CHECKLIST.md`.
