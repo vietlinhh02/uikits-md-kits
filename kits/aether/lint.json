@@ -1,0 +1,12 @@
+{
+  "geometry": "pill-and-24",
+  "bannedClasses": [
+    "rounded-3xl"
+  ],
+  "requiredTokens": [
+    "--background",
+    "--foreground",
+    "--primary",
+    "--accent"
+  ]
+}
