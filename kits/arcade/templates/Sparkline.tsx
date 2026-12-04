@@ -5,7 +5,8 @@ export interface SparklineProps {
 }
 
 /**
- * Arcade SVG sparkline showing digital download revenue & creator payouts.
+ * Arcade neo-brutalist SVG sparkline bound strictly to semantic CSS tokens
+ * for digital download revenue & creator payout velocity.
  */
 export function Sparkline({
   data,
@@ -35,10 +36,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #ff90e8)" fillOpacity="0.28" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.28" />
       <polyline
         fill="none"
-        stroke="var(--foreground, #000000)"
+        stroke="var(--foreground)"
         strokeWidth="2"
         points={points.join(" ")}
       />

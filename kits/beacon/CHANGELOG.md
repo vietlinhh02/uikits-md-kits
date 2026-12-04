@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.2.0] - 2026-12-04
+
+### Added
+- `templates/StatusBadge.tsx`: Added 7th drop-in template featuring frosted glass obsidian `StatusBadge` (`verified`, `crimson`, `bound`, `syncing`, `conflict`, `neutral`) with optional inline `<HotkeyChord />` and `TelemetryCard` KPI tile.
+- `tokens.css`: Added four compositor-only `@keyframes` (`bcLauncherPop`, `bcBeamPulse`, `bcKeycapSnap`, `bcSkeletonPulse`), offscreen `[data-offscreen="true"]` ambient animation pause, and explicit `[data-theme="dark"], .dark` parity alongside `[data-theme="light"], .light`.
+- `lint.json`: Added full commercial anti-vibecode rules (`forbidVibecodeGradients`, `forbidPlaceholders`, `requireIconLibrary`, expanded `bannedClasses` and `requiredTokens`) and registered `lint.json` + `templates/StatusBadge.tsx` in `meta.json`.
+- `tokens/tokens.json` & `tokens/figma-variables.json`: Expanded W3C DTCG token coverage to 48 leaf `$value` tokens and Figma Variables to 17 typed Dark & Light variables.
+
+### Improved
+- **100% CSS-Variable-First Templates**: Refactored `ExtensionCard.tsx`, `GlassLauncher.tsx`, `HotkeyChord.tsx`, `ProPricingGlass.tsx`, and `Sparkline.tsx` to remove hardcoded hex colors, redundant fallback hexes, and dark-only utility overrides for seamless Dark ↔ Light mode switching.
+- `templates/ScrollReveal.tsx`: Added immediate mount viewport check (`getBoundingClientRect().top < window.innerHeight - 24`), `html.js-ready` progressive safety, and strict `prefers-reduced-motion: reduce` support.
+- **Commercial v2.2.0 Specification Suite**: Upgraded `SKILL.md`, `DESIGN.md`, `MOTION.md`, `APP_PATTERNS.md` (all 11 full-stack blueprints), `ASSETS.md` (6 brand-locked prompt templates), `CHECKLIST.md` (with Playwright verification snippet), `ACCESSIBILITY.md`, `DATA_VIZ.md`, `CONTENT.md`, `EVALS.md`, and `README.md`.
+- **Brand-Safety & Media Normalization**: Replaced all legacy media paths with `/media/beacon-crimson-beams.webp` and normalized metadata author to `uikits.tech`.
+
 ## [2.1.0] - 2026-12-03
 
 ### Added

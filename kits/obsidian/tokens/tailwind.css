@@ -1,4 +1,4 @@
-/* Obsidian — Precision Workspace Tailwind CSS v4 @theme Bridge (v2.1.0) */
+/* Obsidian — Precision Workspace Tailwind CSS v4 @theme Bridge (v2.2.0) */
 
 @theme {
   --color-background: var(--background);
@@ -6,6 +6,8 @@
   --color-surface: var(--surface);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -30,6 +32,11 @@
   --font-mono: var(--font-mono);
   --font-display: var(--font-display);
 
-  --radius-sm: var(--radius);
+  --radius-sm: 0.25rem;
   --radius-md: var(--radius);
+  --radius-lg: 0.5rem;
+
+  --ease-snap: var(--ease-snap);
+  --ease-out: var(--ease-out);
+  --ease-expo: var(--ease-expo);
 }

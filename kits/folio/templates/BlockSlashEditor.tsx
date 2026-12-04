@@ -54,17 +54,25 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
     setSlashOpen(false);
   };
 
+  const todoBlocks = blocks.filter((b) => b.kind === "todo");
+  const completedCount = todoBlocks.filter((b) => b.checked).length;
+
   return (
-    <div className="rounded-[12px] border border-[var(--border)] bg-[var(--card,var(--surface))] p-5 sm:p-6 shadow-[var(--fl-shadow-card)] space-y-4">
+    <div className="rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-[var(--fl-shadow-card)] space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
         <div>
-          <div className="flex items-center gap-2 font-mono text-[10.5px] text-[var(--muted-foreground,var(--muted))]">
-            <span className="rounded bg-[var(--fl-tint-blue,#f2f9ff)] px-1.5 py-0.5 text-[var(--accent)]">
+          <div className="flex items-center gap-2 font-mono text-[10.5px] text-[var(--muted-foreground)]">
+            <span className="rounded-[4px] border border-[var(--fl-tint-blue-border)] bg-[var(--fl-tint-blue)] px-1.5 py-0.5 text-[var(--fl-tint-blue-ink)]">
               Engineering
             </span>
             <span>Edited 2m ago</span>
+            {todoBlocks.length > 0 && (
+              <span className="tabular-nums">
+                {completedCount}/{todoBlocks.length} done
+              </span>
+            )}
           </div>
-          <h3 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-[var(--foreground,var(--ink))]">
+          <h3 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-[var(--foreground)]">
             {title}
           </h3>
         </div>
@@ -74,9 +82,9 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
           aria-expanded={slashOpen}
           aria-haspopup="listbox"
           onClick={() => setSlashOpen((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border)] bg-[var(--background,var(--bg))] px-2.5 py-1 font-mono text-[11px] text-[var(--foreground,var(--ink))] hover:bg-[var(--surface)] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 font-mono text-[11px] text-[var(--foreground)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
         >
-          <Sparkle className="h-3.5 w-3.5 text-[var(--accent)]" />
+          <Sparkle className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
           <span>/ Insert Block</span>
         </button>
       </div>
@@ -85,7 +93,7 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
         <ul
           role="listbox"
           aria-label="Insert block"
-          className="grid grid-cols-3 gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-2 text-xs"
+          className="fl-pop-in grid grid-cols-3 gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-2 text-xs shadow-[var(--fl-shadow-popover)]"
         >
           <li role="none">
             <button
@@ -93,9 +101,9 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
               role="option"
               aria-selected={false}
               onClick={() => insertBlock("callout")}
-              className="flex w-full items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-[var(--foreground,var(--ink))] hover:bg-[var(--background,var(--bg))] cursor-pointer"
+              className="flex w-full items-center gap-1.5 rounded-[var(--radius)] px-2.5 py-1.5 text-[var(--foreground)] hover:bg-[var(--background)] transition-colors cursor-pointer"
             >
-              <Info className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <Info className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               <span>/callout</span>
             </button>
           </li>
@@ -105,9 +113,9 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
               role="option"
               aria-selected={false}
               onClick={() => insertBlock("todo")}
-              className="flex w-full items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-[var(--foreground,var(--ink))] hover:bg-[var(--background,var(--bg))] cursor-pointer"
+              className="flex w-full items-center gap-1.5 rounded-[var(--radius)] px-2.5 py-1.5 text-[var(--foreground)] hover:bg-[var(--background)] transition-colors cursor-pointer"
             >
-              <ListBullets className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <ListBullets className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               <span>/todo</span>
             </button>
           </li>
@@ -117,9 +125,9 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
               role="option"
               aria-selected={false}
               onClick={() => insertBlock("code")}
-              className="flex w-full items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-[var(--foreground,var(--ink))] hover:bg-[var(--background,var(--bg))] cursor-pointer"
+              className="flex w-full items-center gap-1.5 rounded-[var(--radius)] px-2.5 py-1.5 text-[var(--foreground)] hover:bg-[var(--background)] transition-colors cursor-pointer"
             >
-              <Code className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <Code className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               <span>/code</span>
             </button>
           </li>
@@ -132,9 +140,9 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
             return (
               <div
                 key={block.id}
-                className="flex items-start gap-2.5 rounded-[8px] border border-[var(--border)] bg-[var(--fl-tint-amber,#fff5ed)] px-3.5 py-2.5 text-xs text-[var(--foreground,var(--ink))]"
+                className="flex items-start gap-2.5 rounded-[8px] border border-[var(--fl-tint-amber-border)] bg-[var(--fl-tint-amber)] px-3.5 py-2.5 text-xs text-[var(--foreground)]"
               >
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--fl-tint-amber-ink)]" aria-hidden="true" />
                 <span>{block.text}</span>
               </div>
             );
@@ -143,7 +151,7 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
             return (
               <pre
                 key={block.id}
-                className="overflow-x-auto rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-3 font-mono text-[11px] text-[var(--foreground,var(--ink))]"
+                className="overflow-x-auto rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-3 font-mono text-[11px] text-[var(--foreground)]"
               >
                 <code>{block.text}</code>
               </pre>
@@ -153,19 +161,21 @@ export function BlockSlashEditor({ title = "Q1 Product Spec & Agent Notes" }: { 
             <button
               key={block.id}
               type="button"
+              role="checkbox"
+              aria-checked={Boolean(block.checked)}
               onClick={() => toggleTodo(block.id)}
-              className="flex w-full items-center gap-2.5 rounded-[6px] px-2 py-1.5 text-left text-xs transition-colors hover:bg-[var(--surface)] cursor-pointer"
+              className="flex w-full items-center gap-2.5 rounded-[var(--radius)] px-2 py-1.5 text-left text-xs transition-colors hover:bg-[var(--surface)] cursor-pointer"
             >
               {block.checked ? (
-                <CheckSquare className="h-4 w-4 shrink-0 text-[var(--accent)]" weight="fill" />
+                <CheckSquare className="h-4 w-4 shrink-0 text-[var(--accent)]" weight="fill" aria-hidden="true" />
               ) : (
-                <Square className="h-4 w-4 shrink-0 text-[var(--muted-foreground,var(--muted))]" />
+                <Square className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
               )}
               <span
                 className={
                   block.checked
-                    ? "line-through text-[var(--muted-foreground,var(--muted))]"
-                    : "text-[var(--foreground,var(--ink))]"
+                    ? "line-through text-[var(--muted-foreground)]"
+                    : "text-[var(--foreground)]"
                 }
               >
                 {block.text}

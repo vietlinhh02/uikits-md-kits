@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react";
 
 const SNIPPETS = {
@@ -14,49 +14,62 @@ type Lang = keyof typeof SNIPPETS;
 export function SdkCodeTabs() {
   const [lang, setLang] = useState<Lang>("node");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   async function handleCopy() {
+    if (timerRef.current) clearTimeout(timerRef.current);
     try {
       await navigator.clipboard.writeText(SNIPPETS[lang]);
       setCopyStatus("copied");
-      setTimeout(() => setCopyStatus("idle"), 2500);
     } catch {
       setCopyStatus("error");
-      setTimeout(() => setCopyStatus("idle"), 2500);
     }
+    timerRef.current = setTimeout(() => setCopyStatus("idle"), 2500);
   }
 
   return (
-    <div className="overflow-hidden rounded-[8px] bg-[#1a1f36] text-slate-100 shadow-lg border border-white/10">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-        <div className="flex items-center gap-1.5">
-          {(["node", "python", "curl"] as Lang[]).map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setLang(key)}
-              className={`rounded-[4px] px-2.5 py-1 font-mono text-[11px] uppercase transition-colors cursor-pointer ${
-                lang === key
-                  ? "bg-[#635bff] text-white"
-                  : "text-slate-400 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              {key}
-            </button>
-          ))}
+    <div className="overflow-hidden rounded-[var(--radius)] border border-[var(--st-code-border)] bg-[var(--st-code-bg)] text-[var(--st-code-foreground)] shadow-[var(--st-shadow-elevated)]">
+      <div className="flex items-center justify-between border-b border-[var(--st-code-border)] px-4 py-2.5">
+        <div role="tablist" aria-label="SDK language" className="flex items-center gap-1.5">
+          {(["node", "python", "curl"] as Lang[]).map((key) => {
+            const selected = lang === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setLang(key)}
+                className={`rounded-[var(--radius-sm)] px-2.5 py-1 font-mono text-[11px] uppercase transition-colors cursor-pointer ${
+                  selected
+                    ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                    : "text-[var(--st-code-muted)] hover:bg-[var(--st-code-border)] hover:text-[var(--st-code-foreground)]"
+                }`}
+              >
+                {key}
+              </button>
+            );
+          })}
         </div>
 
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#00d4ff] hover:text-white cursor-pointer"
+          aria-live="polite"
+          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--accent)] transition-opacity hover:opacity-85 cursor-pointer"
         >
           {copyStatus === "copied" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           <span>{copyStatus === "copied" ? "Copied" : copyStatus === "error" ? "Copy failed" : "Copy"}</span>
         </button>
       </div>
 
-      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#c9d7ff]">
+      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--st-code-foreground)]">
         <code>{SNIPPETS[lang]}</code>
       </pre>
     </div>

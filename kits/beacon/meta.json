@@ -1,7 +1,7 @@
 {
   "id": "beacon",
-  "name": "Beacon \u2014 Glass Launcher",
-  "version": "2.1.0",
+  "name": "Beacon — Glass Launcher",
+  "version": "2.2.0",
   "status": "stable",
   "category": "developer-tool",
   "license": "MIT",
@@ -44,14 +44,15 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables launcher scale & beam drift",
-    "keyboardNav": "Cmd+Space launcher, Arrow keys navigate commands, Esc closes, focus-visible crimson rings"
+    "reducedMotion": "prefers-reduced-motion: reduce disables launcher scale, keycap snap, and beam pulse",
+    "keyboardNav": "Cmd+Space launcher, Arrow keys navigate commands, Esc clears filters or closes dialogs, focus-visible crimson rings"
   },
   "motionProfile": [
     "launcher-pop-in",
-    "crimson-beam-glow",
-    "keycap-press",
-    "extension-hover-lift"
+    "crimson-beam-pulse",
+    "keycap-snap",
+    "extension-hover-lift",
+    "scroll-settle-reveal"
   ],
   "recommendedFor": [
     "Desktop productivity tools & command launchers",
@@ -95,18 +96,20 @@
     "tokens/tokens.json",
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
+    "lint.json",
     "meta.json",
     "templates/ScrollReveal.tsx",
     "templates/GlassLauncher.tsx",
     "templates/ExtensionCard.tsx",
     "templates/ProPricingGlass.tsx",
     "templates/HotkeyChord.tsx",
-    "templates/Sparkline.tsx"
+    "templates/Sparkline.tsx",
+    "templates/StatusBadge.tsx"
   ],
   "radius": "0.75rem",
   "iconLibrary": "@phosphor-icons/react",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",

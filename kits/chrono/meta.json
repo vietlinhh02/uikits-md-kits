@@ -1,7 +1,7 @@
 {
   "id": "chrono",
-  "name": "Chrono \u2014 Scheduling & Booking",
-  "version": "2.1.0",
+  "name": "Chrono — Scheduling & Booking",
+  "version": "2.2.0",
   "status": "stable",
   "category": "productivity-scheduling",
   "license": "MIT",
@@ -12,8 +12,9 @@
     "@phosphor-icons/react"
   ],
   "iconLibrary": "@phosphor-icons/react",
+  "radius": "0.5rem",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",
@@ -52,16 +53,21 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables reveal transforms",
-    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens quick search"
+    "reducedMotion": "prefers-reduced-motion: reduce disables reveal transforms, slot pop, and shimmer sweeps",
+    "keyboardNav": "Esc closes modals/drawers, focus trap in mobile drawer, Cmd/Ctrl+K opens command palette, focus-visible rings"
   },
   "motionProfile": [
     "slot-snap",
     "pill-reveal",
-    "calendar-fade"
+    "calendar-fade",
+    "bevel-press",
+    "shimmer-sweep"
   ],
   "recommendedFor": [
-    "Crisp white scheduling and booking interface with inline hero widget chips and interactive slot pickers."
+    "Appointment scheduling, round-robin routing & calendar booking flows",
+    "Team availability consoles, working hours editors & timezone pickers",
+    "Executive booking pages, consultation marketplaces & intake workflows",
+    "High-trust B2B scheduling dashboards, event-type managers & sync consoles"
   ],
   "keywords": [
     "chrono",
@@ -70,7 +76,15 @@
     "scheduling",
     "slots",
     "timezone",
-    "meetings"
+    "meetings",
+    "availability",
+    "productivity",
+    "saas",
+    "dashboard",
+    "landing",
+    "forms",
+    "auth",
+    "settings"
   ],
   "files": [
     "SKILL.md",
@@ -92,6 +106,7 @@
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
     "lint.json",
+    "meta.json",
     "templates/BookingCalendarShell.tsx",
     "templates/BookingSlotPicker.tsx",
     "templates/AvailabilityScheduleEditor.tsx",

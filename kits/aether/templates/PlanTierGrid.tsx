@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { Check } from "@phosphor-icons/react";
 
+export interface PlanTierGridProps {
+  onSelectPlan: (planId: string) => void;
+}
+
 const TIERS = [
   {
     id: "individual",
@@ -51,7 +55,7 @@ const TIERS = [
   },
 ];
 
-export function PlanTierGrid({ onSelectPlan }: { onSelectPlan: (planId: string) => void }) {
+export function PlanTierGrid({ onSelectPlan }: PlanTierGridProps) {
   const [annual, setAnnual] = useState(false);
 
   return (
@@ -61,8 +65,9 @@ export function PlanTierGrid({ onSelectPlan }: { onSelectPlan: (planId: string) 
 
         <button
           type="button"
+          aria-pressed={annual}
           onClick={() => setAnnual((v) => !v)}
-          className="ae-pill inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--foreground)] cursor-pointer"
+          className="ae-pill inline-flex cursor-pointer items-center gap-2 border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--foreground)]"
         >
           <span>Billing:</span>
           <span className="text-[var(--accent)]">{annual ? "Annual" : "Monthly"}</span>
@@ -84,7 +89,7 @@ export function PlanTierGrid({ onSelectPlan }: { onSelectPlan: (planId: string) 
                 className={`inline-flex rounded-full px-3 py-1 text-[11.5px] font-medium ${
                   tier.featured
                     ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                    : "bg-[#e8f0fe] text-[#1a73e8] dark:bg-[#8ab4f8]/15 dark:text-[#8ab4f8]"
+                    : "bg-[var(--ae-badge-bg)] text-[var(--ae-badge-fg)]"
                 }`}
               >
                 {tier.badge}
@@ -104,7 +109,11 @@ export function PlanTierGrid({ onSelectPlan }: { onSelectPlan: (planId: string) 
               <ul className="mt-5 space-y-2 border-t border-[var(--border)] pt-4 text-[13px] text-[var(--foreground)]">
                 {tier.bullets.map((bullet) => (
                   <li key={bullet} className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" weight="bold" />
+                    <Check
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                      weight="bold"
+                      aria-hidden="true"
+                    />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -116,7 +125,7 @@ export function PlanTierGrid({ onSelectPlan }: { onSelectPlan: (planId: string) 
                 <button
                   type="button"
                   onClick={() => onSelectPlan(`${tier.id}-contact`)}
-                  className="ae-pill flex-1 border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-[13.5px] font-medium text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer"
+                  className="ae-pill flex-1 cursor-pointer border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-[13.5px] font-medium text-[var(--foreground)] hover:bg-[var(--secondary)]"
                 >
                   {tier.secondaryCta}
                 </button>
@@ -124,7 +133,7 @@ export function PlanTierGrid({ onSelectPlan }: { onSelectPlan: (planId: string) 
               <button
                 type="button"
                 onClick={() => onSelectPlan(tier.id)}
-                className="ae-pill flex-1 bg-[var(--primary)] px-4 py-2.5 text-[13.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer"
+                className="ae-pill flex-1 cursor-pointer bg-[var(--primary)] px-4 py-2.5 text-[13.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
               >
                 {tier.cta}
               </button>

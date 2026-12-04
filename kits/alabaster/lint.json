@@ -2,11 +2,20 @@
   "geometry": "rounded",
   "bannedClasses": [
     "rounded-3xl",
-    "shadow-2xl"
+    "shadow-2xl",
+    "bg-black",
+    "bg-slate-950",
+    "bg-gradient-to-r from-indigo-500"
   ],
   "requiredTokens": [
     "--background",
     "--foreground",
-    "--accent"
-  ]
+    "--surface",
+    "--accent",
+    "--border",
+    "--cl-bg"
+  ],
+  "forbidVibecodeGradients": true,
+  "forbidPlaceholders": true,
+  "requireIconLibrary": "@phosphor-icons/react"
 }

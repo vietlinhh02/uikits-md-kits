@@ -1,67 +1,77 @@
-# MOTION.md — Canopy Motion Choreography Specification (v1.1.0)
+# MOTION.md — Canopy Motion Choreography Specification (v2.2.0)
 
-**Mandate:** Every page and component built with `uikit-canopy` MUST ship with motion wired out of the box. Motion is structural, deterministic, and accessible—never decorative clutter.
+**Mandate:** Every page, preview, and console built with `uikit-canopy` MUST ship with deterministic, compositor-friendly motion wired on the first pass. Canopy motion expresses optical precision—crisp typewriter entry, chromatic lock-in, dashed telemetry contours, and 3D wireframe rotation—never bouncy playfulness or GPU-heavy per-card blur thrash.
 
 ---
 
 ## 1. Timing & Easing Physics
 
-| Motion Class | Duration | Easing Function | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Reveal In** | `780ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Below-the-fold blur-in + Y-settle (`14px -> 0`) |
-| **Accordion / Collapse** | `360ms` / `280ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | CSS `grid-template-rows: 0fr -> 1fr` + opacity fade |
-| **Typewriter Cadence** | `24ms` / char | Linear timer | Section H2 reveal with emerald block cursor |
-| **Chromatic Glitch Snap** | `180ms` / `240ms` | `step-end` | `h2glitch` (after typing) & `heroGlitch` (initial hero load) |
-| **Dashed Contour Flow** | `727ms` | `linear infinite` | CTA perspective frame & giant footer SVG wordmark (`wm0`–`wm4`) |
-| **Press / Micro-Feedback** | `120ms` | `ease-out` | Button / step item `active:scale-[0.985]` |
+| Motion Primitive | Duration / Token | Easing Function | Compositor Properties | Purpose |
+| :--- | :--- | :--- | :--- | :--- |
+| **Micro-Interaction** | `140ms` (`--duration-fast`) | `ease-out` | `transform`, `opacity` | Button press (`active:scale-[0.985]`), hover border transitions |
+| **Chromatic Glitch Snap** | `180ms` / `240ms` (`--duration-base`) | `step-end` | `clip-path`, `transform` | `h2glitch` (post-typewriter snap) & `heroGlitch` (hero line mount) |
+| **Accordion / Collapse** | `360ms` / `280ms` | `var(--ease-out)` (`cubic-bezier(0.22, 1, 0.36, 1)`) | `grid-template-rows`, `opacity` | Smooth FAQ & collapsible detail reveal without layout snap |
+| **Scroll Reveal Settle** | `520ms` | `var(--ease-out)` | `transform: translate3d`, `opacity` | Below-the-fold heading chips, bento cards, and telemetry strips |
+| **Cinematic Walkthrough** | `780ms` (`--duration-slow`) | `var(--ease-out)` | `transform`, `opacity` | Hero entrance stagger & sticky multi-step stage transitions |
+| **Typewriter Cadence** | `24ms` / char | Linear timer | DOM text slice | Section `<h2>` character stream with `var(--accent)` block cursor |
+| **Dashed Contour Flow** | `727ms` | `linear infinite` | `stroke-dashoffset` | `.cta-rule` SVG perimeter flow & architectural divider strokes |
+| **Skeleton Shimmer** | `1600ms` | `ease-in-out infinite` | `opacity` (`0.42` ↔ `0.92`) | Sharp `.skeleton-shimmer` async loading placeholders |
 
 ---
 
 ## 2. Mandatory Element-to-Motion Mapping
 
-| UI Element | Required Motion Behavior | Implementation |
+| UI Element | Required Motion Behavior | Implementation Primitive |
 | :--- | :--- | :--- |
-| **Hero Stacked H1** | Chromatic glitch entry on mount (`120ms` & `240ms` stagger) | `.hero-line-enter` class on each line span |
+| **Hero Stacked H1** | Chromatic glitch entry on mount (`120ms` & `240ms` line stagger) | `.hero-line` + `.hero-line-enter` per line span |
 | **Hero Foreground Copy** | Subtle scroll-linked upward parallax & gentle fade (`0..480px`) | `requestAnimationFrame` `translate3d(0, -y * 0.14px, 0)` |
-| **Floating Ask / Cmd Bar** | Hidden at hero top (`scrollY <= 420`), slides/fades in below fold | `opacity-0 translate-y-2 pointer-events-none` -> `opacity-100 translate-y-0` |
-| **Major Section `<h2>`** | Zero-CLS typewriter typing + emerald cursor + `.h2-glitch` finish | `<TypewriterHeading lines={[...]} />` |
-| **Eyebrow Chips & Paragraphs** | Blur-in vertical settle on scroll (`blur(10px)` -> `0`) | `<ScrollReveal delayMs={0..100}>` |
-| **Bento / Feature / Trust Grids** | Staggered sibling blur-in reveals (`+45ms` to `+80ms` per card) | `<ScrollReveal delayMs={idx * 75}>` |
-| **Horizontal Carousels** | Whole outer track reveals together (never per off-screen card) | `<ScrollReveal>` around the `overflow-x-auto` track |
-| **Multi-Step Walkthrough** | Sticky desktop scroll track (`220vh`) driving step + 3D canvas | `HowItWorks` normalized scroll `p` (`0..1`) + `WireframeCanvas` |
-| **FAQs / Expandables** | Smooth height & opacity transition without layout jump | `.accordion-body[data-open="true"]` |
-| **Modals / Command Palettes** | Backdrop blur + crisp focus trap + `Esc` dismissal | `bg-[#062314]/50 backdrop-blur-sm` |
+| **Floating Ask / Command Bar** | Hidden at hero top (`scrollY <= 420`), settles into view below fold | `opacity-0 translate-y-2 pointer-events-none` → `opacity-100 translate-y-0` |
+| **Major Section `<h2>`** | Zero-CLS typewriter stream + accent block cursor + `.h2-glitch` finish | `<TypewriterHeading lines={[...]} />` |
+| **Eyebrow Chips & Lead Copy** | Compositor-only vertical settle (`14px -> 0`) on scroll | `<ScrollReveal delayMs={0..100}>` |
+| **Bento / Feature / KPI Grids** | Staggered sibling reveals (`+45ms` to `+80ms` per card index) | `<ScrollReveal delayMs={idx * 65}>` |
+| **Horizontal Scroll Tracks** | Entire track reveals together—never individual off-screen right cards | `<ScrollReveal>` wrapping the outer `overflow-x-auto` track |
+| **Multi-Step Walkthrough** | Sticky desktop scroll track (`220vh`) driving active step + 3D mesh | Normalized scroll progress `p` (`0..1`) + `<WireframeCanvas />` |
+| **FAQs / Expandable Panels** | Smooth height & opacity transition without DOM jump | `.accordion-body[data-open="true"]` |
+| **Modals, Drawers & `⌘K`** | Crisp backdrop blur + focus trap + nested `Esc` dismissal | `bg-[var(--backdrop)] backdrop-blur-sm` |
+| **Ambient Telemetry / Shimmers** | Continuous motion when visible; paused automatically offscreen | `[data-offscreen="true"]` CSS pause + `WireframeCanvas` observer |
 
 ---
 
 ## 3. Technical Contracts & Edge-Case Guards
 
-### A. `ScrollReveal` Contract (No Stuck Invisible Elements)
-1. **Mount check**: Immediately on mount, inspect `el.getBoundingClientRect().top < window.innerHeight - 24`. If already inside or above the viewport (e.g., user jumped via `#hash` link or reloaded mid-page), reveal immediately!
-2. **IntersectionObserver**: Observe with `{ rootMargin: "0px 0px -48px 0px", threshold: 0.12 }` and disconnect once `shown = true` (trigger-once).
-3. **Horizontal overflow rule**: NEVER wrap individual cards inside an `overflow-x-auto` container with `<ScrollReveal>`, because cards positioned past the right viewport edge won't intersect on vertical scroll and would remain stuck at `opacity: 0`. Always wrap the **parent scroll track**.
+### A. `ScrollReveal` Contract (Zero Stuck Invisible Elements)
+Implement via `templates/ScrollReveal.tsx`:
+1. **No-JS & Pre-Hydration Safety**: `tokens.css` hides `.scroll-reveal` ONLY under `html.js-ready .scroll-reveal`, and `@media (scripting: none)` explicitly forces `opacity: 1; transform: none;`. Content stays visible if JavaScript or observers are unavailable.
+2. **Immediate Mount Viewport Check**: Immediately inside `useEffect`, test `el.getBoundingClientRect().top < window.innerHeight - 24`. If already inside or above the viewport (e.g., hash-anchor jump or mid-page reload), reveal immediately (`setShown(true)`).
+3. **IntersectionObserver Fallback & Trigger-Once Disconnect**: If `typeof IntersectionObserver === "undefined"`, reveal immediately. Otherwise observe with `{ rootMargin: "0px 0px -48px 0px", threshold: 0.12 }` and call `obs.disconnect()` the moment the element enters or sits above the viewport.
+4. **Horizontal-Track Outer-Wrapper Rule**: NEVER wrap individual cards inside an `overflow-x-auto` rail in `<ScrollReveal>`—cards positioned beyond the right viewport boundary do not intersect during vertical scroll and would remain stuck at `opacity: 0`. Always wrap the **outer horizontal track container**.
 
 ### B. Zero-CLS `TypewriterHeading` Contract
-To guarantee `Cumulative Layout Shift === 0`:
-1. Render the complete `lines` inside a `<span className="invisible select-none block" aria-hidden="true">` in normal document flow so the exact height and line wraps are reserved before typing begins.
-2. Render the actively typed substring inside `<span className="absolute inset-0 block">` on top, appending a `bg-[#118d4f]` block cursor while `charCount < totalLen`, and applying `.h2-glitch` when complete.
+Implement via `templates/TypewriterHeading.tsx`:
+1. **Layout Height Reservation**: Render the complete `lines` array inside `<span className="invisible select-none block" aria-hidden="true">` in normal document flow so exact height and line wraps are locked before the first character types (`CLS === 0`).
+2. **Screen-Reader Clean Text**: Render `<span className="sr-only">{lines.join(" ")}</span>` inside the heading element (`<h2>` or `<h3>`); never place `aria-label` on a bare `<span>`.
+3. **Visual Overlay & Glitch Lock-In**: Render typed lines in `<span className="absolute inset-0 block">` with an active `bg-[var(--accent)]` block cursor while `charCount < totalLen`, applying `.h2-glitch` once typing finishes.
 
 ### C. Sticky Scroll-Driven Step Track (`HowItWorks`)
-- Desktop (`>= 1024px`): Outer `<section>` height `lg:h-[220vh]`; inner stage `lg:sticky lg:top-20 lg:min-h-[calc(100svh-80px)]`.
-- Scroll listener throttled via `requestAnimationFrame`:
+- **Desktop (`>= 1024px`)**: Outer `<section>` height `lg:h-[220vh]`; inner stage `lg:sticky lg:top-20 lg:min-h-[calc(100svh-80px)]`.
+- **Throttled `rAF` Progress**:
   - `p = clamp(0, 1, -rect.top / (rect.height - window.innerHeight))`
   - `activeIndex = p < 0.34 ? 0 : p < 0.68 ? 1 : 2`
-- Clicking a step item on desktop smoothly scrolls `window.scrollTo` to `secTop + scrollable * targetProgress` (`0.08`, `0.50`, `0.88`) so click navigation and scroll progression stay synchronized.
-- Mobile (`< 1024px`): Collapses to normal flow (`h-auto`) where tapping any step toggles it immediately.
+- **Click-to-Scroll Sync**: Clicking any step on desktop smoothly scrolls to `secTop + scrollable * targetProgress` (`0.08`, `0.50`, `0.88`) so manual clicks and scroll state never fight.
+- **Mobile (`< 1024px`)**: Collapses to natural flow (`h-auto`) where tapping any step immediately switches the active wireframe topology.
 
-### D. `WireframeCanvas` 60fps 3D Dashed Mesh
-- Use `templates/WireframeCanvas.tsx` with `devicePixelRatio` capped at `2` (`Math.min(window.devicePixelRatio || 1, 2)`).
-- Supports 6 geometric topologies (`"prism"`, `"hyperboloid"`, `"torus"`, `"sphere"`, `"helix"`, `"saddle"`).
-- Always clean up `cancelAnimationFrame(raf)` on unmount.
+### D. Offscreen Ambient Pause & `WireframeCanvas` 60fps Contract
+- **CSS Ambient Pause (`[data-offscreen="true"]`)**: Attach an `IntersectionObserver` to any section housing looping `.cta-rule` strokes or `.skeleton-shimmer` elements and toggle `data-offscreen="true"` when outside the viewport. `tokens.css` automatically sets `animation-play-state: paused` on all ambient loops inside `[data-offscreen="true"]`.
+- **Canvas 3D Mesh (`templates/WireframeCanvas.tsx`)**:
+  - Caps `devicePixelRatio` at `2` (`Math.min(window.devicePixelRatio || 1, 2)`).
+  - Supports 6 procedural dashed topologies (`"prism"`, `"hyperboloid"`, `"torus"`, `"sphere"`, `"helix"`, `"saddle"`).
+  - Reads computed `--accent` and `--ink-rgb` so Light and Dark modes render high-contrast strokes seamlessly.
+  - Pauses `requestAnimationFrame` whenever offscreen (`IntersectionObserver` + sets `data-offscreen="true"`) or when `document.hidden === true` (`visibilitychange`), redraws cleanly on `ResizeObserver`, and cancels animation frames on unmount.
 
 ---
 
 ## 4. Accessibility (`prefers-reduced-motion: reduce`)
-Both CSS and React hooks MUST check reduced motion:
-- CSS forces `.scroll-reveal { opacity: 1; filter: none; transform: none; transition: none; }` and sets `animation: none` on glitch and dashed contour classes.
-- `ScrollReveal` and `TypewriterHeading` check `window.matchMedia("(prefers-reduced-motion: reduce)").matches` on mount and immediately jump to `shown = true` / `charCount = totalLen`.
+
+Both CSS and React hooks MUST enforce reduced motion automatically:
+- **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` sets `animation: none` on `.h2-glitch`, `.hero-line-enter`, `.cta-rule`, and `.skeleton-shimmer`; forces `.scroll-reveal` to `opacity: 1; transform: none; transition: none;`; and disables `.accordion-body` transitions.
+- **React Hooks**: `ScrollReveal` and `TypewriterHeading` inspect `window.matchMedia("(prefers-reduced-motion: reduce)").matches` on mount and immediately jump to `shown = true` / `charCount = totalLen` without typing delay or glitch animation. `WireframeCanvas` renders a single crisp static frame (`time = 0.6`) and never schedules `requestAnimationFrame`.

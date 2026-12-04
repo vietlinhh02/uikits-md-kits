@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Chassis SVG waveform/DSP telemetry sparkline using safety-orange (#ff4d00).
+ * Chassis SVG waveform/DSP telemetry sparkline bound strictly to semantic var(--chart-1).
  */
 export function Sparkline({
   data,
@@ -35,10 +35,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #ff4d00)" fillOpacity="0.16" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.16" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #ff4d00)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         points={points.join(" ")}
       />

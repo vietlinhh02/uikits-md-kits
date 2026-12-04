@@ -1,12 +1,16 @@
 "use client";
 
-interface SparklineProps {
+export interface SparklineProps {
   data: number[];
   label: string;
   strokeColor?: string;
   height?: number;
 }
 
+/**
+ * Aether SVG telemetry sparkline bound to semantic var(--chart-1) by default,
+ * paired with a screen-reader accessible data table summary.
+ */
 export function Sparkline({
   data,
   label,
@@ -19,13 +23,14 @@ export function Sparkline({
   const range = max - min || 1;
   const width = 120;
 
-  const points = data
-    .map((val, idx) => {
-      const x = (idx / Math.max(1, data.length - 1)) * width;
-      const y = height - ((val - min) / range) * (height - 6) - 3;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
+  const coords = data.map((val, idx) => {
+    const x = data.length === 1 ? width / 2 : (idx / (data.length - 1)) * width;
+    const y = height - ((val - min) / range) * (height - 6) - 3;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+
+  const points = coords.join(" ");
+  const areaPoints = data.length > 1 ? `0,${height} ${points} ${width},${height}` : "";
 
   return (
     <div className="inline-flex items-center">
@@ -37,6 +42,7 @@ export function Sparkline({
         aria-label={label}
         className="overflow-visible"
       >
+        {areaPoints && <polygon points={areaPoints} fill={strokeColor} fillOpacity={0.12} />}
         <polyline
           fill="none"
           stroke={strokeColor}

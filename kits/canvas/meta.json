@@ -1,7 +1,7 @@
 {
   "id": "canvas",
-  "name": "Canvas \u2014 Multiplayer Studio",
-  "version": "2.1.0",
+  "name": "Canvas — Multiplayer Studio",
+  "version": "2.2.0",
   "status": "stable",
   "category": "design-tools",
   "license": "MIT",
@@ -12,8 +12,9 @@
     "@phosphor-icons/react"
   ],
   "iconLibrary": "@phosphor-icons/react",
+  "radius": "0.25rem",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",
@@ -52,13 +53,15 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables reveal & sheen transforms",
-    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens quick search, focus-visible accent rings"
+    "reducedMotion": "prefers-reduced-motion: reduce disables reveal, cursor glide, marquee, and sheen transforms",
+    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens quick search, arrow keys navigate command palette, focus-visible accent rings"
   },
   "motionProfile": [
     "cursor-glide",
     "artboard-stagger",
-    "prompt-overlay-pop"
+    "prompt-overlay-pop",
+    "selection-march",
+    "inspector-snap"
   ],
   "recommendedFor": [
     "Design tools, whiteboards & visual editors",
@@ -95,6 +98,7 @@
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
     "lint.json",
+    "meta.json",
     "templates/StudioCanvasShell.tsx",
     "templates/MultiplayerStage.tsx",
     "templates/TokenInspectorPanel.tsx",

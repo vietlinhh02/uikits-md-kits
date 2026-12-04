@@ -15,6 +15,9 @@ export interface LauncherEntry {
   icon?: ReactNode;
 }
 
+/**
+ * Keyboard-first split command launcher & live inspector overlay built entirely on semantic CSS vars.
+ */
 export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -52,11 +55,11 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[14px] border border-[var(--rc-border,rgba(255,255,255,0.12))] bg-[var(--rc-glass,rgba(17,18,21,0.9))] shadow-2xl backdrop-blur-2xl">
+    <div className="bc-launcher-pop overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--rc-surface-glass)] text-[var(--foreground)] shadow-[var(--rc-glass-shadow)] backdrop-blur-2xl">
       {/* Search Row */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-        <div className="flex flex-1 items-center gap-2.5 min-w-[160px]">
-          <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+        <div className="flex min-w-[160px] flex-1 items-center gap-2.5">
+          <Search className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
           <input
             type="text"
             role="combobox"
@@ -68,7 +71,7 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type to filter entries..."
-            className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+            className="w-full bg-transparent text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none"
           />
         </div>
         <div className="flex flex-wrap items-center gap-1">
@@ -78,10 +81,10 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
               type="button"
               onClick={() => setTypeFilter(t)}
               aria-pressed={typeFilter === t}
-              className={`rounded-[6px] px-2 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
+              className={`rounded-[6px] px-2 py-1 font-mono text-[10.5px] transition-colors duration-150 cursor-pointer ${
                 typeFilter === t
-                  ? "bg-white/14 text-white"
-                  : "text-zinc-400 hover:bg-white/8 hover:text-zinc-200"
+                  ? "bg-[var(--rc-surface-active)] text-[var(--foreground)]"
+                  : "text-[var(--muted-foreground)] hover:bg-[var(--rc-surface-hover)] hover:text-[var(--foreground)]"
               }`}
             >
               {t}
@@ -91,10 +94,15 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
       </div>
 
       {/* Split List + Inspector */}
-      <div className="grid grid-cols-1 md:grid-cols-[1.05fr_1fr] min-h-[290px]">
-        <div id={listId} role="listbox" aria-label="Search results" className="border-b md:border-b-0 md:border-r border-white/10 p-2 space-y-0.5">
+      <div className="grid min-h-[290px] grid-cols-1 md:grid-cols-[1.05fr_1fr]">
+        <div
+          id={listId}
+          role="listbox"
+          aria-label="Search results"
+          className="space-y-0.5 border-b border-[var(--border)] p-2 md:border-b-0 md:border-r"
+        >
           {filtered.length === 0 ? (
-            <div className="p-6 text-center font-mono text-xs text-zinc-500">
+            <div className="p-6 text-center font-mono text-xs text-[var(--muted-foreground)]">
               No matching entries. Press Escape to clear filters.
             </div>
           ) : (
@@ -108,68 +116,89 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
                   aria-selected={selected}
                   type="button"
                   onClick={() => setSelectedId(entry.id)}
-                  className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-left transition-colors cursor-pointer ${
-                    selected ? "bg-white/12 text-white" : "text-zinc-300 hover:bg-white/[0.06]"
+                  className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150 cursor-pointer ${
+                    selected
+                      ? "bg-[var(--rc-surface-active)] text-[var(--foreground)]"
+                      : "text-[var(--muted-foreground)] hover:bg-[var(--rc-surface-hover)] hover:text-[var(--foreground)]"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     {entry.swatchHex ? (
                       <span
-                        className="h-5 w-5 shrink-0 rounded-[5px] border border-white/20"
+                        className="h-5 w-5 shrink-0 rounded-[5px] border border-[var(--input)]"
                         style={{ backgroundColor: entry.swatchHex }}
                       />
                     ) : (
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-white/10 text-zinc-200">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] bg-[var(--muted)] text-[var(--foreground)]">
                         {entry.icon}
                       </span>
                     )}
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-medium">{entry.title}</div>
-                      <div className="truncate text-[10.5px] text-zinc-400">{entry.subtitle}</div>
+                      <div className="truncate text-xs font-medium text-[var(--foreground)]">
+                        {entry.title}
+                      </div>
+                      <div className="truncate text-[10.5px] text-[var(--muted-foreground)]">
+                        {entry.subtitle}
+                      </div>
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] text-zinc-500">{entry.type}</span>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {entry.shortcut && entry.shortcut.length > 0 && (
+                      <HotkeyChord keys={entry.shortcut} />
+                    )}
+                    <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+                      {entry.type}
+                    </span>
+                  </div>
                 </button>
               );
             })
           )}
         </div>
 
-        <div className="flex flex-col justify-between bg-black/25 p-4">
+        <div className="flex flex-col justify-between bg-[var(--rc-panel-inset)] p-4">
           {active ? (
             <>
               <div className="flex flex-1 items-center justify-center py-3">
                 {active.swatchHex ? (
                   <div
-                    className="h-28 w-28 rounded-[18px] border-2 border-white shadow-xl"
+                    className="h-28 w-28 rounded-[18px] border-2 border-[var(--foreground)] shadow-xl"
                     style={{ backgroundColor: active.swatchHex }}
                   />
                 ) : (
-                  <div className="rounded-[12px] border border-white/10 bg-white/[0.04] p-4 text-center">
-                    <div className="text-sm font-medium text-white">{active.title}</div>
-                    <div className="mt-1 text-xs text-zinc-400">{active.subtitle}</div>
+                  <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4 text-center shadow-[var(--rc-specular)]">
+                    <div className="text-sm font-medium text-[var(--foreground)]">{active.title}</div>
+                    <div className="mt-1 text-xs text-[var(--muted-foreground)]">
+                      {active.subtitle}
+                    </div>
                   </div>
                 )}
               </div>
 
-              <div className="space-y-1.5 border-t border-white/10 pt-3">
+              <div className="space-y-1.5 border-t border-[var(--border)] pt-3">
                 {active.details.map((row) => (
                   <div key={row.label} className="flex items-center justify-between text-[11px]">
-                    <span className="text-zinc-500">{row.label}</span>
-                    <span className="font-mono text-zinc-200">{row.value}</span>
+                    <span className="text-[var(--muted-foreground)]">{row.label}</span>
+                    <span className="font-mono text-[var(--foreground)] tabular-nums">
+                      {row.value}
+                    </span>
                   </div>
                 ))}
               </div>
             </>
           ) : (
-            <div className="my-auto text-center text-xs text-zinc-500">Select an entry to preview</div>
+            <div className="my-auto text-center text-xs text-[var(--muted-foreground)]">
+              Select an entry to preview
+            </div>
           )}
         </div>
       </div>
 
       {/* Footer Action Bar */}
-      <div className="flex items-center justify-between border-t border-white/10 bg-black/40 px-4 py-2 text-[11px] text-zinc-400">
-        <span className="font-mono text-[10px] text-zinc-500">Beacon Glass Launcher</span>
+      <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--rc-footer-bg)] px-4 py-2 text-[11px] text-[var(--muted-foreground)]">
+        <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+          Beacon Glass Launcher
+        </span>
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span>Open</span>

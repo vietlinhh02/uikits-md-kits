@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { List, MagnifyingGlass, X } from "@phosphor-icons/react";
 
 export interface NavItem {
@@ -18,7 +18,7 @@ const DEFAULT_NAV: NavItem[] = [
 
 /**
  * Token-driven Estate Property Portal shell with Light/Dark parity,
- * accessible mobile dialog drawer (Esc close), and ⌘K search trigger.
+ * accessible mobile dialog drawer (Esc close + focus restore), and ⌘K search trigger.
  */
 export function PropertyPortalShell({
   brand,
@@ -37,39 +37,54 @@ export function PropertyPortalShell({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [internalId, setInternalId] = useState(activeId);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const currentId = onSelect ? activeId : internalId;
   const selectTab = onSelect ?? setInternalId;
+
+  function closeMobileDrawer() {
+    setMobileOpen(false);
+    menuButtonRef.current?.focus();
+  }
 
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-[var(--background,var(--bg))] text-[var(--foreground,var(--ink))] flex flex-col">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius)] focus:bg-[var(--primary)] focus:px-3 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-[var(--primary-foreground)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-[var(--radius-btn)] focus:bg-[var(--primary)] focus:px-3 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-[var(--primary-foreground)]"
       >
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6">
-        <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--topbar-bg)] backdrop-blur-md px-4 sm:px-6">
+        <div className="flex items-center gap-3 min-w-0">
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle portal navigation"
             aria-expanded={mobileOpen}
-            className="sm:hidden rounded-[var(--radius)] border border-[var(--border)] p-1.5 cursor-pointer"
+            className="sm:hidden rounded-[var(--radius-btn)] border border-[var(--border)] bg-[var(--card)] p-1.5 text-[var(--foreground)] cursor-pointer"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <List className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <List className="h-4 w-4" aria-hidden="true" />
+            )}
           </button>
-          <span className="font-bold tracking-tight text-sm">{brand}</span>
+          <span className="font-bold tracking-tight text-sm truncate">{brand}</span>
         </div>
 
         <nav className="hidden sm:flex items-center gap-1.5" aria-label="Property portal navigation">
@@ -83,8 +98,8 @@ export function PropertyPortalShell({
                 onClick={() => selectTab(item.id)}
                 className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-[var(--primary)] text-[var(--primary-foreground,#1e2340)] font-semibold"
-                    : "text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground,var(--ink))]"
+                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 }`}
               >
                 <span>{item.label}</span>
@@ -99,9 +114,9 @@ export function PropertyPortalShell({
         <button
           type="button"
           onClick={onOpenCommand}
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background,var(--bg))] px-3 py-1 font-mono text-[11px] text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground,var(--ink))] cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 font-mono text-[11px] text-[var(--muted-foreground)] shadow-[var(--es-shadow-pill)] hover:text-[var(--foreground)] cursor-pointer"
         >
-          <MagnifyingGlass className="h-3.5 w-3.5" />
+          <MagnifyingGlass className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Search</span>
           <kbd className="rounded border border-[var(--border)] px-1 text-[10px]">⌘K</kbd>
         </button>
@@ -123,12 +138,12 @@ export function PropertyPortalShell({
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => {
                   selectTab(item.id);
-                  setMobileOpen(false);
+                  closeMobileDrawer();
                 }}
-                className={`block w-full rounded-[var(--radius)] px-3 py-2 text-left text-xs font-medium cursor-pointer ${
+                className={`block w-full rounded-[var(--radius-btn)] px-3 py-2 text-left text-xs font-medium cursor-pointer ${
                   isActive
-                    ? "bg-[var(--primary)] text-[var(--primary-foreground,#1e2340)] font-semibold"
-                    : "hover:bg-[var(--background,var(--bg))]"
+                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
+                    : "text-[var(--foreground)] hover:bg-[var(--background)]"
                 }`}
               >
                 {item.label}

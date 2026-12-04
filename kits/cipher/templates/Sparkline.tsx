@@ -5,7 +5,8 @@ export interface SparklineProps {
 }
 
 /**
- * Cipher SVG telemetry sparkline for email throughput and webhook delivery latency.
+ * Cipher SVG telemetry sparkline bound strictly to semantic var(--chart-1)
+ * for email throughput and webhook delivery latency.
  */
 export function Sparkline({
   data,
@@ -35,10 +36,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #38bdf8)" fillOpacity="0.16" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.16" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #38bdf8)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

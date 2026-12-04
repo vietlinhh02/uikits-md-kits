@@ -16,7 +16,7 @@ export interface WireframeCanvasProps {
 }
 
 /**
- * 60fps HTML5 <canvas> 3D dashed wireframe renderer with offscreen/hidden-tab pause and ResizeObserver redraw.
+ * 60fps HTML5 <canvas> 3D dashed wireframe renderer with theme-aware strokes, offscreen/hidden-tab pause, and ResizeObserver redraw.
  */
 export function WireframeCanvas({ shape, className = "h-full w-full" }: WireframeCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,6 +36,17 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
     let isVisible = true;
     let lastTime = performance.now();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const readThemeStrokes = () => {
+      const styles = getComputedStyle(canvas);
+      const accent = styles.getPropertyValue("--accent").trim() || "#118d4f";
+      const rawRgb = styles.getPropertyValue("--ink-rgb").trim() || "6 35 20";
+      const inkRgb = rawRgb.split(/\s+/).slice(0, 3).join(", ");
+      return {
+        accent,
+        ink: (alpha: number) => `rgba(${inkRgb}, ${alpha})`,
+      };
+    };
 
     const project = (
       x: number,
@@ -72,6 +83,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
+      const { accent, ink } = readThemeStrokes();
       const time = reduced ? 0.6 : t * 0.0007;
       const scale = Math.min(w, h) * 0.28;
       const current = shapeRef.current;
@@ -110,7 +122,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
           );
         }
         rings.forEach((ring, i) => {
-          ctx.strokeStyle = i === 0 || i === rings.length - 1 ? "#118d4f" : "rgba(6,35,20,0.62)";
+          ctx.strokeStyle = i === 0 || i === rings.length - 1 ? accent : ink(0.62);
           ctx.beginPath();
           ring.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.px, p.py) : ctx.lineTo(p.px, p.py)));
           ctx.closePath();
@@ -119,7 +131,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
       } else if (current === "hyperboloid") {
         const segs = 24;
         for (const offset of [0.95, -0.95]) {
-          ctx.strokeStyle = "rgba(6,35,20,0.68)";
+          ctx.strokeStyle = ink(0.68);
           for (let i = 0; i < segs; i++) {
             const a1 = (i / segs) * Math.PI * 2;
             const a2 = a1 + offset;
@@ -136,7 +148,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
         const sides = 22;
         for (let i = 0; i < rings; i++) {
           const u = (i / rings) * Math.PI * 2;
-          ctx.strokeStyle = i % 3 === 0 ? "#118d4f" : "rgba(6,35,20,0.55)";
+          ctx.strokeStyle = i % 3 === 0 ? accent : ink(0.55);
           ctx.beginPath();
           for (let j = 0; j <= sides; j++) {
             const v = (j / sides) * Math.PI * 2;
@@ -158,7 +170,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
           ctx.stroke();
         }
       } else if (current === "sphere") {
-        ctx.strokeStyle = "rgba(6,35,20,0.6)";
+        ctx.strokeStyle = ink(0.6);
         for (let lat = -2; lat <= 2; lat++) {
           const phi = (lat / 3) * (Math.PI / 2);
           ctx.beginPath();
@@ -171,7 +183,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
           ctx.stroke();
         }
       } else if (current === "helix") {
-        ctx.strokeStyle = "#118d4f";
+        ctx.strokeStyle = accent;
         for (const phase of [0, Math.PI]) {
           ctx.beginPath();
           for (let i = 0; i <= 48; i++) {
@@ -184,7 +196,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
           ctx.stroke();
         }
       } else {
-        ctx.strokeStyle = "rgba(6,35,20,0.6)";
+        ctx.strokeStyle = ink(0.6);
         const n = 7;
         for (let i = 0; i <= n; i++) {
           const u = (i / n - 0.5) * 1.9;
@@ -221,6 +233,7 @@ export function WireframeCanvas({ shape, className = "h-full w-full" }: Wirefram
       typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver((entries) => {
             isVisible = Boolean(entries[0]?.isIntersecting);
+            canvas.dataset.offscreen = isVisible ? "false" : "true";
             if (isVisible) startLoop();
             else cancelAnimationFrame(raf);
           })

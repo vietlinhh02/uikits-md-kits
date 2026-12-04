@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { PaperPlaneTilt, Robot, Sparkle, User } from "@phosphor-icons/react";
 
 export interface CopilotMessage {
@@ -32,8 +32,9 @@ const QUICK_MACROS = [
 ];
 
 /**
- * Interactive AI support copilot thread composer implementing Relay v2.1.0
- * crisp blue user bubbles, midnight escalation status, and canned macros.
+ * Interactive AI support copilot thread composer implementing Relay v2.2.0
+ * electric-blue agent replies, midnight escalation header, directional message
+ * stream choreography, and 100% semantic CSS variable binding for Light/Dark parity.
  */
 export function AiSupportCopilotThread({
   initialMessages = INITIAL_THREAD,
@@ -44,7 +45,7 @@ export function AiSupportCopilotThread({
   const [draft, setDraft] = useState("Sending your recovery link now — check your inbox in 30s.");
   const [resolved, setResolved] = useState(false);
 
-  function sendReply(e: React.FormEvent) {
+  function sendReply(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!draft.trim()) return;
     setMessages((prev) => [
@@ -62,48 +63,62 @@ export function AiSupportCopilotThread({
   return (
     <section
       aria-label="AI Support Copilot Thread"
-      className="overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)]"
+      className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[var(--rl-shadow-card)]"
     >
-      {/* Header Status Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[#030d26] text-white px-4 py-2.5">
+      {/* Midnight Escalation & Ticket Status Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--rl-surface-navy)] px-4 py-2.5 text-[var(--rl-navy-foreground)]">
         <div className="flex items-center gap-2 text-xs font-medium">
-          <Robot className="h-4 w-4 text-[#68a9f7]" weight="fill" />
-          <span>Ticket #RLY-2041 · Workspace SSO Recovery</span>
+          <Robot className="h-4 w-4 text-[var(--rl-navy-accent)]" weight="fill" aria-hidden="true" />
+          <span className="font-mono tabular-nums">Ticket #RLY-2041</span>
+          <span className="opacity-70" aria-hidden="true">·</span>
+          <span>Workspace SSO Recovery</span>
         </div>
         <button
           type="button"
+          aria-pressed={resolved}
           onClick={() => setResolved((r) => !r)}
-          className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase cursor-pointer ${
-            resolved ? "bg-[#22c55e] text-[#030d26]" : "bg-white/15 text-white hover:bg-white/25"
+          className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase transition-colors cursor-pointer ${
+            resolved
+              ? "bg-[var(--rl-success-solid)] text-[var(--rl-success-solid-fg)]"
+              : "bg-[var(--rl-navy-pill-bg)] text-[var(--rl-navy-foreground)] hover:bg-[var(--rl-navy-pill-hover)]"
           }`}
         >
           {resolved ? "Resolved" : "Mark Resolved"}
         </button>
       </div>
 
-      {/* Message List */}
-      <div className="space-y-3 bg-[var(--surface)] p-4 max-h-72 overflow-y-auto">
+      {/* Directional Message Stream */}
+      <div
+        role="log"
+        aria-live="polite"
+        aria-label="Conversation messages"
+        className="max-h-72 space-y-3 overflow-y-auto bg-[var(--surface)] p-4"
+      >
         {messages.map((msg) => {
           const isCustomer = msg.sender === "customer";
           return (
-            <div key={msg.id} className={`flex ${isCustomer ? "justify-start" : "justify-end"}`}>
+            <div
+              key={msg.id}
+              className={`flex ${isCustomer ? "justify-start rl-msg-left" : "justify-end rl-msg-right"}`}
+            >
               <div
-                className={`max-w-[82%] rounded-[12px] px-3.5 py-2.5 text-xs leading-relaxed shadow-xs ${
+                className={`max-w-[82%] rounded-[var(--radius-card)] px-3.5 py-2.5 text-xs leading-relaxed ${
                   isCustomer
-                    ? "bg-[var(--bg)] border border-[var(--border)] text-[var(--ink)]"
+                    ? "border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)]"
                     : msg.sender === "ai"
-                    ? "bg-[var(--rl-blue-tint,rgba(25,114,245,0.08))] border border-[var(--accent)]/30 text-[var(--ink)]"
-                    : "bg-[var(--accent)] text-white"
+                    ? "border border-[var(--rl-blue-border)] bg-[var(--rl-blue-tint)] text-[var(--foreground)]"
+                    : "bg-[var(--primary)] text-[var(--primary-foreground)]"
                 }`}
               >
-                <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] opacity-75">
+                <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums opacity-80">
                   {msg.sender === "ai" ? (
-                    <Sparkle className="h-3 w-3 text-[var(--accent)]" weight="fill" />
+                    <Sparkle className="h-3 w-3 text-[var(--primary)]" weight="fill" aria-hidden="true" />
                   ) : (
-                    <User className="h-3 w-3" />
+                    <User className="h-3 w-3" aria-hidden="true" />
                   )}
                   <span className="uppercase">{msg.sender}</span>
-                  <span>· {msg.time}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{msg.time}</span>
                 </div>
                 <p>{msg.text}</p>
               </div>
@@ -112,15 +127,15 @@ export function AiSupportCopilotThread({
         })}
       </div>
 
-      {/* Macro Chips & Composer */}
-      <div className="border-t border-[var(--border)] bg-[var(--bg)] p-3.5 space-y-2.5">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Macro Workflow Pills & Reply Composer */}
+      <div className="space-y-2.5 border-t border-[var(--border)] bg-[var(--background)] p-3.5">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick support macros">
           {QUICK_MACROS.map((macro) => (
             <button
               key={macro}
               type="button"
               onClick={() => setDraft(macro)}
-              className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)] cursor-pointer"
+              className="rl-pill-pop rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--foreground)] cursor-pointer"
             >
               + {macro}
             </button>
@@ -132,14 +147,15 @@ export function AiSupportCopilotThread({
             type="text"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
+            aria-label="Reply draft"
             placeholder="Write a reply or insert AI macro..."
-            className="flex-1 rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            className="flex-1 rounded-[var(--radius)] border border-[var(--input)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white hover:opacity-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[var(--radius)] bg-[var(--primary)] px-3.5 py-2 text-xs font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-95 active:scale-[0.985] cursor-pointer"
           >
-            <PaperPlaneTilt className="h-3.5 w-3.5" weight="fill" />
+            <PaperPlaneTilt className="h-3.5 w-3.5" weight="fill" aria-hidden="true" />
             <span>Send</span>
           </button>
         </form>

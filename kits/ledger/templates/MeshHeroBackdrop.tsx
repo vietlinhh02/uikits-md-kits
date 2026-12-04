@@ -13,8 +13,8 @@ const VARIANT_STOPS: Record<LedgerRibbonVariant, [string, string, string, string
 
 /**
  * Animated diagonal silk-ribbon backdrop rendered on HTML5 Canvas.
- * Pauses automatically via IntersectionObserver when scrolled offscreen and
- * renders a single crisp frame under prefers-reduced-motion.
+ * Pauses automatically via IntersectionObserver and Page Visibility API when
+ * offscreen or hidden, and renders a single crisp frame under prefers-reduced-motion.
  */
 export function MeshHeroBackdrop({
   className = "",
@@ -35,6 +35,7 @@ export function MeshHeroBackdrop({
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rafId = 0;
     let isVisible = true;
+    let isDocHidden = document.hidden;
     let t = 0;
 
     const resize = () => {
@@ -46,17 +47,6 @@ export function MeshHeroBackdrop({
     };
 
     resize();
-
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible && !reducedMotion && !rafId) rafId = requestAnimationFrame(draw);
-        if (!isVisible && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      },
-      { threshold: 0.05 }
-    );
-    io.observe(canvas);
 
     const draw = () => {
       rafId = 0;
@@ -99,19 +89,51 @@ export function MeshHeroBackdrop({
       }
       ctx.restore();
 
-      if (!reducedMotion && isVisible) {
+      if (!reducedMotion && isVisible && !isDocHidden) {
         t += 0.012;
         rafId = requestAnimationFrame(draw);
       }
     };
 
-    const handleResize = () => { resize(); if (reducedMotion) draw(); };
+    const syncPlayback = () => {
+      if (isVisible && !isDocHidden && !reducedMotion && !rafId) {
+        rafId = requestAnimationFrame(draw);
+      } else if ((!isVisible || isDocHidden) && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+          syncPlayback();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(canvas);
+    }
+
+    const handleVisibility = () => {
+      isDocHidden = document.hidden;
+      syncPlayback();
+    };
+
+    const handleResize = () => {
+      resize();
+      if (reducedMotion) draw();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
     window.addEventListener("resize", handleResize);
     draw();
 
     return () => {
       cancelAnimationFrame(rafId);
-      io.disconnect();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", handleResize);
     };
   }, [variant]);

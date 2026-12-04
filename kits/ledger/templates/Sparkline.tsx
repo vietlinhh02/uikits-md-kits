@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Fintech Ledger SVG sparkline using --chart-1 (#635bff) for net volume & MRR trends.
+ * Fintech Ledger SVG sparkline using --chart-1 for net volume & MRR trends.
  */
 export function Sparkline({
   data,
@@ -35,10 +35,11 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #635bff)" fillOpacity="0.14" />
+      <title>{label}</title>
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.14" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #635bff)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         points={points.join(" ")}
       />

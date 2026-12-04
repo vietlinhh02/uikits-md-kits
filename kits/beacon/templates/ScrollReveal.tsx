@@ -1,22 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-interface ScrollRevealProps {
+export interface ScrollRevealProps {
   children: ReactNode;
   delayMs?: number;
   className?: string;
+  threshold?: number;
 }
 
+/**
+ * Beacon Glass Launcher scroll reveal with immediate mount viewport check,
+ * reduced-motion compliance, and IntersectionObserver fallback.
+ * For horizontal scroll tracks (`overflow-x-auto`), wrap the outer track rather than individual cards.
+ */
 export function ScrollReveal({
   children,
   delayMs = 0,
   className = "",
+  threshold = 0.08,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    document.documentElement.classList.add("js-ready");
     const el = ref.current;
     if (!el) return;
 
@@ -28,24 +36,33 @@ export function ScrollReveal({
       return;
     }
 
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div
       ref={ref}
-      style={{ "--rc-delay": `${delayMs}ms` } as React.CSSProperties}
+      style={{ "--rc-delay": `${delayMs}ms` } as CSSProperties}
       className={`rc-reveal ${visible ? "is-in" : ""} ${className}`}
     >
       {children}

@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.2.0] - 2026-12-04
+
+### Added
+- `templates/CommandPalette.tsx`: 7th drop-in stark monochrome template providing a `Cmd+K` / `Ctrl+K` deployment, project, and action jump menu with grouped results, arrow-key navigation, `Enter` execution, `Escape` dismissal, and focus restoration.
+- Real compositor-only `@keyframes` in `tokens.css`: `moPulseDot`, `moLogLineIn`, `moHairlineLift`, and `moSkeletonPulse`, plus `[data-offscreen="true"]` ambient animation pausing and explicit `[data-theme="light"], .light` symmetry alongside `[data-theme="dark"], .dark`.
+- Expanded machine-readable token coverage: 52 leaf `$value` W3C DTCG tokens in `tokens/tokens.json`, 18 dual-mode Light/Dark variables in `tokens/figma-variables.json`, expanded Tailwind v4 `@theme` bindings in `tokens/tailwind.css`, and complete anti-vibecode rules in `lint.json`.
+- Commercial v2.2.0 specifications across `SKILL.md`, `DESIGN.md`, `MOTION.md`, `APP_PATTERNS.md` (all 11 full-stack console blueprints), `ASSETS.md` (5-tier resolution tree + 6 brand-locked image-generation prompt templates), `CHECKLIST.md` (with Playwright verification snippet), `ACCESSIBILITY.md`, `DATA_VIZ.md`, `CONTENT.md`, `EVALS.md`, and `README.md`.
+
+### Improved
+- Refactored `templates/BlueprintGridHero.tsx`, `templates/BuildLogStream.tsx`, `templates/DeploymentShell.tsx`, `templates/DeployStatusPill.tsx`, and `templates/Sparkline.tsx` to 100% pure semantic CSS variables without hardcoded `#hex` colors or redundant inline hex fallbacks.
+- Hardened `templates/ScrollReveal.tsx` with immediate mount viewport checking (`getBoundingClientRect`), progressive `html.js-ready` + `@media (scripting: none)` visibility, reduced-motion checks, and single-fire `IntersectionObserver` disconnection.
+- Updated `templates/Sparkline.tsx` with an `sr-only` data summary table and `templates/BuildLogStream.tsx` with `role="log"`, `aria-live="polite"`, and `moLogLineIn` arrival choreography.
+
+### Fixed
+- Replaced legacy media path reference in `ASSETS.md` and `SKILL.md` with brand-safe `/media/monolith-prism-grid.webp`.
+- Registered `lint.json` and `templates/CommandPalette.tsx` in `meta.json` `files` and updated `metadata.author` to `uikits.tech`.
+
 ## [2.1.0] - 2026-12-03
 
 ### Added

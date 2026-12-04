@@ -6,18 +6,20 @@ const STATUS_MAP: Record<
 > = {
   ready: {
     label: "Ready",
-    dotClass: "bg-[#50e3c2]",
-    badgeClass: "border-[var(--border,#eaeaea)] bg-[var(--card,#ffffff)] text-[var(--foreground,#171717)]",
+    dotClass: "bg-[var(--chart-3)]",
+    badgeClass: "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]",
   },
   building: {
     label: "Building",
-    dotClass: "bg-[#f5a623] vc-dot-building",
-    badgeClass: "border-[#f5a623]/40 bg-[#f5a623]/10 text-[#9a6300] dark:text-[#f5a623]",
+    dotClass: "bg-[var(--chart-4)] mo-dot-building vc-dot-building",
+    badgeClass:
+      "border-[var(--status-building-border)] bg-[var(--status-building-bg)] text-[var(--status-building-foreground)]",
   },
   error: {
     label: "Error",
-    dotClass: "bg-[#ee0000]",
-    badgeClass: "border-[#ee0000]/30 bg-[#ee0000]/10 text-[#ee0000]",
+    dotClass: "bg-[var(--destructive)]",
+    badgeClass:
+      "border-[var(--status-error-border)] bg-[var(--status-error-bg)] text-[var(--destructive)]",
   },
 };
 
@@ -27,7 +29,7 @@ export function DeployStatusPill({ status }: { status: DeployStatus }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10.5px] font-medium ${cfg.badgeClass}`}
     >
-      <span className={`h-2 w-2 rounded-full ${cfg.dotClass}`} />
+      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${cfg.dotClass}`} />
       <span>{cfg.label}</span>
     </span>
   );

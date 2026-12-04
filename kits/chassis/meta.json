@@ -1,7 +1,7 @@
 {
   "id": "chassis",
-  "name": "Chassis \u2014 Industrial Hardware",
-  "version": "2.1.0",
+  "name": "Chassis — Industrial Hardware",
+  "version": "2.2.0",
   "status": "stable",
   "category": "hardware-industrial",
   "license": "MIT",
@@ -12,8 +12,9 @@
     "@phosphor-icons/react"
   ],
   "iconLibrary": "@phosphor-icons/react",
+  "radius": "0px",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",
@@ -52,18 +53,21 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables reveal & sheen transforms",
-    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens quick search, focus-visible accent rings"
+    "reducedMotion": "prefers-reduced-motion: reduce disables detent bulge, reveal offsets, LED pulse, and scanline sweeps",
+    "keyboardNav": "Esc closes overlays, focus trap in mobile drawer and command palette, Cmd/Ctrl+K opens quick search, focus-visible safety-orange rings"
   },
   "motionProfile": [
     "mechanical-detent",
     "dial-step-snap",
-    "led-pulse"
+    "led-pulse",
+    "sequencer-sweep",
+    "bezel-reveal"
   ],
   "recommendedFor": [
     "Hardware & audio synth product showcases",
     "Industrial IoT, embedded & device spec portals",
-    "Tactile e-commerce & schematic configurators"
+    "Tactile e-commerce & schematic configurators",
+    "DSP consoles, firmware telemetry & modular instrument interfaces"
   ],
   "keywords": [
     "chassis",
@@ -73,7 +77,11 @@
     "orange",
     "grid",
     "synth",
-    "tactile"
+    "tactile",
+    "oled",
+    "sequencer",
+    "dsp",
+    "schematic"
   ],
   "files": [
     "SKILL.md",
@@ -95,6 +103,7 @@
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
     "lint.json",
+    "meta.json",
     "templates/HardwareGridShell.tsx",
     "templates/HardwareKnobGrid.tsx",
     "templates/SequencerStepMatrix.tsx",

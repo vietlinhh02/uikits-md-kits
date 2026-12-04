@@ -1,10 +1,15 @@
-/* uikit-aether v2.1.0 — Design System Tokens (Aether — Weightless Frontier)
+/* uikit-aether v2.2.0 — Design System Tokens, Surfaces & Motion Primitives (Aether — Weightless Frontier)
  * Synthesized from empirical multi-page inspection of frontier AI & agent platform design systems:
  * #ffffff / #f8f9fc atmospheric surfaces, #121317 obsidian ink, #3279f9 luminous frontier blue,
- * negative-tracked Plus Jakarta Sans / geometric display typography, 24px card radii, and 9999px pill CTAs.
+ * #0ebc5f telemetry emerald, calm negative-tracked Plus Jakarta Sans display typography,
+ * 24px bento card radii, and 9999px pill CTAs.
  */
 
-:root {
+:root,
+[data-theme="light"],
+.light {
+  color-scheme: light;
+
   /* Observed Palette Ramp */
   --ae-grey-0: #ffffff;
   --ae-grey-10: #f8f9fc;
@@ -20,9 +25,14 @@
   --ae-grey-1000: #212226;
   --ae-grey-1100: #18191d;
   --ae-grey-1200: #121317;
+  --ae-blue-700: #1558b0;
   --ae-blue-600: #3279f9;
   --ae-blue-500: #1a73e8;
+  --ae-blue-soft: #8ab4f8;
   --ae-blue-ice: #e8f0fe;
+  --ae-emerald-900: #005143;
+  --ae-emerald-500: #0ebc5f;
+  --ae-emerald-300: #9be69a;
 
   /* Semantic Surface & Ink (Light Mode Default) */
   --ae-bg: var(--ae-grey-0);
@@ -37,6 +47,27 @@
   --ae-outline-variant: rgba(33, 34, 38, 0.06);
   --ae-nav-pill: rgba(183, 191, 217, 0.09);
   --ae-nav-pill-hover: rgba(183, 191, 217, 0.2);
+  --ae-topbar-bg: rgba(255, 255, 255, 0.85);
+  --ae-backdrop: rgba(18, 19, 23, 0.42);
+  --ae-accent-wash: rgba(50, 121, 249, 0.12);
+  --ae-success-wash: rgba(14, 188, 95, 0.12);
+  --ae-warning-wash: rgba(180, 83, 9, 0.1);
+  --ae-destructive-wash: rgba(217, 48, 37, 0.1);
+  --ae-badge-bg: var(--ae-blue-ice);
+  --ae-badge-fg: var(--ae-blue-700);
+  --ae-halo-ring: rgba(255, 255, 255, 0.45);
+  --ae-halo-fill: rgba(255, 255, 255, 0.12);
+
+  /* Embedded Terminal / Code Stage Tokens */
+  --ae-terminal-bg: #121317;
+  --ae-terminal-fg: #f8f9fc;
+  --ae-terminal-muted: #b2bbc5;
+  --ae-terminal-code: #e8eaed;
+  --ae-terminal-border: rgba(230, 234, 240, 0.14);
+  --ae-terminal-surface: rgba(255, 255, 255, 0.08);
+  --ae-terminal-surface-hover: rgba(255, 255, 255, 0.16);
+  --ae-terminal-success: #81c995;
+  --ae-terminal-success-bg: rgba(129, 201, 149, 0.16);
 
   /* Elevation */
   --ae-shadow-card: 0 2px 8px 0 rgba(18, 19, 23, 0.04);
@@ -60,8 +91,15 @@
   --ae-dur-base: 260ms;
   --ae-dur-settle: 480ms;
 
+  /* Standard Motion Bridge Tokens */
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
   /* shadcn/ui & Tailwind v4 Semantic Bridge (Light) */
   --background: #ffffff;
+  --app-bg: #f8f9fc;
   --foreground: #121317;
   --card: #f8f9fc;
   --card-foreground: #121317;
@@ -75,21 +113,29 @@
   --muted-foreground: #45474d;
   --accent: #3279f9;
   --accent-foreground: #ffffff;
+  --highlight: #0ebc5f;
   --destructive: #d93025;
   --destructive-foreground: #ffffff;
+  --warning: #b45309;
   --border: rgba(33, 34, 38, 0.12);
   --input: rgba(33, 34, 38, 0.18);
   --ring: #3279f9;
-  --focus-ring: #3279f9;
   --radius: 1rem;
   --surface: #f8f9fc;
 
-  /* Data-Viz Series (Colorblind-Safe) */
+  /* Interactive States */
+  --focus-ring: #3279f9;
+  --selection-bg: rgba(50, 121, 249, 0.16);
+  --disabled-opacity: 0.45;
+
+  /* Data-Viz Series (Colorblind-Safe 5-Series) */
   --chart-1: #3279f9;
   --chart-2: #0ebc5f;
   --chart-3: #de249e;
   --chart-4: #4d34cf;
   --chart-5: #45474d;
+  --chart-grid: rgba(33, 34, 38, 0.1);
+  --chart-axis: #45474d;
 
   /* Typography */
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
@@ -99,6 +145,8 @@
 
 [data-theme="dark"],
 .dark {
+  color-scheme: dark;
+
   --ae-bg: #121317;
   --ae-surface: #18191d;
   --ae-surface-high: #212226;
@@ -111,10 +159,33 @@
   --ae-outline-variant: rgba(230, 234, 240, 0.06);
   --ae-nav-pill: rgba(230, 234, 240, 0.08);
   --ae-nav-pill-hover: rgba(230, 234, 240, 0.16);
+  --ae-topbar-bg: rgba(18, 19, 23, 0.85);
+  --ae-backdrop: rgba(6, 7, 10, 0.72);
+  --ae-accent-wash: rgba(138, 180, 248, 0.16);
+  --ae-success-wash: rgba(129, 201, 149, 0.16);
+  --ae-warning-wash: rgba(251, 191, 36, 0.16);
+  --ae-destructive-wash: rgba(242, 139, 130, 0.16);
+  --ae-badge-bg: rgba(138, 180, 248, 0.16);
+  --ae-badge-fg: #8ab4f8;
+  --ae-halo-ring: rgba(248, 249, 252, 0.36);
+  --ae-halo-fill: rgba(248, 249, 252, 0.08);
   --ae-shadow-card: 0 2px 10px 0 rgba(0, 0, 0, 0.35);
   --ae-shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -8px rgba(0, 0, 0, 0.55), 0 40px 80px -24px rgba(0, 0, 0, 0.6);
 
+  /* Embedded Terminal / Code Stage Tokens (Dark) */
+  --ae-terminal-bg: #0e0f12;
+  --ae-terminal-fg: #f8f9fc;
+  --ae-terminal-muted: #b2bbc5;
+  --ae-terminal-code: #e8eaed;
+  --ae-terminal-border: rgba(230, 234, 240, 0.14);
+  --ae-terminal-surface: rgba(255, 255, 255, 0.08);
+  --ae-terminal-surface-hover: rgba(255, 255, 255, 0.16);
+  --ae-terminal-success: #81c995;
+  --ae-terminal-success-bg: rgba(129, 201, 149, 0.18);
+
+  /* Dark Semantic Bridge */
   --background: #121317;
+  --app-bg: #0e0f12;
   --foreground: #f8f9fc;
   --card: #18191d;
   --card-foreground: #f8f9fc;
@@ -128,19 +199,27 @@
   --muted-foreground: #b2bbc5;
   --accent: #8ab4f8;
   --accent-foreground: #121317;
+  --highlight: #81c995;
   --destructive: #f28b82;
   --destructive-foreground: #121317;
+  --warning: #fbbf24;
   --border: rgba(230, 234, 240, 0.12);
   --input: rgba(230, 234, 240, 0.24);
   --ring: #8ab4f8;
-  --focus-ring: #8ab4f8;
   --surface: #18191d;
 
+  /* Dark Interactive States */
+  --focus-ring: #8ab4f8;
+  --selection-bg: rgba(138, 180, 248, 0.24);
+
+  /* Dark Data-Viz Series */
   --chart-1: #8ab4f8;
   --chart-2: #81c995;
   --chart-3: #ff88d3;
   --chart-4: #a78bfa;
   --chart-5: #b2bbc5;
+  --chart-grid: rgba(230, 234, 240, 0.12);
+  --chart-axis: #b2bbc5;
 }
 
 .ae-root {
@@ -162,7 +241,10 @@
   border: 1px solid var(--border);
   border-radius: var(--ae-radius-lg);
   box-shadow: var(--ae-shadow-card);
-  transition: transform var(--ae-dur-base) var(--ae-ease-expo), box-shadow var(--ae-dur-base) var(--ae-ease-expo), border-color var(--ae-dur-fast) var(--ae-ease-standard);
+  transition:
+    transform var(--duration-base) var(--ae-ease-expo),
+    box-shadow var(--duration-base) var(--ae-ease-expo),
+    border-color var(--duration-fast) var(--ae-ease-standard);
 }
 
 .ae-card:hover {
@@ -171,7 +253,11 @@
 
 .ae-pill {
   border-radius: var(--ae-radius-pill);
-  transition: background-color var(--ae-dur-fast) var(--ae-ease-dls), transform var(--ae-dur-fast) var(--ae-ease-spring), border-color var(--ae-dur-fast) var(--ae-ease-dls);
+  transition:
+    background-color var(--duration-fast) var(--ae-ease-dls),
+    transform var(--duration-fast) var(--ae-ease-spring),
+    border-color var(--duration-fast) var(--ae-ease-dls),
+    opacity var(--duration-fast) var(--ae-ease-dls);
 }
 
 .ae-pill:active {
@@ -179,35 +265,131 @@
 }
 
 .ae-sky-wash {
-  background: radial-gradient(85% 65% at 62% 20%, rgba(50, 121, 249, 0.14) 0%, rgba(138, 180, 248, 0.06) 48%, transparent 100%);
+  background: radial-gradient(
+    85% 65% at 62% 20%,
+    rgba(50, 121, 249, 0.14) 0%,
+    rgba(138, 180, 248, 0.06) 48%,
+    transparent 100%
+  );
 }
 
-/* Scroll Reveal */
-.ae-reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--ae-dur-settle) var(--ae-ease-expo), transform var(--ae-dur-settle) var(--ae-ease-expo);
-  transition-delay: var(--ae-delay, 0ms);
+[data-theme="dark"] .ae-sky-wash,
+.dark .ae-sky-wash {
+  background: radial-gradient(
+    85% 65% at 62% 20%,
+    rgba(138, 180, 248, 0.18) 0%,
+    rgba(50, 121, 249, 0.08) 48%,
+    transparent 100%
+  );
 }
 
-.ae-reveal.is-in {
-  opacity: 1;
-  transform: translateY(0);
+/* Editorial Bento Atmospheric Artwork Tones (Semantic, Dual-Mode Aware) */
+.ae-tone-blue {
+  background: linear-gradient(135deg, var(--ae-blue-500) 0%, var(--ae-blue-600) 52%, var(--ae-blue-soft) 100%);
 }
 
-@keyframes ae-chip-in {
+.ae-tone-slate {
+  background: linear-gradient(135deg, var(--ae-grey-1200) 0%, var(--ae-grey-1000) 55%, var(--ae-blue-600) 100%);
+}
+
+.ae-tone-mint {
+  background: linear-gradient(135deg, var(--ae-emerald-900) 0%, var(--ae-emerald-500) 54%, var(--ae-emerald-300) 100%);
+}
+
+/* Compositor-Only Motion Keyframes */
+@keyframes aeChipIn {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.97);
+    transform: translate3d(0, 6px, 0) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
+@keyframes aeSurfaceGlide {
+  from {
+    opacity: 0.35;
+    transform: scaleX(0.28);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aeOrbitalPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes aeSkeletonPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* No-JS Safe Scroll Reveal */
+html.js-ready .ae-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity var(--duration-slow) var(--ae-ease-expo),
+    transform var(--duration-slow) var(--ae-ease-expo);
+  transition-delay: var(--ae-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-ready .ae-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 .ae-chip-in {
-  animation: ae-chip-in 320ms var(--ae-ease-spring) both;
+  animation: aeChipIn 320ms var(--ae-ease-spring) both;
+}
+
+.ae-surface-bar {
+  transform-origin: center;
+  animation: aeSurfaceGlide 240ms var(--ae-ease-expo) both;
+}
+
+.ae-orbital-pulse {
+  animation: aeOrbitalPulse 3.6s ease-in-out infinite;
+}
+
+.ae-skeleton {
+  background-color: var(--muted);
+  animation: aeSkeletonPulse 1.6s ease-in-out infinite;
+}
+
+/* Pause ambient animations when containers are marked offscreen */
+[data-offscreen="true"] .ae-orbital-pulse,
+[data-offscreen="true"] .ae-skeleton,
+.ae-orbital-pulse[data-offscreen="true"],
+.ae-skeleton[data-offscreen="true"] {
+  animation-play-state: paused;
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 @media (scripting: none) {
@@ -218,8 +400,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.js-ready .ae-reveal,
   .ae-reveal,
   .ae-chip-in,
+  .ae-surface-bar,
+  .ae-orbital-pulse,
+  .ae-skeleton,
   .ae-card,
   .ae-pill {
     opacity: 1 !important;
@@ -230,6 +416,16 @@
 }
 
 @media (forced-colors: active) {
+  :root,
+  [data-theme="light"],
+  .light,
+  [data-theme="dark"],
+  .dark {
+    --border: CanvasText;
+    --focus-ring: Highlight;
+    --accent: Highlight;
+  }
+
   .ae-card,
   .ae-pill {
     border: 1px solid CanvasText;

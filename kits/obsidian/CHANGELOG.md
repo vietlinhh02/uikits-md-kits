@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.2.0] - 2026-12-04
+
+### Added
+- `tokens.css`: Added explicit `:root, [data-theme="dark"], .dark` block alongside complete `[data-theme="light"], .light` overrides, four compositor-only `@keyframes` (`obReveal`, `obCmdkPop`, `obBeamSweep`, `obSkeletonShimmer`), `.ob-cmdk-pop`, `.ob-beam`, `.ob-skeleton`, and `[data-offscreen="true"]` ambient pause rules.
+- `lint.json`: Added full anti-vibecode governance fields (`bannedClasses`, `requiredTokens`, `forbidVibecodeGradients`, `forbidPlaceholders`, `requireIconLibrary`).
+- `meta.json`: Registered `lint.json` in `files` and standardized `metadata.author` to `uikits.tech`.
+- `tokens/tokens.json` & `tokens/figma-variables.json`: Expanded Light and Dark W3C DTCG tokens to 58 leaf `$value` entries and 19 typed Light/Dark design-tool variables.
+- Commercial v2.2.0 Gold Standard specifications across `SKILL.md`, `DESIGN.md`, `MOTION.md`, `APP_PATTERNS.md` (all 11 application blueprints), `ASSETS.md` (referencing `/media/obsidian-glass-stage.webp` and 6 brand-locked prompt templates), `CHECKLIST.md`, `ACCESSIBILITY.md`, `DATA_VIZ.md`, `CONTENT.md`, `EVALS.md`, and `README.md`.
+
+### Changed
+- `templates/CommandPalette.tsx`, `templates/CustomerEditorialGrid.tsx`, `templates/IssueBadge.tsx`, `templates/PricingColumns.tsx`, `templates/WorkspaceShell.tsx`, and `templates/Sparkline.tsx`: Refactored 100% of hardcoded hex values and redundant `var(..., #hex)` fallbacks to pure semantic CSS variables for seamless Light ↔ Dark theme parity; wired `.ob-cmdk-pop` and focus restoration on `CommandPalette`.
+- `templates/ScrollReveal.tsx`: Hardened with `html.js-ready` progressive enhancement, `el.getBoundingClientRect().top < window.innerHeight - 24` immediate mount viewport check, `prefers-reduced-motion` guard, and `IntersectionObserver` availability fallback.
+- `SKILL.md`: Removed all third-party company/brand names in favor of generic brand-safety phrasing.
+
 ## [2.1.0] - 2026-12-03
 
 ### Added

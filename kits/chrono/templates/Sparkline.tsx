@@ -5,7 +5,8 @@ export interface SparklineProps {
 }
 
 /**
- * Chrono SVG sparkline displaying weekly booked meetings & calendar confirmation velocity.
+ * Chrono SVG sparkline displaying weekly booked meetings & calendar confirmation velocity
+ * using pure semantic CSS chart custom properties.
  */
 export function Sparkline({
   data,
@@ -35,10 +36,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--highlight, #22c55e)" fillOpacity="0.16" />
+      <polygon points={areaPoints} fill="var(--chart-2)" fillOpacity="0.16" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #18181b)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

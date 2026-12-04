@@ -19,7 +19,7 @@ const DEFAULT_GAMES: ArcadeGameCard[] = [
     genre: "Racing",
     players: "2,840",
     badge: "HOT",
-    gradient: "linear-gradient(285deg, #171d2e 20%, #154a6f 100%)",
+    gradient: "var(--bz-grad-blue)",
   },
   {
     id: "g2",
@@ -27,7 +27,7 @@ const DEFAULT_GAMES: ArcadeGameCard[] = [
     genre: "Action",
     players: "3,180",
     badge: "2P",
-    gradient: "linear-gradient(285deg, #171d2e 20%, #68294d 100%)",
+    gradient: "var(--bz-grad-magenta)",
   },
   {
     id: "g3",
@@ -35,38 +35,39 @@ const DEFAULT_GAMES: ArcadeGameCard[] = [
     genre: "Puzzle",
     players: "1,490",
     badge: "NEW",
-    gradient: "linear-gradient(285deg, #171d2e 20%, #1f645c 100%)",
+    gradient: "var(--bz-grad-teal)",
   },
 ];
 
 /**
  * Interactive high-density browser game discovery grid
- * implementing Blitz v2.1.0 squircle tiles, lime/violet pops, and tactile 3D Play trigger.
+ * implementing Blitz v2.2.0 squircle tiles, semantic dual-mode tokens, and tactile 3D Play trigger.
  */
 export function ArcadeGameTileGrid({ games = DEFAULT_GAMES }: { games?: ArcadeGameCard[] }) {
   const [genre, setGenre] = useState<"All" | ArcadeGameCard["genre"]>("All");
-  const [launchedId, setLaunchedId] = useState<string>(DEFAULT_GAMES[0].id);
+  const [launchedId, setLaunchedId] = useState<string>(games[0]?.id ?? DEFAULT_GAMES[0].id);
 
   const visible = games.filter((g) => genre === "All" || g.genre === genre);
-  const activeGame = games.find((g) => g.id === launchedId) ?? games[0];
+  const activeGame = games.find((g) => g.id === launchedId) ?? games[0] ?? DEFAULT_GAMES[0];
 
   return (
     <section
       aria-label="Game Discovery Grid"
-      className="rounded-[16px] border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] p-4 sm:p-5 space-y-4"
+      className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] p-4 sm:p-5 space-y-4"
     >
       {/* Genre Filter Pills + Active Session Readout */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by genre">
           {(["All", "Action", "Racing", "Puzzle"] as const).map((g) => (
             <button
               key={g}
               type="button"
+              aria-pressed={genre === g}
               onClick={() => setGenre(g)}
               className={`rounded-full px-3 py-1 font-mono text-xs font-semibold transition-colors cursor-pointer ${
                 genre === g
-                  ? "bg-[#c7ff5b] text-[#0f1a00]"
-                  : "bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)]"
+                  ? "bg-[var(--highlight)] text-[var(--highlight-foreground)]"
+                  : "border border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               }`}
             >
               {g}
@@ -74,58 +75,77 @@ export function ArcadeGameTileGrid({ games = DEFAULT_GAMES }: { games?: ArcadeGa
           ))}
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] tabular-nums">
-          <Fire className="h-3.5 w-3.5 text-[#c7ff5b]" weight="fill" />
+        <div
+          aria-live="polite"
+          className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] tabular-nums text-[var(--foreground)]"
+        >
+          <Fire className="h-3.5 w-3.5 text-[var(--highlight)]" weight="fill" aria-hidden="true" />
           <span>NOW READY: {activeGame.title}</span>
         </div>
       </div>
 
       {/* Squircle Game Tiles */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        {visible.map((game) => {
-          const isCurrent = game.id === launchedId;
-          return (
-            <div
-              key={game.id}
-              style={{ background: game.gradient }}
-              className={`group flex flex-col justify-between rounded-[16px] border p-4 transition-transform duration-150 hover:-translate-y-0.5 ${
-                isCurrent ? "border-[#c7ff5b]" : "border-[var(--border)]"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#c7ff5b]">
-                  {game.badge}
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-white/80">
-                  <UsersThree className="h-3.5 w-3.5" />
-                  {game.players}
-                </span>
-              </div>
-
-              <div className="my-5 flex items-center gap-2.5 text-white">
-                <GameController className="h-6 w-6 text-[#00e5ff]" weight="fill" />
-                <div>
-                  <h3 className="text-sm font-bold leading-tight">{game.title}</h3>
-                  <div className="font-mono text-[10.5px] text-white/70">{game.genre} Arena</div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setLaunchedId(game.id)}
-                className="flex w-full items-center justify-center gap-1.5 rounded-[12px] bg-[#6842ff] py-2 font-mono text-xs font-bold text-white shadow-[0_4px_0_#311b92] active:translate-y-[2px] active:shadow-[0_2px_0_#311b92] transition-all cursor-pointer"
+      {visible.length === 0 ? (
+        <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-8 text-center space-y-2">
+          <p className="font-mono text-xs font-semibold text-[var(--foreground)]">
+            No {genre} arenas available
+          </p>
+          <button
+            type="button"
+            onClick={() => setGenre("All")}
+            className="rounded-[var(--radius)] bg-[var(--accent)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent-foreground)] cursor-pointer"
+          >
+            Show All Arenas
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {visible.map((game) => {
+            const isCurrent = game.id === activeGame.id;
+            return (
+              <article
+                key={game.id}
+                style={{ background: game.gradient }}
+                className={`bz-squircle-card group flex flex-col justify-between p-4 ${
+                  isCurrent ? "border-[var(--highlight)]" : "border-[var(--border)]"
+                }`}
               >
-                <Play className="h-3.5 w-3.5" weight="fill" />
-                <span>{isCurrent ? "STAGE LOADED" : "PLAY INSTANTLY"}</span>
-              </button>
-            </div>
-          );
-        })}
-      </div>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-[var(--tile-badge-bg)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--tile-badge-fg)]">
+                    {game.badge}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-[var(--tile-muted)]">
+                    <UsersThree className="h-3.5 w-3.5" aria-hidden="true" />
+                    {game.players}
+                  </span>
+                </div>
 
-      <div className="flex items-center justify-between font-mono text-[10.5px] text-[var(--muted)] pt-1">
+                <div className="my-5 flex items-center gap-2.5 text-[var(--tile-foreground)]">
+                  <GameController className="h-6 w-6 shrink-0 text-[var(--tile-icon)]" weight="fill" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <h3 className="truncate font-display text-sm font-bold leading-tight">{game.title}</h3>
+                    <div className="font-mono text-[10.5px] text-[var(--tile-muted)]">{game.genre} Arena</div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  aria-pressed={isCurrent}
+                  onClick={() => setLaunchedId(game.id)}
+                  className="bz-btn-3d flex w-full items-center justify-center gap-1.5 py-2 font-mono text-xs font-bold cursor-pointer"
+                >
+                  <Play className="h-3.5 w-3.5" weight="fill" aria-hidden="true" />
+                  <span>{isCurrent ? "STAGE LOADED" : "PLAY INSTANTLY"}</span>
+                </button>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[var(--muted-foreground)] pt-1">
         <span className="inline-flex items-center gap-1.5">
-          <Trophy className="h-3.5 w-3.5 text-[#c7ff5b]" weight="fill" />
+          <Trophy className="h-3.5 w-3.5 text-[var(--highlight)]" weight="fill" aria-hidden="true" />
           60FPS WEBGL CONTAINER · ZERO INSTALL
         </span>
         <span className="tabular-nums">PING 18ms</span>

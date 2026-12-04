@@ -5,7 +5,8 @@ export interface SparklineProps {
 }
 
 /**
- * Stark Monochrome SVG sparkline using --chart-2 (#0070f3) for edge invocation & build duration trends.
+ * Stark Monochrome SVG sparkline using --chart-2 for edge invocation & build duration trends,
+ * paired with an sr-only summary table for screen-reader accessibility.
  */
 export function Sparkline({
   data,
@@ -17,6 +18,7 @@ export function Sparkline({
   const h = height;
   const min = Math.min(...data);
   const max = Math.max(...data);
+  const latest = data[data.length - 1];
   const span = max - min || 1;
 
   const points = data.map((v, i) => {
@@ -28,20 +30,41 @@ export function Sparkline({
   const areaPoints = `0,${h} ${points.join(" ")} ${w},${h}`;
 
   return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      role="img"
-      aria-label={label}
-      className="w-full overflow-visible"
-      style={{ height }}
-    >
-      <polygon points={areaPoints} fill="var(--chart-2, #0070f3)" fillOpacity="0.14" />
-      <polyline
-        fill="none"
-        stroke="var(--chart-2, #0070f3)"
-        strokeWidth="1.75"
-        points={points.join(" ")}
-      />
-    </svg>
+    <div className="w-full">
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        role="img"
+        aria-label={`${label}: min ${min}, max ${max}, latest ${latest}`}
+        className="w-full overflow-visible"
+        style={{ height }}
+      >
+        <polygon points={areaPoints} fill="var(--chart-2)" fillOpacity="0.14" />
+        <polyline
+          fill="none"
+          stroke="var(--chart-2)"
+          strokeWidth="1.75"
+          points={points.join(" ")}
+        />
+      </svg>
+      <table className="sr-only">
+        <caption>{label}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Points</th>
+            <th scope="col">Min</th>
+            <th scope="col">Max</th>
+            <th scope="col">Latest</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{data.length}</td>
+            <td>{min}</td>
+            <td>{max}</td>
+            <td>{latest}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   );
 }

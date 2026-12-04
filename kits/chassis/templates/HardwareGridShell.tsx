@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { List, MagnifyingGlass, X } from "@phosphor-icons/react";
 
 export interface NavItem {
@@ -9,9 +9,13 @@ export interface NavItem {
   badge?: string;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 /**
- * Token-driven Chassis Industrial Hardware shell with Aluminum/OLED Dark parity,
- * accessible mobile dialog drawer (Esc dismissal), and ⌘K search trigger.
+ * Token-driven Chassis Industrial Hardware shell with Matte Aluminum / Obsidian Rig parity,
+ * accessible mobile dialog drawer (focus trap, scroll lock, Esc dismissal, focus restore),
+ * universal skip link, and ⌘K search trigger.
  */
 export function HardwareGridShell({
   brand,
@@ -29,37 +33,85 @@ export function HardwareGridShell({
   children: ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        toggleButtonRef.current?.focus();
+      }
+      return;
+    }
+
+    wasOpenRef.current = true;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const drawer = drawerRef.current;
+    const focusables = drawer?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+    if (focusables && focusables.length > 0) {
+      focusables[0].focus();
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMobileOpen(false);
+        return;
+      }
+      if (e.key === "Tab" && drawer) {
+        const items = Array.from(drawer.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-[var(--background,var(--bg))] text-[var(--foreground,var(--ink))] flex flex-col">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius)] focus:bg-[var(--primary)] focus:px-3 focus:py-1.5 focus:text-xs focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-[var(--radius)] focus:bg-[var(--primary)] focus:px-3 focus:py-1.5 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:text-[var(--primary-foreground)]"
       >
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6">
-        <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--topbar-bg)] backdrop-blur-md px-4 sm:px-6">
+        <div className="flex items-center gap-3 min-w-0">
           <button
+            ref={toggleButtonRef}
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle hardware navigation"
             aria-expanded={mobileOpen}
-            className="sm:hidden rounded-[var(--radius)] border border-[var(--border)] p-1.5 cursor-pointer"
+            className="sm:hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-1.5 text-[var(--foreground)] cursor-pointer"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <List className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <List className="h-4 w-4" aria-hidden="true" />
+            )}
           </button>
-          <span className="font-mono font-bold tracking-tight text-sm uppercase">{brand}</span>
+          <span className="truncate font-mono font-bold tracking-tight text-sm uppercase text-[var(--foreground)]">
+            {brand}
+          </span>
         </div>
 
         <nav className="hidden sm:flex items-center gap-1.5" aria-label="Hardware module navigation">
@@ -71,10 +123,10 @@ export function HardwareGridShell({
                 type="button"
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => onSelect(item.id)}
-                className={`rounded-[var(--radius)] px-3 py-1.5 font-mono text-xs font-medium uppercase transition-colors cursor-pointer ${
+                className={`rounded-[var(--radius)] px-3 py-1.5 font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-[var(--primary)] text-white"
-                    : "text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground,var(--ink))]"
+                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--ch-detent-shadow)]"
+                    : "text-[var(--muted-foreground)] hover:bg-[var(--card)] hover:text-[var(--foreground)]"
                 }`}
               >
                 <span>{item.label}</span>
@@ -90,43 +142,66 @@ export function HardwareGridShell({
           <button
             type="button"
             onClick={onOpenCommand}
-            className="inline-flex items-center gap-2 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--background,var(--bg))] px-2.5 py-1 font-mono text-[11px] text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground,var(--ink))] cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted-foreground)] hover:border-[var(--foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
           >
-            <MagnifyingGlass className="h-3.5 w-3.5" />
+            <MagnifyingGlass className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Search</span>
-            <kbd className="rounded border border-[var(--border)] px-1 text-[10px]">⌘K</kbd>
+            <kbd className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-1 text-[10px] text-[var(--foreground)]">
+              ⌘K
+            </kbd>
           </button>
         )}
       </header>
 
       {mobileOpen && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile hardware navigation"
-          className="sm:hidden border-b border-[var(--border)] bg-[var(--surface)] p-3 space-y-1"
+          className="fixed inset-0 z-50 sm:hidden bg-[var(--backdrop)] backdrop-blur-xs"
+          onClick={() => setMobileOpen(false)}
         >
-          {navItems.map((item) => {
-            const isActive = activeId === item.id;
-            return (
+          <div
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile hardware navigation"
+            className="border-b border-[var(--border)] bg-[var(--surface)] p-3 space-y-1 shadow-[var(--ch-overlay-shadow)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 mb-2 px-1">
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+                MODULES
+              </span>
               <button
-                key={item.id}
                 type="button"
-                aria-current={isActive ? "page" : undefined}
-                onClick={() => {
-                  onSelect(item.id);
-                  setMobileOpen(false);
-                }}
-                className={`block w-full rounded-[var(--radius)] px-3 py-2 text-left font-mono text-xs font-medium uppercase cursor-pointer ${
-                  isActive
-                    ? "bg-[var(--primary)] text-white"
-                    : "hover:bg-[var(--background,var(--bg))]"
-                }`}
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close hardware navigation"
+                className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-1 text-[var(--foreground)] cursor-pointer"
               >
-                {item.label}
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-            );
-          })}
+            </div>
+            {navItems.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => {
+                    onSelect(item.id);
+                    setMobileOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between rounded-[var(--radius)] px-3 py-2 text-left font-mono text-xs font-bold uppercase cursor-pointer ${
+                    isActive
+                      ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      : "text-[var(--foreground)] hover:bg-[var(--background)]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.badge && <span className="text-[10px] tabular-nums opacity-85">{item.badge}</span>}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 

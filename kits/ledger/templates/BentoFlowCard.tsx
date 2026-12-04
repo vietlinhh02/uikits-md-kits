@@ -1,94 +1,281 @@
 "use client";
 
-const DEFAULT_ROWS = [
-  { id: "#1007", label: "Northstar checkout", amount: "$350.00" },
-  { id: "#1008", label: "Instant payout split", amount: "$420.00" },
-  { id: "#1009", label: "Subscription renewal", amount: "$360.00" },
+import { useEffect, useRef, useState } from "react";
+
+export interface WaterfallSignalRow {
+  signal: string;
+  detail: string;
+  delta: string;
+  verdict: "Pass" | "Verified" | "Settled";
+}
+
+export interface WaterfallStage {
+  id: string;
+  shortLabel: string;
+  title: string;
+  summary: string;
+  metric: string;
+  durationMs: number;
+  barColorVar: string;
+  signals: ReadonlyArray<WaterfallSignalRow>;
+}
+
+const DEFAULT_STAGES: ReadonlyArray<WaterfallStage> = [
+  {
+    id: "tokenize",
+    shortLabel: "Tokenize",
+    title: "Tokenized Checkout Capture",
+    summary: "Network token vaulted and 3DS2 frictionless exemption negotiated.",
+    metric: "34ms edge parse",
+    durationMs: 34,
+    barColorVar: "var(--primary)",
+    signals: [
+      { signal: "network_token", detail: "Visa VTS · cryptogram valid", delta: "11ms", verdict: "Verified" },
+      { signal: "three_ds_mode", detail: "TRA exemption · low-risk corridor", delta: "14ms", verdict: "Pass" },
+      { signal: "idempotency_key", detail: "idk_northstar_9482 · unique", delta: "9ms", verdict: "Verified" },
+    ],
+  },
+  {
+    id: "risk",
+    shortLabel: "Risk Radar",
+    title: "Real-Time Velocity & Risk Scoring",
+    summary: "Rule engine scores device fingerprint, BIN corridor, and 24h velocity.",
+    metric: "Score 12 / 100 · Pass",
+    durationMs: 44,
+    barColorVar: "var(--foreground)",
+    signals: [
+      { signal: "device_fingerprint", detail: "Known workstation · SFO", delta: "-4 pts", verdict: "Pass" },
+      { signal: "bin_corridor_match", detail: "BIN 411111 · domestic corporate", delta: "0 pts", verdict: "Verified" },
+      { signal: "velocity_24h_cap", detail: "$12.8k / $250k daily corridor", delta: "+16 pts", verdict: "Pass" },
+    ],
+  },
+  {
+    id: "settlement",
+    shortLabel: "Settlement",
+    title: "Treasury Split Settlement",
+    summary: "Processing fee withheld atomically; net proceeds post to treasury.",
+    metric: "T+0 Instant payout",
+    durationMs: 58,
+    barColorVar: "var(--chart-3)",
+    signals: [
+      { signal: "acquirer_auth", detail: "ISO 8583 · code 00 approved", delta: "38ms", verdict: "Verified" },
+      { signal: "ledger_split", detail: "Fee withheld · net queued T+0", delta: "12ms", verdict: "Settled" },
+      { signal: "webhook_dispatch", detail: "payment_intent.succeeded · 200 OK", delta: "8ms", verdict: "Settled" },
+    ],
+  },
 ];
 
 /**
- * Live DOM bento flow diagram with concentric radar rings, animated SVG dash flow,
- * and tabular-nums payout rows (zero static screenshots).
+ * DOM-first Workbench authorization & settlement trace card.
+ * Replaces generic circle-and-dashed-arrow SVG diagrams with real software UI:
+ * endpoint chrome, focal amount + fee/net split, interactive proportional
+ * millisecond waterfall, and a flush hairline signal evaluation matrix.
  */
 export function BentoFlowCard({
-  totalVolume = "$1,130.00",
-  deltaLabel = "+18.4%",
-  platformFee = "$20.00 fee",
-  rows = DEFAULT_ROWS,
+  endpoint = "/v1/payment_intents",
+  intentId = "pi_3Qx8k2L9",
+  grossAmount = "$12,840.00",
+  feeLabel = "Fee (2.9% + 30¢)",
+  feeAmount = "-$372.66",
+  netLabel = "Net · T+0 Instant",
+  netAmount = "$12,467.34",
+  instrument = "Visa Corporate •••• 4242 · US → US · Network Token",
+  stages = DEFAULT_STAGES,
 }: {
-  totalVolume?: string;
-  deltaLabel?: string;
-  platformFee?: string;
-  rows?: ReadonlyArray<{ id: string; label: string; amount: string }>;
+  endpoint?: string;
+  intentId?: string;
+  grossAmount?: string;
+  feeLabel?: string;
+  feeAmount?: string;
+  netLabel?: string;
+  netAmount?: string;
+  instrument?: string;
+  stages?: ReadonlyArray<WaterfallStage>;
 }) {
-  return (
-    <div className="st-twilight-card relative overflow-hidden bg-[var(--surface,#f8fafd)] p-6 sm:p-8">
-      <div className="relative flex min-h-[300px] items-center justify-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute h-[280px] w-[280px] rounded-full border border-[var(--border,#e3e8ee)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute h-[210px] w-[210px] rounded-full border border-[var(--border,#e3e8ee)]"
-        />
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [activeId, setActiveId] = useState<string>(stages[1]?.id ?? stages[0]?.id ?? "risk");
+  const [offscreen, setOffscreen] = useState(false);
 
-        <div className="relative z-10 w-full max-w-[360px] rounded-xl border border-[var(--border,#e3e8ee)] bg-[var(--card,#ffffff)] p-5 shadow-[var(--st-shadow-card)]">
-          <div className="mb-4 flex items-center justify-between border-b border-[var(--border,#e3e8ee)] pb-3">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground,#50617a)]">
-                Net Volume
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        setOffscreen(!(entries[0]?.isIntersecting ?? true));
+      },
+      { threshold: 0.05 },
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const totalMs = stages.reduce((sum, item) => sum + item.durationMs, 0) || 1;
+  const activeStage = stages.find((item) => item.id === activeId) ?? stages[0];
+
+  return (
+    <div
+      ref={rootRef}
+      data-offscreen={offscreen ? "true" : undefined}
+      className="relative overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--card)] shadow-[var(--st-shadow-elevated)]"
+    >
+      <div className="st-shutter-bar absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
+
+      {/* Endpoint & Intent Chrome */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-4 pt-3.5 pb-2.5">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <span className="rounded bg-[var(--primary)]/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-[var(--primary)]">
+            POST
+          </span>
+          <code className="font-semibold text-[var(--foreground)]">{endpoint}</code>
+          <span className="st-tabular text-[11px] text-[var(--muted-foreground)]">{intentId}</span>
+        </div>
+        <span className="st-tabular inline-flex items-center gap-1.5 rounded-full border border-[var(--chart-3)]/30 bg-[var(--chart-3)]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--chart-3)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--chart-3)]" aria-hidden="true" />
+          200 OK · {totalMs}ms
+        </span>
+      </div>
+
+      {/* Focal Transaction & Fee/Net Split */}
+      <div className="space-y-3 border-b border-[var(--border)] px-4 py-3.5">
+        <div>
+          <p className="st-tabular font-mono text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+            {grossAmount}
+          </p>
+          <p className="mt-1 font-mono text-[11.5px] text-[var(--muted-foreground)]">{instrument}</p>
+        </div>
+
+        <dl className="grid grid-cols-2 divide-x divide-[var(--border)] overflow-hidden rounded-md border border-[var(--border)] bg-[var(--surface)]">
+          <div className="px-3 py-2">
+            <dt className="font-mono text-[10px] text-[var(--muted-foreground)]">{feeLabel}</dt>
+            <dd className="st-tabular mt-0.5 font-mono text-xs font-semibold text-[var(--muted-foreground)]">
+              {feeAmount}
+            </dd>
+          </div>
+          <div className="px-3 py-2">
+            <dt className="font-mono text-[10px] text-[var(--muted-foreground)]">{netLabel}</dt>
+            <dd className="st-tabular mt-0.5 font-mono text-xs font-semibold text-[var(--foreground)]">
+              {netAmount}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* Proportional Interactive Execution Waterfall */}
+      <div className="border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3.5">
+        <div
+          className="st-tabular mb-2 flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)]"
+          aria-hidden="true"
+        >
+          <span>0ms</span>
+          <span>{Math.round(totalMs * 0.33)}ms</span>
+          <span>{Math.round(totalMs * 0.66)}ms</span>
+          <span>{totalMs}ms total</span>
+        </div>
+
+        <div className="flex flex-col gap-1.5 sm:flex-row">
+          {stages.map((stage, idx) => {
+            const isActive = stage.id === activeStage?.id;
+            const pct = (stage.durationMs / totalMs) * 100;
+            return (
+              <button
+                key={stage.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveId(stage.id)}
+                style={{ flexBasis: `${pct.toFixed(1)}%` }}
+                className={`min-w-0 flex-1 rounded-md border px-2.5 py-2 text-left transition-colors ${
+                  isActive
+                    ? "border-[var(--primary)] bg-[var(--card)] ring-1 ring-[var(--primary)]"
+                    : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/40"
+                }`}
+              >
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`st-tabular font-mono text-[10px] font-semibold ${
+                      isActive ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <span className="truncate text-xs font-semibold text-[var(--foreground)]">
+                    {stage.shortLabel}
+                  </span>
+                </div>
+                <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-[var(--border)]">
+                  <span
+                    className="block h-full w-full rounded-full"
+                    style={{ background: stage.barColorVar }}
+                  />
+                </span>
+                <span className="st-tabular mt-1.5 block font-mono text-[11px] text-[var(--muted-foreground)]">
+                  {stage.durationMs}ms
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Flush Dense Signal Matrix */}
+      {activeStage && (
+        <div aria-live="polite">
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold text-[var(--foreground)]">
+                {activeStage.title}
               </p>
-              <p className="st-tabular mt-0.5 text-2xl font-semibold tracking-tight text-[var(--foreground,#061b31)]">
-                {totalVolume}
+              <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+                {activeStage.summary}
               </p>
             </div>
-            <span className="st-tabular rounded-full bg-[var(--primary,#533afd)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--primary-foreground,#ffffff)]">
-              {deltaLabel}
+            <span className="st-tabular shrink-0 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--foreground)]">
+              {activeStage.metric}
             </span>
           </div>
 
-          <div className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-[var(--border,#e3e8ee)] bg-[var(--surface,#f8fafd)] px-3 py-2">
-            <span className="rounded bg-[var(--foreground,#061b31)] px-2 py-0.5 text-[11px] font-medium text-[var(--background,#ffffff)]">
-              Platform
-            </span>
-            <svg className="h-4 flex-1" viewBox="0 0 120 12" fill="none" aria-hidden="true">
-              <path
-                d="M0 6 H114"
-                stroke="var(--primary, #533afd)"
-                strokeWidth="1.75"
-                className="st-dash-flow"
-              />
-              <path
-                d="M110 2 L116 6 L110 10"
-                stroke="var(--primary, #533afd)"
-                strokeWidth="1.75"
-              />
-            </svg>
-            <span className="st-tabular font-mono text-xs font-medium text-[var(--foreground,#061b31)]">
-              {platformFee}
-            </span>
-          </div>
-
-          <div className="space-y-1.5">
-            {rows.map((row) => (
+          <div className="divide-y divide-[var(--border)]" role="table" aria-label={activeStage.title}>
+            <div
+              className="grid grid-cols-[minmax(110px,1fr)_minmax(120px,1.4fr)_64px_74px] gap-2 bg-[var(--surface)] px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]"
+              role="row"
+            >
+              <span role="columnheader">Check</span>
+              <span role="columnheader">Observed</span>
+              <span role="columnheader" className="text-right">
+                Delta
+              </span>
+              <span role="columnheader" className="text-right">
+                Verdict
+              </span>
+            </div>
+            {activeStage.signals.map((row) => (
               <div
-                key={row.id}
-                className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors hover:bg-[var(--surface,#f8fafd)]"
+                key={row.signal}
+                role="row"
+                className="grid grid-cols-[minmax(110px,1fr)_minmax(120px,1.4fr)_64px_74px] items-center gap-2 px-4 py-2 text-xs transition-colors hover:bg-[var(--surface)]"
               >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--chart-3,#00b894)]" />
-                  <span className="font-mono text-[var(--muted-foreground,#50617a)]">{row.id}</span>
-                  <span className="truncate text-[var(--foreground,#061b31)]">{row.label}</span>
-                </div>
-                <span className="st-tabular font-mono font-medium text-[var(--foreground,#061b31)]">
-                  {row.amount}
+                <code role="cell" className="truncate font-mono text-[11px] font-semibold text-[var(--foreground)]">
+                  {row.signal}
+                </code>
+                <span role="cell" className="truncate text-[11.5px] text-[var(--muted-foreground)]">
+                  {row.detail}
+                </span>
+                <span role="cell" className="st-tabular text-right font-mono text-[11px] text-[var(--muted-foreground)]">
+                  {row.delta}
+                </span>
+                <span
+                  role="cell"
+                  className="inline-flex items-center justify-end gap-1.5 font-mono text-[11px] font-semibold text-[var(--chart-3)]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--chart-3)]" aria-hidden="true" />
+                  {row.verdict}
                 </span>
               </div>
             ))}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

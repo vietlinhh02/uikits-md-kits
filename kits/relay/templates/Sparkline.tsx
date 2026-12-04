@@ -5,7 +5,8 @@ export interface SparklineProps {
 }
 
 /**
- * Relay SVG sparkline tracking AI resolution deflection rates and median SLA response latency.
+ * Relay SVG sparkline bound to semantic var(--chart-1), tracking AI resolution
+ * deflection rates and median first-response SLA velocity across Light and Dark modes.
  */
 export function Sparkline({
   data,
@@ -35,10 +36,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #0d66e9)" fillOpacity="0.16" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.16" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #0d66e9)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

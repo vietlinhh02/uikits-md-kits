@@ -10,7 +10,7 @@ export interface TypewriterHeadingProps {
 }
 
 /**
- * Zero-CLS Geist Mono typewriter heading with emerald cursor, chromatic h2-glitch snap, and sr-only accessible text.
+ * Zero-CLS Geist Mono typewriter heading with semantic accent cursor, chromatic h2-glitch snap, and sr-only accessible text.
  */
 export function TypewriterHeading({
   lines,
@@ -101,7 +101,7 @@ export function TypewriterHeading({
             <span key={i} className="block">
               {text}
               {showCursor && (
-                <span className="ml-0.5 inline-block h-[0.88em] w-[0.42em] align-middle bg-[#118d4f]" />
+                <span className="ml-0.5 inline-block h-[0.88em] w-[0.42em] align-middle bg-[var(--accent)]" />
               )}
               {!text && !showCursor ? "\u00A0" : null}
             </span>

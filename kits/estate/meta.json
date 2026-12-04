@@ -1,7 +1,7 @@
 {
   "id": "estate",
-  "name": "Estate \u2014 Real Estate & Property",
-  "version": "2.1.0",
+  "name": "Estate — Real Estate & Property",
+  "version": "2.2.0",
   "status": "stable",
   "category": "real-estate",
   "license": "MIT",
@@ -12,8 +12,9 @@
     "@phosphor-icons/react"
   ],
   "iconLibrary": "@phosphor-icons/react",
+  "radius": "0.75rem",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",
@@ -51,15 +52,22 @@
     "appContainer": "1440px"
   },
   "accessibility": {
-    "contrastTarget": "WCAG 2.2 AA",
-    "reducedMotion": "prefers-reduced-motion: reduce",
-    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens search"
+    "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display; 10.6:1 AAA dark ink on #00deb6 mint)",
+    "reducedMotion": "prefers-reduced-motion: reduce disables card hover springs, heart pop, shimmer sweeps, bar settles, and reveal transforms",
+    "keyboardNav": "Skip link to #main-content, nested Esc closes topmost overlay, Cmd/Ctrl+K opens neighborhood command palette, focus-visible mint rings"
   },
   "motionProfile": [
-    "Listing Card Rise & Map Pan"
+    "listing-card-rise",
+    "map-pan-glide",
+    "heart-toggle-pop",
+    "shimmer-skeleton",
+    "mortgage-bar-settle"
   ],
   "recommendedFor": [
-    "Modern property marketplace pairing deep #1e2340 search cards with #00deb6 mint-teal CTAs, AI home search, and listing grids."
+    "Residential property marketplaces & home discovery portals",
+    "Mortgage calculators, affordability tools & lending dashboards",
+    "Brokerage agent consoles, viewing schedulers & saved shortlists",
+    "Rental discovery grids, neighborhood analytics & lease workflows"
   ],
   "keywords": [
     "estate",
@@ -69,7 +77,13 @@
     "rent",
     "buy",
     "mortgage",
-    "listings"
+    "listings",
+    "brokerage",
+    "marketplace",
+    "neighborhood",
+    "affordability",
+    "mint",
+    "navy"
   ],
   "files": [
     "SKILL.md",
@@ -91,6 +105,7 @@
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
     "lint.json",
+    "meta.json",
     "templates/PropertyPortalShell.tsx",
     "templates/PropertyListingFilterGrid.tsx",
     "templates/MortgageCalculatorCard.tsx",

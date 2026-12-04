@@ -1,11 +1,14 @@
-/* Beacon — Glass Launcher Tailwind CSS v4 @theme Bridge (v2.1.0) */
+/* Beacon — Glass Launcher Tailwind CSS v4 @theme Bridge (v2.2.0) */
 
 @theme {
   --color-background: var(--background);
+  --color-app-bg: var(--app-bg);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -30,6 +33,11 @@
   --font-mono: var(--font-mono);
   --font-display: var(--font-display);
 
-  --radius-sm: var(--radius);
+  --radius-sm: 0.5rem;
   --radius-md: var(--radius);
+  --radius-lg: 0.875rem;
+
+  --ease-beacon: var(--ease-out);
+  --ease-beacon-spring: var(--rc-ease-spring);
+  --ease-beacon-expo: var(--rc-ease-expo);
 }

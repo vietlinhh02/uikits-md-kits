@@ -2,30 +2,43 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-interface ScrollRevealProps {
+export interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
   delayMs?: number;
+  threshold?: number;
 }
 
-export function ScrollReveal({ children, className = "", delayMs = 0 }: ScrollRevealProps) {
+/**
+ * Obsidian compositor-only scroll reveal with immediate mount viewport check,
+ * reduced-motion compliance, and IntersectionObserver availability fallback.
+ * Note: For horizontal scroll tracks (`overflow-x-auto`), wrap the outer track
+ * rather than individual off-screen cards.
+ */
+export function ScrollReveal({
+  children,
+  className = "",
+  delayMs = 0,
+  threshold = 0.08,
+}: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    document.documentElement.classList.add("js-ready");
     const el = ref.current;
     if (!el) return;
 
     if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
     ) {
       setVisible(true);
       return;
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight - 24) {
       setVisible(true);
       return;
     }
@@ -33,19 +46,19 @@ export function ScrollReveal({ children, className = "", delayMs = 0 }: ScrollRe
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             setVisible(true);
             io.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold, rootMargin: "0px 0px -24px 0px" }
     );
 
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div

@@ -1,12 +1,23 @@
-export function HotkeyChord({ keys }: { keys: string[] }) {
+export interface HotkeyChordProps {
+  keys: string[];
+  pressed?: boolean;
+  className?: string;
+}
+
+/**
+ * Tactile physical keycap chord built with semantic CSS tokens for full Dark & Light parity.
+ */
+export function HotkeyChord({ keys, pressed = false, className = "" }: HotkeyChordProps) {
   return (
-    <span className="inline-flex items-center gap-1">
-      {keys.map((k, idx) => (
+    <span className={`inline-flex items-center gap-1 ${className}`}>
+      {keys.map((keyLabel, idx) => (
         <kbd
-          key={`${k}-${idx}`}
-          className="inline-flex min-w-[22px] h-[22px] items-center justify-center rounded-[5px] border border-white/15 bg-white/[0.08] px-1.5 font-mono text-[10.5px] text-zinc-200 shadow-[inset_0_-1px_0_rgba(0,0,0,0.45)]"
+          key={`${keyLabel}-${idx}`}
+          className={`inline-flex min-w-[22px] h-[22px] items-center justify-center rounded-[5px] border border-[var(--input)] bg-[var(--rc-kbd-bg)] px-1.5 font-mono text-[10.5px] text-[var(--rc-kbd-ink)] shadow-[var(--rc-kbd-shadow)] transition-transform duration-150 active:translate-y-px active:scale-95 ${
+            pressed ? "bc-keycap-snap" : ""
+          }`}
         >
-          {k}
+          {keyLabel}
         </kbd>
       ))}
     </span>

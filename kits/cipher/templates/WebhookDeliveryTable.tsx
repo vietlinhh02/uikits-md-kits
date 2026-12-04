@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowsClockwise, CaretRight, CheckCircle, WarningCircle, WebhooksLogo } from "@phosphor-icons/react";
+import {
+  ArrowsClockwise,
+  CaretRight,
+  CheckCircle,
+  WarningCircle,
+  WebhooksLogo,
+} from "@phosphor-icons/react";
 
 export interface WebhookEvent {
   id: string;
@@ -44,10 +50,14 @@ const DEFAULT_EVENTS: WebhookEvent[] = [
 ];
 
 /**
- * Interactive webhook delivery & signature inspector with HTTP status filtering,
- * expandable signed JSON payloads, and instant manual event replay feedback.
+ * Cipher interactive webhook delivery & signature inspector with HTTP status filtering,
+ * smooth CSS-grid expandable signed JSON payloads, and instant manual event replay feedback.
  */
-export function WebhookDeliveryTable({ initialEvents = DEFAULT_EVENTS }: { initialEvents?: WebhookEvent[] }) {
+export function WebhookDeliveryTable({
+  initialEvents = DEFAULT_EVENTS,
+}: {
+  initialEvents?: WebhookEvent[];
+}) {
   const [events, setEvents] = useState<WebhookEvent[]>(initialEvents);
   const [filter, setFilter] = useState<"all" | "2xx" | "errors">("all");
   const [expandedId, setExpandedId] = useState<string>(initialEvents[0]?.id ?? "");
@@ -61,7 +71,9 @@ export function WebhookDeliveryTable({ initialEvents = DEFAULT_EVENTS }: { initi
 
   function replayEvent(id: string) {
     setEvents((prev) =>
-      prev.map((ev) => (ev.id === id ? { ...ev, status: 200, latencyMs: 28, timestamp: "Just now" } : ev)),
+      prev.map((ev) =>
+        ev.id === id ? { ...ev, status: 200, latencyMs: 28, timestamp: "Just now" } : ev
+      )
     );
     setReplayedId(id);
     setTimeout(() => setReplayedId(null), 1600);
@@ -70,12 +82,12 @@ export function WebhookDeliveryTable({ initialEvents = DEFAULT_EVENTS }: { initi
   return (
     <section
       aria-label="Webhook Delivery Inspector"
-      className="overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--card,var(--surface))] text-[var(--foreground,var(--ink))]"
+      className="cp-card-sheen overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)]"
     >
       {/* Top Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--cp-surface-deep,var(--surface))] px-4 py-3">
-        <div className="inline-flex items-center gap-2 font-mono text-xs font-medium">
-          <WebhooksLogo className="h-4 w-4 text-[var(--accent)]" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--cp-surface-deep)] px-4 py-3">
+        <div className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--foreground)]">
+          <WebhooksLogo className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
           <span>Signed Webhook Deliveries</span>
         </div>
 
@@ -84,11 +96,12 @@ export function WebhookDeliveryTable({ initialEvents = DEFAULT_EVENTS }: { initi
             <button
               key={key}
               type="button"
+              aria-pressed={filter === key}
               onClick={() => setFilter(key)}
-              className={`rounded-[6px] px-2.5 py-1 uppercase transition-colors cursor-pointer ${
+              className={`rounded-[var(--radius-sm)] px-2.5 py-1 uppercase transition-colors cursor-pointer ${
                 filter === key
                   ? "bg-[var(--accent)] text-[var(--accent-foreground)] font-semibold"
-                  : "border border-[var(--border)] text-[var(--muted-foreground,var(--muted))] hover:text-[var(--foreground)]"
+                  : "border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               }`}
             >
               {key}
@@ -103,22 +116,32 @@ export function WebhookDeliveryTable({ initialEvents = DEFAULT_EVENTS }: { initi
           const isOpen = expandedId === ev.id;
           const isOk = ev.status < 400;
           return (
-            <div key={ev.id} className="bg-[var(--card,var(--surface))]">
+            <div key={ev.id} className="bg-[var(--card)]">
               <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs">
                 <button
                   type="button"
+                  aria-expanded={isOpen}
                   onClick={() => setExpandedId(isOpen ? "" : ev.id)}
-                  className="inline-flex items-center gap-2 font-mono text-left cursor-pointer"
+                  className="inline-flex items-center gap-2 font-mono text-left text-[var(--foreground)] cursor-pointer"
                 >
                   <CaretRight
+                    aria-hidden="true"
                     className={`h-3.5 w-3.5 text-[var(--muted-foreground)] transition-transform ${
                       isOpen ? "rotate-90" : ""
                     }`}
                   />
                   {isOk ? (
-                    <CheckCircle className="h-4 w-4 text-emerald-400" weight="fill" />
+                    <CheckCircle
+                      className="h-4 w-4 text-[var(--success)]"
+                      weight="fill"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <WarningCircle className="h-4 w-4 text-[var(--danger)]" weight="fill" />
+                    <WarningCircle
+                      className="h-4 w-4 text-[var(--destructive)]"
+                      weight="fill"
+                      aria-hidden="true"
+                    />
                   )}
                   <span className="font-semibold">{ev.event}</span>
                   <span className="hidden sm:inline text-[var(--muted-foreground)]">{ev.id}</span>
@@ -126,36 +149,55 @@ export function WebhookDeliveryTable({ initialEvents = DEFAULT_EVENTS }: { initi
 
                 <div className="flex items-center gap-3 font-mono text-[11px] tabular-nums">
                   <span
-                    className={`rounded px-1.5 py-0.5 font-semibold ${
+                    className={`rounded-[var(--radius-sm)] border px-1.5 py-0.5 font-semibold ${
                       isOk
-                        ? "bg-emerald-500/15 text-emerald-400"
-                        : "bg-red-500/15 text-[var(--danger)]"
+                        ? "border-[var(--success-border)] bg-[var(--success-wash)] text-[var(--success)]"
+                        : "border-[var(--destructive-border)] bg-[var(--destructive-wash)] text-[var(--destructive)]"
                     }`}
                   >
                     HTTP {ev.status}
                   </span>
                   <span className="text-[var(--muted-foreground)]">{ev.latencyMs}ms</span>
-                  <span className="hidden md:inline text-[var(--muted-foreground)]">{ev.timestamp}</span>
+                  <span className="hidden md:inline text-[var(--muted-foreground)]">
+                    {ev.timestamp}
+                  </span>
                   <button
                     type="button"
                     onClick={() => replayEvent(ev.id)}
-                    className="inline-flex items-center gap-1 rounded-[5px] border border-[var(--border)] px-2 py-0.5 text-[10.5px] hover:border-[var(--accent)] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[10.5px] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer"
                   >
-                    <ArrowsClockwise className="h-3 w-3" />
+                    <ArrowsClockwise className="h-3 w-3" aria-hidden="true" />
                     <span>{replayedId === ev.id ? "Sent" : "Replay"}</span>
                   </button>
                 </div>
               </div>
 
-              {isOpen && (
-                <div className="border-t border-[var(--border)] bg-[var(--cp-surface-deep,var(--background))] px-4 py-3 font-mono text-[11px] space-y-1.5">
-                  <div className="text-[var(--muted-foreground)]">POST {ev.endpoint}</div>
-                  <pre className="overflow-x-auto text-[var(--foreground)]">{ev.payload}</pre>
+              <div className="cp-accordion-body" data-open={isOpen ? "true" : "false"}>
+                <div>
+                  <div className="border-t border-[var(--border)] bg-[var(--cp-surface-deep)] px-4 py-3 font-mono text-[11px] space-y-1.5">
+                    <div className="text-[var(--muted-foreground)]">POST {ev.endpoint}</div>
+                    <pre className="overflow-x-auto text-[var(--foreground)]">{ev.payload}</pre>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}
+
+        {visible.length === 0 && (
+          <div className="flex flex-col items-center gap-2 bg-[var(--card)] px-4 py-8 text-center">
+            <p className="font-mono text-xs text-[var(--muted-foreground)]">
+              No webhook events match the current filter.
+            </p>
+            <button
+              type="button"
+              onClick={() => setFilter("all")}
+              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            >
+              Show all deliveries
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

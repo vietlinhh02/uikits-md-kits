@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Canvas SVG sparkline with multiplayer blue area fill for file sync & library usage.
+ * Canvas SVG sparkline bound to semantic var(--chart-1) for library sync & usage telemetry.
  */
 export function Sparkline({
   data,
@@ -35,10 +35,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #0d99ff)" fillOpacity="0.16" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.16" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #0d99ff)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

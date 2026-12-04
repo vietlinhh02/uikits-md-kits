@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Kiosk SVG sparkline with glowing mint-emerald fill for GMV & express conversion telemetry.
+ * Kiosk SVG sparkline bound to semantic var(--chart-1) for GMV & express conversion telemetry.
  */
 export function Sparkline({
   data,
@@ -35,10 +35,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #5fd5b6)" fillOpacity="0.18" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.18" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #5fd5b6)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

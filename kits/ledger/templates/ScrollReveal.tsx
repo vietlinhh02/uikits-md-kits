@@ -2,15 +2,25 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
+export interface ScrollRevealProps {
+  children: ReactNode;
+  className?: string;
+  delayMs?: number;
+  threshold?: number;
+}
+
+/**
+ * Compositor-only Ledger scroll reveal with immediate mount viewport check,
+ * reduced-motion compliance, and IntersectionObserver availability fallback.
+ * Note: For horizontal overflow tracks (`overflow-x-auto`), wrap the outer track
+ * rather than individual off-screen cards.
+ */
 export function ScrollReveal({
   children,
   className = "",
   delayMs = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delayMs?: number;
-}) {
+  threshold = 0.12,
+}: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -27,7 +37,7 @@ export function ScrollReveal({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight - 24) {
       setVisible(true);
       return;
     }
@@ -35,19 +45,19 @@ export function ScrollReveal({
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             setVisible(true);
             io.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.08 }
+      { rootMargin: "0px 0px -48px 0px", threshold }
     );
 
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div

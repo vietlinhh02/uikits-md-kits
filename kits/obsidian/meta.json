@@ -1,7 +1,7 @@
 {
   "id": "obsidian",
-  "name": "Obsidian \u2014 Precision Workspace",
-  "version": "2.1.0",
+  "name": "Obsidian — Precision Workspace",
+  "version": "2.2.0",
   "status": "stable",
   "category": "saas-workspace",
   "license": "MIT",
@@ -44,7 +44,7 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables reveals and arrow slides",
+    "reducedMotion": "prefers-reduced-motion: reduce disables reveals, beam sweeps, and arrow slides",
     "keyboardNav": "Cmd/Ctrl+K opens command palette, J/K navigates rows, Esc closes panels, focus-visible indigo rings"
   },
   "motionProfile": [
@@ -98,6 +98,7 @@
     "tokens/tokens.json",
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
+    "lint.json",
     "meta.json",
     "templates/ScrollReveal.tsx",
     "templates/CommandPalette.tsx",
@@ -110,7 +111,7 @@
   "radius": "0.375rem",
   "iconLibrary": "@phosphor-icons/react",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",

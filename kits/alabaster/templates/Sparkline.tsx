@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Warm Alabaster SVG sparkline using --chart-1 (#d97757) for token & evaluation trends.
+ * Warm Alabaster SVG sparkline bound to semantic chart tokens with an sr-only summary table.
  */
 export function Sparkline({
   data,
@@ -28,20 +28,41 @@ export function Sparkline({
   const areaPoints = `0,${h} ${points.join(" ")} ${w},${h}`;
 
   return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      role="img"
-      aria-label={label}
-      className="w-full overflow-visible"
-      style={{ height }}
-    >
-      <polygon points={areaPoints} fill="var(--chart-1, #d97757)" fillOpacity="0.16" />
-      <polyline
-        fill="none"
-        stroke="var(--chart-1, #d97757)"
-        strokeWidth="1.75"
-        points={points.join(" ")}
-      />
-    </svg>
+    <div className="w-full">
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        role="img"
+        aria-label={label}
+        className="w-full overflow-visible"
+        style={{ height }}
+      >
+        <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.16" />
+        <polyline
+          fill="none"
+          stroke="var(--chart-1)"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          points={points.join(" ")}
+        />
+      </svg>
+      <table className="sr-only">
+        <caption>{label}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Point</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((value, idx) => (
+            <tr key={`${idx}-${value}`}>
+              <td>{idx + 1}</td>
+              <td>{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

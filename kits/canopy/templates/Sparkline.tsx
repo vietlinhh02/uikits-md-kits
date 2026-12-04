@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Forest Technical SVG sparkline using --chart-1 (#118d4f) with crisp 0-2px geometry.
+ * Forest Technical SVG sparkline bound to semantic var(--chart-1) with crisp 0-2px geometry.
  */
 export function Sparkline({
   data,
@@ -35,10 +35,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #118d4f)" fillOpacity="0.14" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.14" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #118d4f)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         points={points.join(" ")}
       />

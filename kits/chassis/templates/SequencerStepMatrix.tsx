@@ -46,29 +46,36 @@ export function SequencerStepMatrix() {
   return (
     <section
       aria-label="16-Step Pattern Sequencer"
-      className="rounded-[var(--ch-bezel-radius,8.67px)] border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground,var(--ink))] p-4 sm:p-5 space-y-4 shadow-[var(--ch-emboss)]"
+      className="rounded-[var(--ch-bezel-radius)] border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] p-4 sm:p-5 space-y-4 shadow-[var(--ch-emboss)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] bg-[#000000] text-[#f1f2f2] px-3.5 py-2.5 font-mono text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--ch-keycap-radius)] border border-[var(--bay-border)] bg-[var(--bay-bg)] text-[var(--bay-foreground)] px-3.5 py-2.5 font-mono text-xs">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#ff4d00]" />
-          <span className="font-semibold">SEQ-16 MATRIX</span>
-          <span className="text-zinc-400 tabular-nums">STEP {String(activeStep + 1).padStart(2, "0")}/16</span>
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-[var(--accent)] ch-led-pulse"
+          />
+          <span className="font-bold">SEQ-16 MATRIX</span>
+          <span className="text-[var(--bay-muted)] tabular-nums">
+            STEP {String(activeStep + 1).padStart(2, "0")}/16
+          </span>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={randomize}
-            className="inline-flex items-center gap-1 rounded-[4px] border border-white/20 px-2 py-0.5 text-[10.5px] hover:bg-white/10 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-[var(--ch-keycap-radius)] border border-[var(--bay-border)] px-2 py-0.5 text-[10.5px] font-bold text-[var(--bay-foreground)] hover:bg-[var(--bay-surface)] active:translate-y-[1px] cursor-pointer"
           >
-            <ArrowsClockwise className="h-3 w-3" /> RANDOM
+            <ArrowsClockwise className="h-3 w-3" aria-hidden="true" />
+            <span>RANDOM</span>
           </button>
           <button
             type="button"
             onClick={clearAll}
-            className="inline-flex items-center gap-1 rounded-[4px] border border-white/20 px-2 py-0.5 text-[10.5px] hover:bg-white/10 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-[var(--ch-keycap-radius)] border border-[var(--bay-border)] px-2 py-0.5 text-[10.5px] font-bold text-[var(--bay-foreground)] hover:bg-[var(--bay-surface)] active:translate-y-[1px] cursor-pointer"
           >
-            <Trash className="h-3 w-3" /> CLEAR
+            <Trash className="h-3 w-3" aria-hidden="true" />
+            <span>CLEAR</span>
           </button>
         </div>
       </div>
@@ -78,7 +85,7 @@ export function SequencerStepMatrix() {
         <div className="min-w-[540px] space-y-2">
           {Object.entries(grid).map(([track, steps]) => (
             <div key={track} className="grid grid-cols-[74px_repeat(16,1fr)] items-center gap-1">
-              <span className="font-mono text-[10.5px] font-semibold tracking-wider text-[var(--muted-foreground)]">
+              <span className="font-mono text-[10.5px] font-bold tracking-wider text-[var(--muted-foreground)]">
                 {track}
               </span>
               {steps.map((on, idx) => {
@@ -91,12 +98,12 @@ export function SequencerStepMatrix() {
                     aria-label={`${track} step ${idx + 1}`}
                     aria-pressed={on}
                     onClick={() => toggleCell(track, idx)}
-                    className={`h-8 rounded-[4px] border transition-transform active:translate-y-[1px] cursor-pointer ${
+                    className={`h-8 rounded-[var(--ch-keycap-radius)] border transition-transform active:translate-y-[1px] cursor-pointer ${
                       on
-                        ? "border-[#ff4d00] bg-[#ff4d00] shadow-[var(--ch-detent-shadow)]"
+                        ? "border-[var(--accent)] bg-[var(--accent)] shadow-[var(--ch-detent-shadow)]"
                         : isBeat
                         ? "border-[var(--border)] bg-[var(--background)] hover:border-[var(--foreground)]"
-                        : "border-[var(--border)] bg-[var(--card)]/75 hover:border-[var(--foreground)]"
+                        : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--foreground)]"
                     } ${isCursor ? "ring-1 ring-[var(--foreground)]" : ""}`}
                   />
                 );

@@ -6,7 +6,7 @@ export interface SparklineProps {
 }
 
 /**
- * Blitz SVG sparkline with neon cyan/lime fill for concurrent players & XP velocity.
+ * Blitz SVG sparkline bound strictly to semantic var(--chart-1) for concurrent players & XP velocity.
  */
 export function Sparkline({
   data,
@@ -38,10 +38,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #00e5ff)" fillOpacity="0.18" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.18" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #00e5ff)"
+        stroke="var(--chart-1)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

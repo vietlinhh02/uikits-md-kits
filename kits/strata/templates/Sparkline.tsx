@@ -5,7 +5,8 @@ export interface SparklineProps {
 }
 
 /**
- * Strata SVG sparkline with emerald accent fill for Postgres query throughput & latency.
+ * Strata SVG sparkline bound to semantic var(--chart-1) and var(--highlight)
+ * for Postgres query throughput, connection pools, and p95 latency tiles.
  */
 export function Sparkline({
   data,
@@ -35,10 +36,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--highlight, #3ecf8e)" fillOpacity="0.16" />
+      <polygon points={areaPoints} fill="var(--highlight)" fillOpacity="0.16" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #168053)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -37,11 +37,13 @@ export function CommandPalette({
   const filtered = items.filter((item) =>
     `${item.label} ${item.group}`.toLowerCase().includes(query.toLowerCase()),
   );
+  const clampedIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.stopPropagation();
         onClose();
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
@@ -49,14 +51,14 @@ export function CommandPalette({
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setActiveIdx((i) => Math.max(0, i - 1));
-      } else if (e.key === "Enter" && filtered[activeIdx]) {
-        onSelect?.(filtered[activeIdx].id);
+      } else if (e.key === "Enter" && filtered[clampedIdx]) {
+        onSelect?.(filtered[clampedIdx].id);
         onClose();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose, filtered, activeIdx, onSelect]);
+  }, [open, onClose, filtered, clampedIdx, onSelect]);
 
   if (!open) return null;
 
@@ -65,33 +67,34 @@ export function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label="Search neighborhoods, listings, or tools"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 backdrop-blur-xs p-4 pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--backdrop)] backdrop-blur-xs p-4 pt-24"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--popover,var(--surface))] text-[var(--foreground,var(--ink))] shadow-2xl"
+        className="w-full max-w-md overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--popover)] text-[var(--popover-foreground)] shadow-[var(--es-shadow-card)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
-          <MagnifyingGlass className="h-4 w-4 text-[var(--muted-foreground)]" />
+          <MagnifyingGlass className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden="true" />
           <input
             type="text"
             autoFocus
+            aria-label="Search area, postcode, or tool"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setActiveIdx(0);
             }}
             placeholder="Search area, postcode, or tool..."
-            className="w-full bg-transparent text-xs focus:outline-none"
+            className="w-full bg-transparent text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none"
           />
           <button
             type="button"
             aria-label="Close palette"
             onClick={onClose}
-            className="rounded p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+            className="rounded p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] cursor-pointer"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
 
@@ -109,21 +112,21 @@ export function CommandPalette({
                   onSelect?.(item.id);
                   onClose();
                 }}
-                className={`flex w-full items-center justify-between rounded-[8px] px-3 py-2 text-left text-xs cursor-pointer ${
-                  idx === activeIdx
-                    ? "bg-[var(--primary)]/18 text-[var(--foreground)] font-medium"
-                    : "hover:bg-[var(--surface)]"
+                className={`flex w-full items-center justify-between rounded-[var(--radius-btn)] px-3 py-2 text-left text-xs cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--focus-ring)] ${
+                  idx === clampedIdx
+                    ? "bg-[var(--accent-wash)] text-[var(--foreground)] font-medium"
+                    : "text-[var(--foreground)] hover:bg-[var(--surface)]"
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
                   {item.group === "Tools" ? (
-                    <Calculator className="h-3.5 w-3.5 text-[var(--primary)]" />
+                    <Calculator className="h-3.5 w-3.5 text-[var(--primary)]" aria-hidden="true" />
                   ) : item.group === "Rent" ? (
-                    <Buildings className="h-3.5 w-3.5 text-[var(--primary)]" />
+                    <Buildings className="h-3.5 w-3.5 text-[var(--primary)]" aria-hidden="true" />
                   ) : item.group === "Saved" ? (
-                    <MapPin className="h-3.5 w-3.5 text-[#ff385c]" />
+                    <MapPin className="h-3.5 w-3.5 text-[var(--es-coral)]" aria-hidden="true" />
                   ) : (
-                    <HouseLine className="h-3.5 w-3.5 text-[var(--primary)]" />
+                    <HouseLine className="h-3.5 w-3.5 text-[var(--primary)]" aria-hidden="true" />
                   )}
                   <span>{item.label}</span>
                 </span>

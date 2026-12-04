@@ -5,7 +5,8 @@ import { CheckCircle, Clock, Robot, Warning } from "@phosphor-icons/react";
 export type BadgeTone = "success" | "warning" | "error" | "ai" | "neutral";
 
 /**
- * Semantic Relay support status pill displaying SLA timers, AI copilot flags, or escalation warnings.
+ * Semantic Relay support status pill displaying SLA timers, AI copilot flags,
+ * or escalation warnings bound strictly to Light/Dark CSS custom properties.
  */
 export function StatusBadge({
   label,
@@ -15,21 +16,25 @@ export function StatusBadge({
   tone?: BadgeTone;
 }) {
   const toneClasses: Record<BadgeTone, string> = {
-    success: "border-emerald-500/30 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400",
-    warning: "border-amber-500/30 bg-amber-500/12 text-amber-700 dark:text-amber-400",
-    error: "border-red-500/30 bg-red-500/12 text-red-600 dark:text-red-400",
-    ai: "border-[var(--primary)]/30 bg-[var(--rl-blue-tint)] text-[var(--primary)]",
-    neutral: "border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground,var(--muted))]",
+    success:
+      "border-[var(--rl-success-border)] bg-[var(--rl-success-bg)] text-[var(--rl-success)]",
+    warning:
+      "border-[var(--rl-warning-border)] bg-[var(--rl-warning-bg)] text-[var(--warning)]",
+    error:
+      "border-[var(--rl-danger-border)] bg-[var(--rl-danger-bg)] text-[var(--rl-danger-text)]",
+    ai: "border-[var(--rl-blue-border)] bg-[var(--rl-blue-tint)] text-[var(--primary)]",
+    neutral:
+      "border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)]",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-medium tabular-nums ${toneClasses[tone]}`}
+      className={`rl-pill-pop inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-medium tabular-nums ${toneClasses[tone]}`}
     >
-      {tone === "success" && <CheckCircle className="h-3 w-3" weight="fill" />}
-      {tone === "warning" && <Clock className="h-3 w-3" weight="fill" />}
-      {tone === "error" && <Warning className="h-3 w-3" weight="fill" />}
-      {tone === "ai" && <Robot className="h-3 w-3" weight="fill" />}
+      {tone === "success" && <CheckCircle className="h-3 w-3" weight="fill" aria-hidden="true" />}
+      {tone === "warning" && <Clock className="h-3 w-3" weight="fill" aria-hidden="true" />}
+      {tone === "error" && <Warning className="h-3 w-3" weight="fill" aria-hidden="true" />}
+      {tone === "ai" && <Robot className="h-3 w-3" weight="fill" aria-hidden="true" />}
       <span>{label}</span>
     </span>
   );

@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Folio SVG sparkline with soft translucent blue area fill and tabular caption accessibility.
+ * Folio SVG sparkline bound to semantic var(--chart-1) with translucent area wash and accessible labeling.
  */
 export function Sparkline({
   data,
@@ -35,10 +35,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #2383e2)" fillOpacity="0.14" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.14" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #2383e2)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

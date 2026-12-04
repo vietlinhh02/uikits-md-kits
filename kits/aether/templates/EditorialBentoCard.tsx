@@ -2,7 +2,7 @@
 
 import { CaretRight } from "@phosphor-icons/react";
 
-interface EditorialBentoCardProps {
+export interface EditorialBentoCardProps {
   title: string;
   date: string;
   category: string;
@@ -10,10 +10,10 @@ interface EditorialBentoCardProps {
   tone?: "blue" | "slate" | "mint";
 }
 
-const TONE_CLASSES = {
-  blue: "from-[#1a73e8] via-[#3279f9] to-[#8ab4f8]",
-  slate: "from-[#121317] via-[#212226] to-[#3279f9]",
-  mint: "from-[#005143] via-[#0ebc5f] to-[#9be69a]",
+const TONE_CLASSES: Record<NonNullable<EditorialBentoCardProps["tone"]>, string> = {
+  blue: "ae-tone-blue",
+  slate: "ae-tone-slate",
+  mint: "ae-tone-mint",
 };
 
 export function EditorialBentoCard({
@@ -37,7 +37,10 @@ export function EditorialBentoCard({
           <span>{category}</span>
           <span className="inline-flex items-center gap-1 font-medium text-[var(--foreground)]">
             Learn more
-            <CaretRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            <CaretRight
+              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </span>
         </div>
       </div>
@@ -45,13 +48,10 @@ export function EditorialBentoCard({
       <div className="relative mt-4 h-28 w-full shrink-0 overflow-hidden rounded-[16px] sm:mt-0 sm:h-24 sm:w-32">
         <div
           aria-hidden="true"
-          className={`h-full w-full bg-gradient-to-br ${TONE_CLASSES[tone]} transition-transform duration-500 ease-out group-hover:scale-105`}
+          className={`h-full w-full ${TONE_CLASSES[tone]} transition-transform duration-500 ease-out group-hover:scale-105`}
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center"
-        >
-          <span className="h-12 w-12 rounded-full border-4 border-white/45 bg-white/10 backdrop-blur-sm" />
+        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+          <span className="ae-orbital-pulse h-12 w-12 rounded-full border-4 border-[var(--ae-halo-ring)] bg-[var(--ae-halo-fill)] backdrop-blur-sm" />
         </div>
       </div>
     </a>

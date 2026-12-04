@@ -35,10 +35,10 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #00deb6)" fillOpacity="0.18" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.18" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #00deb6)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -1,7 +1,7 @@
 {
   "id": "aether",
   "name": "Aether — Weightless Frontier",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "status": "stable",
   "category": "ai-platform",
   "license": "MIT",
@@ -44,13 +44,14 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce pauses particle canvas loop and disables translate reveals",
-    "keyboardNav": "Full tab & arrow navigation across surface switchers, use-case filters, and tier tabs"
+    "reducedMotion": "prefers-reduced-motion: reduce pauses particle canvas loop and disables reveal/chip/pulse animations",
+    "keyboardNav": "Universal skip link, Cmd/Ctrl+K command palette, nested Esc modal/drawer dismissal, arrow navigation across surface tabs, and focus-visible cobalt rings"
   },
   "motionProfile": [
     "orbital-particle-field",
     "chip-spring-settle",
     "surface-bar-glide",
+    "orbital-pulse-ring",
     "editorial-card-lift"
   ],
   "recommendedFor": [
@@ -61,7 +62,7 @@
   ],
   "keywords": [
     "aether",
-    "antigravity",
+    "weightless",
     "frontier",
     "ai",
     "agent",
@@ -96,6 +97,7 @@
     "tokens/tokens.json",
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
+    "lint.json",
     "meta.json",
     "templates/ScrollReveal.tsx",
     "templates/OrbitalParticleCanvas.tsx",
@@ -108,7 +110,7 @@
   "radius": "1rem",
   "iconLibrary": "@phosphor-icons/react",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",

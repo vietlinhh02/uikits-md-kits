@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.0] - 2026-12-04
+
+### Added
+- `tokens.css`: Added compositor-only `@keyframes` (`ldDashFlow`, `ldCardReveal`, `ldPulseRing`), explicit `[data-theme="light"], .light` dual-mode overrides, `[data-offscreen="true"]` ambient animation pausing, `.ld-accordion-body` CSS Grid disclosures, and semantic tokens for dark navy pricing (`--st-navy-ink`, `--st-navy-muted`, `--st-navy-border`), SDK panels (`--st-code-foreground`, `--st-code-muted`, `--st-code-border`), and backdrop scrims (`--st-scrim`).
+- `lint.json`: Added full anti-vibecode validation schema (`forbidVibecodeGradients`, `forbidPlaceholders`, `requireIconLibrary`, expanded `bannedClasses` and `requiredTokens`).
+- `tokens/tokens.json` & `tokens/figma-variables.json`: Expanded W3C DTCG token tree to 55 leaf tokens across light, dark, chart, state, typography, radius, and motion groups, and harmonized 16 typed Light/Dark variables in `tokens/figma-variables.json`.
+- `ASSETS.md`: Documented curated kit media (`/media/ledger-studio-kettle.webp`, `/media/ledger-silk-ribbon.webp`), 5-tier asset resolution tree, and 6 brand-locked image-generation prompt templates.
+
+### Improved
+- **100% CSS-Variable-First TSX Templates**: Refactored `BentoFlowCard.tsx`, `LedgerAppShell.tsx`, `SdkCodeTabs.tsx`, `SplitPricingCards.tsx`, and `Sparkline.tsx` to consume semantic CSS variables without hardcoded hex literals or redundant hex fallbacks inside `var(...)`.
+- `templates/ScrollReveal.tsx`: Upgraded immediate mount viewport check to `rect.top < window.innerHeight - 24`, added `threshold` prop, `IntersectionObserver` fallback, and trigger-once disconnect.
+- `templates/MeshHeroBackdrop.tsx`: Added `visibilitychange` background-tab pause and `IntersectionObserver` availability guard.
+- `templates/BentoFlowCard.tsx`: Wired `ld-pulse-ring` concentric radar animation and `[data-offscreen="true"]` ambient pause observer.
+- `templates/SdkCodeTabs.tsx`: Added `role="tablist"`, `role="tab"`, `aria-selected`, `aria-live="polite"`, and cleanup of copy timer on unmount.
+- Upgraded `SKILL.md`, `DESIGN.md`, `MOTION.md`, `APP_PATTERNS.md` (all 11 full-stack blueprints), `ASSETS.md`, `CHECKLIST.md`, `ACCESSIBILITY.md`, `DATA_VIZ.md`, `CONTENT.md`, `EVALS.md`, and `README.md` to Commercial v2.2.0 Gold Standard with strict brand safety and `meta.json` manifest parity (including `lint.json` and `"author": "uikits.tech"`).
+
 ## [2.1.0] - 2026-12-03
 
 ### Added

@@ -93,21 +93,21 @@ export function AppShell({
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex h-14 items-center justify-between border-b border-dashed border-[var(--border,rgba(6,35,20,0.15))] px-4">
-          <div className="flex items-center font-mono text-xs font-semibold text-[var(--foreground,#062314)]">
+        <div className="flex h-14 items-center justify-between border-b border-dashed border-[var(--border)] px-4">
+          <div className="flex items-center font-mono text-xs font-semibold text-[var(--foreground)]">
             <span>{brandName}</span>
           </div>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
-            className="lg:hidden text-[var(--muted-foreground,#062314)] hover:text-[var(--foreground,#062314)] cursor-pointer"
+            className="lg:hidden text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="px-3 pt-4 pb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground,#062314)] opacity-60">
+        <div className="px-3 pt-4 pb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
           Navigation
         </div>
         <nav aria-label="Workspace navigation" className="space-y-0.5 px-2">
@@ -124,8 +124,8 @@ export function AppShell({
                 }}
                 className={`flex w-full items-center gap-2.5 px-3 py-2 text-[13px] transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#1be480]/20 text-[var(--foreground,#062314)] font-medium border-l-2 border-[var(--accent,#118d4f)]"
-                    : "text-[var(--muted-foreground,#062314)] hover:bg-[var(--surface,#f6fbf8)] hover:text-[var(--foreground,#062314)]"
+                    ? "bg-[var(--accent-wash)] text-[var(--foreground)] font-medium border-l-2 border-[var(--accent)]"
+                    : "text-[var(--muted-foreground)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {item.icon}
@@ -136,10 +136,10 @@ export function AppShell({
         </nav>
       </div>
 
-      <div className="m-3 dashed-box bg-[var(--surface,#f6fbf8)] p-3 font-mono text-[11px]">
-        <div className="font-medium text-[var(--foreground,#062314)]">{workspaceLabel}</div>
-        <div className="mt-1 flex items-center gap-1.5 text-[var(--accent,#118d4f)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent,#118d4f)]" />
+      <div className="m-3 dashed-box bg-[var(--surface)] p-3 font-mono text-[11px]">
+        <div className="font-medium text-[var(--foreground)]">{workspaceLabel}</div>
+        <div className="mt-1 flex items-center gap-1.5 text-[var(--accent)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
           <span>Index Live</span>
         </div>
       </div>
@@ -147,21 +147,21 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-[var(--background,#fafbf9)] text-[var(--foreground,#062314)]">
+    <div className="min-h-screen flex bg-[var(--app-bg)] text-[var(--foreground)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--primary,#062314)] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--primary-foreground,#ffffff)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent,#118d4f)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--primary)] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[var(--primary-foreground)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent)]"
       >
         Skip to content
       </a>
 
-      <aside className="hidden lg:block w-60 shrink-0 border-r border-dashed border-[var(--border,rgba(6,35,20,0.15))] bg-[var(--card,#ffffff)]">
+      <aside className="hidden lg:block w-60 shrink-0 border-r border-dashed border-[var(--border)] bg-[var(--card)]">
         {sidebarContent}
       </aside>
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 flex lg:hidden bg-black/45 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex lg:hidden bg-[var(--backdrop)] backdrop-blur-xs"
           onClick={() => setMobileOpen(false)}
         >
           <aside
@@ -169,7 +169,7 @@ export function AppShell({
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="w-64 bg-[var(--card,#ffffff)] border-r border-dashed border-[var(--border,rgba(6,35,20,0.15))] h-full"
+            className="w-64 bg-[var(--card)] border-r border-dashed border-[var(--border)] h-full"
             onClick={(e) => e.stopPropagation()}
           >
             {sidebarContent}
@@ -178,7 +178,7 @@ export function AppShell({
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-dashed border-[#062314]/12 bg-white/85 px-4 backdrop-blur-md lg:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-dashed border-[var(--border)] bg-[var(--topbar-bg)] px-4 backdrop-blur-md lg:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               ref={menuButtonRef}
@@ -186,11 +186,11 @@ export function AppShell({
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden dashed-box p-1.5 text-[#062314] cursor-pointer"
+              className="lg:hidden dashed-box p-1.5 text-[var(--foreground)] cursor-pointer"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
-            <div className="truncate font-mono text-xs text-[#062314]/70">
+            <div className="truncate font-mono text-xs text-[var(--muted-foreground)]">
               {breadcrumb}
             </div>
           </div>
@@ -200,11 +200,11 @@ export function AppShell({
               <button
                 type="button"
                 onClick={onOpenCommand}
-                className="hidden sm:inline-flex h-8 items-center gap-2 dashed-box bg-[#fafbf9] px-3 font-mono text-xs text-[#062314]/60 hover:border-[#118d4f] cursor-pointer"
+                className="hidden sm:inline-flex h-8 items-center gap-2 dashed-box bg-[var(--surface)] px-3 font-mono text-xs text-[var(--muted-foreground)] hover:border-[var(--accent)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
               >
-                <Search className="h-3.5 w-3.5" />
+                <Search className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Search...</span>
-                <kbd className="bg-[#062314]/[0.06] px-1 text-[10px]">⌘K</kbd>
+                <kbd className="bg-[var(--ink-05)] px-1 text-[10px] text-[var(--foreground)]">⌘K</kbd>
               </button>
             )}
             {topRightAction}

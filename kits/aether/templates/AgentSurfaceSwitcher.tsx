@@ -2,16 +2,16 @@
 
 import { useId, useState, type KeyboardEvent } from "react";
 import {
+  CaretRight,
   Check,
+  ClockCounterClockwise,
   Code,
   Copy,
   Desktop,
+  FolderOpen,
+  Plus,
   PuzzlePiece,
   TerminalWindow,
-  ClockCounterClockwise,
-  Plus,
-  CaretRight,
-  FolderOpen,
 } from "@phosphor-icons/react";
 
 export type SurfaceKey = "app" | "cli" | "ide" | "sdk";
@@ -30,6 +30,8 @@ const SURFACES: SurfaceItem[] = [
   { id: "ide", title: "For IDEs", subtitle: "Editor extensions", badge: "6 IDEs", icon: PuzzlePiece },
   { id: "sdk", title: "Aether SDK", subtitle: "Programmatic runtime", badge: "TypeScript", icon: Code },
 ];
+
+const SUPPORTED_EDITORS = ["Workspace IDE", "Desktop Editor", "Terminal Editor", "Cloud Sandbox"];
 
 export function AgentSurfaceSwitcher() {
   const id = useId();
@@ -88,7 +90,7 @@ console.log(result.summary, result.verifiedTests);`;
               tabIndex={isSelected ? 0 : -1}
               onKeyDown={(event) => handleTabKey(event, index)}
               onClick={() => setActive(surface.id)}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-[16px] border p-4 text-left transition-all cursor-pointer ${
+              className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[16px] border p-4 text-left transition-all ${
                 isSelected
                   ? "border-[var(--foreground)] bg-[var(--background)] shadow-[var(--ae-shadow-float)]"
                   : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--foreground)]/30"
@@ -102,7 +104,7 @@ console.log(result.summary, result.verifiedTests);`;
                       : "bg-[var(--secondary)] text-[var(--foreground)]"
                   }`}
                 >
-                  <Icon className="h-4 w-4" weight="regular" />
+                  <Icon className="h-4 w-4" weight="regular" aria-hidden="true" />
                 </span>
                 <span className="ae-mono rounded-full border border-[var(--border)] bg-[var(--secondary)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)]">
                   {surface.badge}
@@ -118,18 +120,19 @@ console.log(result.summary, result.verifiedTests);`;
                 </div>
               </div>
 
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 h-[3px] transition-opacity ${
-                  isSelected ? "bg-[var(--foreground)] opacity-100" : "opacity-0"
-                }`}
-              />
+              {isSelected && (
+                <span
+                  aria-hidden="true"
+                  className="ae-surface-bar absolute inset-x-0 bottom-0 h-[3px] bg-[var(--accent)]"
+                />
+              )}
             </button>
           );
         })}
       </div>
 
       <div
+        key={active}
         role="tabpanel"
         id={`${id}-panel`}
         aria-labelledby={`${id}-tab-${active}`}
@@ -139,19 +142,19 @@ console.log(result.summary, result.verifiedTests);`;
           <div className="grid grid-cols-1 md:grid-cols-[240px_1fr]">
             <aside className="border-b border-[var(--border)] bg-[var(--card)] p-4 md:border-b-0 md:border-r">
               <div className="flex w-full items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] font-medium text-[var(--foreground)]">
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 Sample conversation
               </div>
               <div className="mt-4 space-y-2 text-[12.5px] text-[var(--muted-foreground)]">
                 <div className="flex items-center gap-2 px-2 py-1">
-                  <ClockCounterClockwise className="h-3.5 w-3.5" />
+                  <ClockCounterClockwise className="h-3.5 w-3.5" aria-hidden="true" />
                   Conversation History
                 </div>
-                <div className="pt-2 px-2 text-[11px] font-medium uppercase tracking-wider opacity-70">
+                <div className="px-2 pt-2 text-[11px] font-medium uppercase tracking-wider opacity-70">
                   Projects
                 </div>
                 <div className="flex items-center gap-2 px-2 py-1 text-[var(--foreground)]">
-                  <FolderOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
+                  <FolderOpen className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                   checkout-service
                 </div>
                 <div className="rounded-xl bg-[var(--secondary)] px-3 py-2 text-[12.5px] font-medium text-[var(--foreground)]">
@@ -166,9 +169,9 @@ console.log(result.summary, result.verifiedTests);`;
               <div className="mt-4 rounded-[16px] border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[13.5px] text-[var(--foreground)]">
                 Add promo code validation and expired coupon checks to the checkout endpoint.
               </div>
-              <div className="mt-4 flex items-center gap-1.5 ae-mono text-[12px] text-[var(--muted-foreground)]">
+              <div className="ae-mono mt-4 flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
                 <span>Worked for 11s</span>
-                <CaretRight className="h-3 w-3" />
+                <CaretRight className="h-3 w-3" aria-hidden="true" />
               </div>
               <div className="mt-3 space-y-2.5 text-[13.5px] leading-relaxed text-[var(--foreground)]">
                 <p>
@@ -192,14 +195,14 @@ console.log(result.summary, result.verifiedTests);`;
         )}
 
         {active === "cli" && (
-          <div className="bg-[#121317] p-5 text-[#f8f9fc] sm:p-6">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="ae-mono text-[12px] text-[#b2bbc5]">aether-cli · session #402</span>
-              <span className="ae-mono rounded-full bg-[#81c995]/15 px-2.5 py-0.5 text-[11px] text-[#81c995]">
+          <div className="bg-[var(--ae-terminal-bg)] p-5 text-[var(--ae-terminal-fg)] sm:p-6">
+            <div className="flex items-center justify-between border-b border-[var(--ae-terminal-border)] pb-3">
+              <span className="ae-mono text-[12px] text-[var(--ae-terminal-muted)]">aether-cli · session 402</span>
+              <span className="ae-mono rounded-full bg-[var(--ae-terminal-success-bg)] px-2.5 py-0.5 text-[11px] text-[var(--ae-terminal-success)]">
                 exit 0 · 8.4s
               </span>
             </div>
-            <pre className="ae-mono mt-4 overflow-x-auto text-[12.5px] leading-6 text-[#e8eaed]">
+            <pre className="ae-mono mt-4 overflow-x-auto text-[12.5px] leading-6 text-[var(--ae-terminal-code)]">
 {`$ ae run "audit coupon validation and run checkout unit tests"
 [plan]   Inspecting src/validators/promo.ts (248 lines)
 [edit]   Patched PromoValidator.verifyExpiry() + CheckoutController.ts
@@ -215,7 +218,7 @@ console.log(result.summary, result.verifiedTests);`;
                 Multi-Editor Inline Agent Panel
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {["Workspace IDE", "JetBrains", "Neovim", "Zed"].map((ide) => (
+                {SUPPORTED_EDITORS.map((ide) => (
                   <span
                     key={ide}
                     className="rounded-full border border-[var(--border)] bg-[var(--secondary)] px-2.5 py-0.5 text-[11.5px] text-[var(--muted-foreground)]"
@@ -225,27 +228,36 @@ console.log(result.summary, result.verifiedTests);`;
                 ))}
               </div>
             </div>
-            <div className="mt-4 rounded-[16px] border border-[var(--border)] bg-[var(--card)] p-4 ae-mono text-[12.5px]">
-              <div className="text-[#0ebc5f]">+ if (coupon.expiresAt &lt; Date.now()) return reject(&quot;COUPON_EXPIRED&quot;);</div>
-              <div className="mt-1 text-[var(--muted-foreground)]">  return applyDiscount(cart, coupon.basisPoints);</div>
+            <div className="ae-mono mt-4 rounded-[16px] border border-[var(--border)] bg-[var(--card)] p-4 text-[12.5px]">
+              <div className="text-[var(--highlight)]">
+                + if (coupon.expiresAt &lt; Date.now()) return reject(&quot;COUPON_EXPIRED&quot;);
+              </div>
+              <div className="mt-1 text-[var(--muted-foreground)]">
+                {"  "}return applyDiscount(cart, coupon.basisPoints);
+              </div>
             </div>
           </div>
         )}
 
         {active === "sdk" && (
-          <div className="bg-[#121317] p-5 text-[#f8f9fc] sm:p-6">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="ae-mono text-[12px] text-[#b2bbc5]">orchestrator.ts</span>
+          <div className="bg-[var(--ae-terminal-bg)] p-5 text-[var(--ae-terminal-fg)] sm:p-6">
+            <div className="flex items-center justify-between border-b border-[var(--ae-terminal-border)] pb-3">
+              <span className="ae-mono text-[12px] text-[var(--ae-terminal-muted)]">orchestrator.ts</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="ae-pill inline-flex items-center gap-1.5 border border-white/15 bg-white/10 px-3 py-1 text-[11.5px] text-[#f8f9fc] hover:bg-white/15 cursor-pointer"
+                aria-live="polite"
+                className="ae-pill inline-flex cursor-pointer items-center gap-1.5 border border-[var(--ae-terminal-border)] bg-[var(--ae-terminal-surface)] px-3 py-1 text-[11.5px] text-[var(--ae-terminal-fg)] hover:bg-[var(--ae-terminal-surface-hover)]"
               >
-                {copyStatus === "copied" ? <Check className="h-3.5 w-3.5 text-[#81c995]" /> : <Copy className="h-3.5 w-3.5" />}
+                {copyStatus === "copied" ? (
+                  <Check className="h-3.5 w-3.5 text-[var(--ae-terminal-success)]" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
                 {copyStatus === "copied" ? "Copied" : copyStatus === "error" ? "Copy failed" : "Copy snippet"}
               </button>
             </div>
-            <pre className="ae-mono mt-4 overflow-x-auto text-[12.5px] leading-6 text-[#e8eaed]">
+            <pre className="ae-mono mt-4 overflow-x-auto text-[12.5px] leading-6 text-[var(--ae-terminal-code)]">
               {sdkSnippet}
             </pre>
           </div>

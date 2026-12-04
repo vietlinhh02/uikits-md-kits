@@ -5,7 +5,7 @@ export interface SparklineProps {
 }
 
 /**
- * Obsidian Precision SVG sparkline using --chart-1 (#5e6ad2) for cycle velocity & latency.
+ * Obsidian Precision SVG sparkline driven by --chart-1 for cycle velocity and latency.
  */
 export function Sparkline({
   data,
@@ -35,11 +35,13 @@ export function Sparkline({
       className="w-full overflow-visible"
       style={{ height }}
     >
-      <polygon points={areaPoints} fill="var(--chart-1, #5e6ad2)" fillOpacity="0.16" />
+      <polygon points={areaPoints} fill="var(--chart-1)" fillOpacity="0.16" />
       <polyline
         fill="none"
-        stroke="var(--chart-1, #5e6ad2)"
+        stroke="var(--chart-1)"
         strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         points={points.join(" ")}
       />
     </svg>

@@ -5,10 +5,10 @@ import {
   ArrowsLeftRight,
   Code,
   Database,
-  Stack,
   MagnifyingGlass,
   ShieldCheck,
   Sparkle,
+  Stack,
 } from "@phosphor-icons/react";
 
 export interface UseCaseItem {
@@ -125,7 +125,7 @@ export function UseCaseFilterGrid() {
             <button
               type="button"
               onClick={() => setSelectedTopics([])}
-              className="text-[12px] font-medium text-[var(--accent)] hover:underline cursor-pointer"
+              className="cursor-pointer text-[12px] font-medium text-[var(--accent)] hover:underline"
             >
               Reset
             </button>
@@ -147,7 +147,7 @@ export function UseCaseFilterGrid() {
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleTopic(topic)}
-                    className="h-4 w-4 rounded accent-[#3279f9]"
+                    className="h-4 w-4 rounded accent-[var(--accent)]"
                   />
                   <span>{topic}</span>
                 </span>
@@ -161,7 +161,10 @@ export function UseCaseFilterGrid() {
       <div className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1">
-            <MagnifyingGlass className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
+            <MagnifyingGlass
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]"
+              aria-hidden="true"
+            />
             <input
               type="search"
               value={query}
@@ -190,7 +193,7 @@ export function UseCaseFilterGrid() {
                 setQuery("");
                 setSelectedTopics([]);
               }}
-              className="ae-pill mt-4 bg-[var(--primary)] px-4 py-2 text-[13px] font-medium text-[var(--primary-foreground)] cursor-pointer"
+              className="ae-pill mt-4 cursor-pointer bg-[var(--primary)] px-4 py-2 text-[13px] font-medium text-[var(--primary-foreground)]"
             >
               Reset all filters
             </button>
@@ -203,7 +206,7 @@ export function UseCaseFilterGrid() {
                 <article key={item.id} className="ae-card flex flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2 text-[12px] text-[var(--muted-foreground)]">
-                      <Icon className="h-4 w-4 text-[var(--foreground)]" />
+                      <Icon className="h-4 w-4 text-[var(--foreground)]" aria-hidden="true" />
                       <span>{item.role}</span>
                     </div>
                     <h3 className="mt-4 text-[19px] font-medium tracking-[-0.015em] text-[var(--foreground)]">

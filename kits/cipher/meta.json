@@ -1,7 +1,7 @@
 {
   "id": "cipher",
-  "name": "Cipher \u2014 Developer API Craft",
-  "version": "2.1.0",
+  "name": "Cipher — Developer API Craft",
+  "version": "2.2.0",
   "status": "stable",
   "category": "devtools-api",
   "license": "MIT",
@@ -11,9 +11,10 @@
     "react-dom",
     "@phosphor-icons/react"
   ],
+  "radius": "0.5rem",
   "iconLibrary": "@phosphor-icons/react",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",
@@ -52,18 +53,20 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables reveal & sheen transforms",
-    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens quick search, focus-visible accent rings"
+    "reducedMotion": "prefers-reduced-motion: reduce disables reveal transforms, metallic sheen sweeps, and ambient telemetry pulses",
+    "keyboardNav": "Esc closes overlays, focus trap in mobile drawer, Cmd/Ctrl+K opens command palette, focus-visible cyan rings"
   },
   "motionProfile": [
     "metallic-sheen-sweep",
     "api-stream-reveal",
-    "pill-hover-glow"
+    "pill-hover-glow",
+    "panel-drawer-snap",
+    "telemetry-pulse"
   ],
   "recommendedFor": [
-    "Developer APIs, email & webhook infrastructure",
+    "Developer APIs, transactional email & webhook infrastructure",
     "Dark-mode SDK docs & interactive API playgrounds",
-    "CLI & backend-as-a-service landing pages"
+    "CLI, observability & backend-as-a-service consoles"
   ],
   "keywords": [
     "cipher",
@@ -71,10 +74,14 @@
     "developer",
     "dark",
     "black",
+    "obsidian",
     "serif",
     "sdk",
     "webhooks",
-    "email"
+    "email",
+    "console",
+    "telemetry",
+    "devtools"
   ],
   "files": [
     "SKILL.md",
@@ -96,6 +103,7 @@
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
     "lint.json",
+    "meta.json",
     "templates/ApiConsoleShell.tsx",
     "templates/SdkEmailTester.tsx",
     "templates/WebhookDeliveryTable.tsx",

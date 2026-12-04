@@ -1,7 +1,7 @@
 {
   "id": "alabaster",
-  "name": "Alabaster \u2014 Warm Editorial",
-  "version": "2.1.0",
+  "name": "Alabaster — Warm Editorial",
+  "version": "2.2.0",
   "status": "stable",
   "category": "ai-editorial",
   "license": "MIT",
@@ -44,14 +44,15 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables blur & reveal transitions",
-    "keyboardNav": "Enter submits prompt, Shift+Enter newline, Esc closes artifact drawer, warm terracotta focus rings"
+    "reducedMotion": "prefers-reduced-motion: reduce disables slide, pulse, and reveal transitions",
+    "keyboardNav": "Cmd/Ctrl+K opens CommandPalette, Enter submits prompt, Shift+Enter newline, Esc closes palette and artifact drawer, warm terracotta focus rings"
   },
   "motionProfile": [
     "warm-paper-reveal",
     "artifact-drawer-slide",
-    "composer-focus-glow",
-    "callout-fade"
+    "composer-focus-halo",
+    "command-palette-rise",
+    "callout-settle"
   ],
   "recommendedFor": [
     "AI chat assistants & split-pane artifact studios",
@@ -62,7 +63,6 @@
   "keywords": [
     "alabaster",
     "warm",
-    "alabaster",
     "paper",
     "editorial",
     "serif",
@@ -70,6 +70,7 @@
     "ai",
     "chat",
     "artifact",
+    "command-palette",
     "light",
     "calm",
     "writing",
@@ -95,18 +96,20 @@
     "tokens/tokens.json",
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
+    "lint.json",
     "meta.json",
     "templates/ScrollReveal.tsx",
     "templates/ChatArtifactShell.tsx",
     "templates/PromptComposer.tsx",
     "templates/EditorialCallout.tsx",
     "templates/ResearchSplitEditorial.tsx",
-    "templates/Sparkline.tsx"
+    "templates/Sparkline.tsx",
+    "templates/CommandPalette.tsx"
   ],
   "radius": "0.5rem",
   "iconLibrary": "@phosphor-icons/react",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",

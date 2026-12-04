@@ -1,7 +1,7 @@
 {
   "id": "canopy",
-  "name": "Canopy \u2014 Forest Technical",
-  "version": "2.1.0",
+  "name": "Canopy — Forest Technical",
+  "version": "2.2.0",
   "status": "stable",
   "category": "devtools-ai",
   "license": "MIT",
@@ -44,7 +44,7 @@
   },
   "accessibility": {
     "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
-    "reducedMotion": "prefers-reduced-motion: reduce disables glitch & blur transforms",
+    "reducedMotion": "prefers-reduced-motion: reduce disables glitch, parallax, canvas rotation, and reveal transforms",
     "keyboardNav": "Esc closes modals/drawers, focus trap in mobile drawer, Cmd/Ctrl+K opens command palette, focus-visible emerald rings"
   },
   "motionProfile": [
@@ -99,6 +99,7 @@
     "tokens/tokens.json",
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
+    "lint.json",
     "meta.json",
     "templates/ScrollReveal.tsx",
     "templates/TypewriterHeading.tsx",
@@ -111,7 +112,7 @@
   "radius": "0.125rem",
   "iconLibrary": "@phosphor-icons/react",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",

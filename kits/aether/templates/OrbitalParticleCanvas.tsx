@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-interface OrbitalParticleCanvasProps {
+export interface OrbitalParticleCanvasProps {
   variant?: "radial" | "arch" | "spectrum";
   className?: string;
 }
@@ -39,6 +39,7 @@ export function OrbitalParticleCanvas({
     let height = 0;
     let rafId = 0;
     let isVisible = true;
+    let isTabVisible = typeof document !== "undefined" ? !document.hidden : true;
     const pointer = { x: -9999, y: -9999, active: false };
 
     const particles: Particle[] = [];
@@ -117,10 +118,31 @@ export function OrbitalParticleCanvas({
       }
     };
 
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const tick = (now: number) => {
-      if (isVisible && !reducedMotion) {
+      if (isVisible && isTabVisible && !reducedMotion) {
         drawFrame(now);
         rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const syncLoop = () => {
+      if (reducedMotion) {
+        drawFrame(0);
+        return;
+      }
+      if (isVisible && isTabVisible) {
+        if (!rafId) rafId = window.requestAnimationFrame(tick);
+      } else {
+        stopLoop();
       }
     };
 
@@ -129,21 +151,28 @@ export function OrbitalParticleCanvas({
         ? new IntersectionObserver((entries) => {
             const visibleNow = entries.some((e) => e.isIntersecting);
             isVisible = visibleNow;
-            if (visibleNow && !reducedMotion && !rafId) {
-              rafId = window.requestAnimationFrame(tick);
-            } else if (!visibleNow && rafId) {
-              window.cancelAnimationFrame(rafId);
-              rafId = 0;
-            }
+            canvas.dataset.offscreen = visibleNow ? "false" : "true";
+            syncLoop();
           })
         : null;
 
     observer?.observe(canvas);
+
     const handleResize = () => {
       resize();
       if (reducedMotion) drawFrame(0);
     };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(handleResize) : null;
+    resizeObserver?.observe(canvas);
     window.addEventListener("resize", handleResize);
+
+    const handleVisibility = () => {
+      isTabVisible = !document.hidden;
+      syncLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
 
     const onMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -158,16 +187,14 @@ export function OrbitalParticleCanvas({
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
 
-    if (reducedMotion) {
-      drawFrame(0);
-    } else {
-      rafId = window.requestAnimationFrame(tick);
-    }
+    syncLoop();
 
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
       observer?.disconnect();
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibility);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
     };

@@ -1,8 +1,14 @@
-/* uikit-monolith v2.1.0 — Design System Tokens (Monolith — Stark Cloud)
- * Grounded in live https://example.com/ (#fafafa canvas, #ffffff cards, #171717 ink, Geist + Geist Mono)
+/* uikit-monolith v2.2.0 — Design System Tokens (Monolith — Stark Cloud)
+ * Stark monochrome cloud architecture: #fafafa canvas, #ffffff cards, #171717 ink,
+ * 1px #eaeaea hairline grids, #0070f3 edge focus blue, #50e3c2 ready cyan, Geist + Geist Mono.
  */
 
-:root {
+:root,
+[data-theme="light"],
+.light {
+  color-scheme: light;
+
+  /* Monolith architectural palette (brand & legacy aliases) */
   --vc-bg: #fafafa;
   --vc-surface: #ffffff;
   --vc-surface-subtle: #f5f5f5;
@@ -27,6 +33,9 @@
   --vc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
   --vc-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
   --vc-shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.14);
+  --shadow-sm: var(--vc-shadow-sm);
+  --shadow-card: var(--vc-shadow-card);
+  --shadow-modal: var(--vc-shadow-modal);
 
   /* Motion */
   --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -34,115 +43,18 @@
   --vc-ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
   --vc-dur-fast: 150ms;
   --vc-dur-med: 280ms;
-  --vc-dur-reveal: 460ms;
-}
+  --vc-dur-reveal: 520ms;
 
-.vc-blueprint-grid {
-  background-image:
-    linear-gradient(to right, var(--vc-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--vc-border) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 520ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-.vc-hatched-band {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 8px,
-    var(--vc-border) 8px 9px
-  );
-}
-
-.vc-root {
-  background-color: var(--vc-bg);
-  color: var(--vc-ink);
-  font-family: var(--font-geist-sans), "Geist", "Inter", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-.vc-mono {
-  font-family: var(--font-geist-mono), "Geist Mono", "JetBrains Mono", monospace;
-}
-
-.vc-card {
-  background: var(--vc-surface);
-  border: 1px solid var(--vc-border);
-  border-radius: 8px;
-  box-shadow: var(--vc-shadow-sm);
-  transition: border-color var(--vc-dur-fast) var(--vc-ease), box-shadow var(--vc-dur-fast) var(--vc-ease);
-}
-
-.vc-card:hover {
-  border-color: var(--vc-border-strong);
-  box-shadow: var(--vc-shadow-card);
-}
-
-.vc-pill-primary {
-  background: var(--vc-ink);
-  color: #ffffff;
-  border-radius: 9999px;
-  transition: background-color var(--vc-dur-fast) var(--vc-ease), transform 120ms ease;
-}
-
-.vc-pill-primary:hover {
-  background: #333333;
-}
-
-.vc-pill-primary:active {
-  transform: scale(0.98);
-}
-
-.vc-pill-secondary {
-  background: var(--vc-surface);
-  color: var(--vc-ink);
-  border: 1px solid var(--vc-border);
-  border-radius: 9999px;
-  transition: background-color var(--vc-dur-fast) var(--vc-ease), border-color var(--vc-dur-fast) var(--vc-ease);
-}
-
-.vc-pill-secondary:hover {
-  background: var(--vc-surface-subtle);
-  border-color: var(--vc-border-strong);
-}
-
-/* Scroll Reveal */
-.vc-reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity var(--vc-dur-reveal) var(--vc-ease), transform var(--vc-dur-reveal) var(--vc-ease);
-  transition-delay: var(--vc-delay, 0ms);
-}
-
-.vc-reveal.is-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Building dot shimmer */
-@keyframes vc-pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.86); }
-}
-
-.vc-dot-building {
-  animation: vc-pulse-dot 1.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vc-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .vc-dot-building {
-    animation: none !important;
-  }
-}
-
-
-/* shadcn/ui & Tailwind v4 Semantic Token Bridge */
-:root {
+  /* shadcn/ui & Tailwind v4 Semantic Token Bridge */
   --background: #fafafa;
   --foreground: #171717;
+  --surface: #ffffff;
+  --surface-subtle: #f5f5f5;
   --card: #ffffff;
   --card-foreground: #171717;
   --popover: #ffffff;
@@ -157,29 +69,44 @@
   --accent-foreground: #ffffff;
   --destructive: #ee0000;
   --destructive-foreground: #ffffff;
+  --warning: #f5a623;
+  --warning-foreground: #9a6300;
+  --success: #50e3c2;
+  --success-foreground: #0a5c47;
   --border: #eaeaea;
+  --border-strong: rgba(0, 0, 0, 0.14);
   --input: rgba(0, 0, 0, 0.14);
   --ring: #0070f3;
   --radius: 0.375rem;
-  --surface: #ffffff;
-}
+  --radius-card: 0.5rem;
 
-/* v2.0.0 Token Extensions: Typography, Motion, Charts, Dark Mode, Forced-Colors & No-JS Safe Reveal */
-:root {
-  color-scheme: light;
+  /* Status & overlay semantics */
+  --status-building-bg: rgba(245, 166, 35, 0.12);
+  --status-building-border: rgba(245, 166, 35, 0.4);
+  --status-building-foreground: #9a6300;
+  --status-error-bg: rgba(238, 0, 0, 0.08);
+  --status-error-border: rgba(238, 0, 0, 0.3);
+  --overlay-bg: rgba(0, 0, 0, 0.42);
+
+  /* High-contrast build log terminal tokens */
+  --terminal-bg: #111111;
+  --terminal-header: #171717;
+  --terminal-border: rgba(255, 255, 255, 0.12);
+  --terminal-foreground: #ededed;
+  --terminal-muted: #a1a1a1;
+  --terminal-faint: #737373;
+
+  /* Typography */
   --font-sans: var(--font-geist-sans, "Geist", "Inter", ui-sans-serif, system-ui, sans-serif);
   --font-mono: var(--font-geist-mono, "Geist Mono", "JetBrains Mono", ui-monospace, monospace);
   --font-display: var(--font-sans);
 
-  --duration-fast: 150ms;
-  --duration-base: 280ms;
-  --duration-slow: 520ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
+  /* Interaction & selection states */
   --focus-ring: #0070f3;
   --selection-bg: rgba(0, 112, 243, 0.18);
   --disabled-opacity: 0.5;
 
+  /* Colorblind-safe data-viz series */
   --chart-1: #171717;
   --chart-2: #0070f3;
   --chart-3: #50e3c2;
@@ -192,18 +119,31 @@
 [data-theme="dark"],
 .dark {
   color-scheme: dark;
+
   --vc-bg: #000000;
   --vc-surface: #0a0a0a;
   --vc-surface-subtle: #111111;
   --vc-ink: #ededed;
   --vc-ink-strong: #ffffff;
   --vc-ink-muted: #a1a1a1;
+  --vc-ink-faint: #737373;
   --vc-border: #262626;
   --vc-border-strong: rgba(255, 255, 255, 0.2);
+  --vc-slate-muted: #a1a1a1;
+  --vc-customers-bg: #111111;
+  --vc-error: #ff4545;
+
+  --vc-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --vc-shadow-card: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --vc-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.72);
+  --shadow-sm: var(--vc-shadow-sm);
+  --shadow-card: var(--vc-shadow-card);
+  --shadow-modal: var(--vc-shadow-modal);
 
   --background: #000000;
   --foreground: #ededed;
   --surface: #0a0a0a;
+  --surface-subtle: #111111;
   --card: #0a0a0a;
   --card-foreground: #ededed;
   --popover: #0a0a0a;
@@ -214,14 +154,35 @@
   --secondary-foreground: #ededed;
   --muted: #111111;
   --muted-foreground: #a1a1a1;
-  --accent: #0070f3;
+  --accent: #3291ff;
   --accent-foreground: #ffffff;
   --destructive: #ff4545;
   --destructive-foreground: #ffffff;
+  --warning: #f5a623;
+  --warning-foreground: #f5a623;
+  --success: #50e3c2;
+  --success-foreground: #50e3c2;
   --border: #262626;
+  --border-strong: rgba(255, 255, 255, 0.2);
   --input: rgba(255, 255, 255, 0.2);
   --ring: #3291ff;
+
+  --status-building-bg: rgba(245, 166, 35, 0.14);
+  --status-building-border: rgba(245, 166, 35, 0.42);
+  --status-building-foreground: #f5a623;
+  --status-error-bg: rgba(255, 69, 69, 0.14);
+  --status-error-border: rgba(255, 69, 69, 0.36);
+  --overlay-bg: rgba(0, 0, 0, 0.72);
+
+  --terminal-bg: #080808;
+  --terminal-header: #111111;
+  --terminal-border: #262626;
+  --terminal-foreground: #ededed;
+  --terminal-muted: #a1a1a1;
+  --terminal-faint: #737373;
+
   --focus-ring: #3291ff;
+  --selection-bg: rgba(50, 145, 255, 0.24);
 
   --chart-1: #ededed;
   --chart-2: #3291ff;
@@ -230,6 +191,182 @@
   --chart-5: #ff4545;
   --chart-grid: rgba(255, 255, 255, 0.12);
   --chart-axis: #a1a1a1;
+}
+
+/* Structural Blueprint Utilities */
+.mo-blueprint-grid,
+.vc-blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.mo-hatched-band,
+.vc-hatched-band {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    var(--border) 8px 9px
+  );
+}
+
+.mo-root,
+.vc-root {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mo-mono,
+.vc-mono {
+  font-family: var(--font-mono);
+}
+
+.mo-card,
+.vc-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.mo-card:hover,
+.vc-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.mo-pill-primary,
+.vc-pill-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 9999px;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.mo-pill-primary:hover,
+.vc-pill-primary:hover {
+  opacity: 0.88;
+}
+
+.mo-pill-primary:active,
+.vc-pill-primary:active {
+  transform: scale(0.98);
+}
+
+.mo-pill-secondary,
+.vc-pill-secondary {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.mo-pill-secondary:hover,
+.vc-pill-secondary:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+/* Keyframes (Compositor-only transform & opacity) */
+@keyframes moPulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes moLogLineIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes moHairlineLift {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes moSkeletonPulse {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+/* Motion Utility Classes */
+.mo-dot-building,
+.vc-dot-building {
+  animation: moPulseDot 1.4s ease-in-out infinite;
+}
+
+.mo-log-line {
+  animation: moLogLineIn 180ms var(--ease-out) both;
+}
+
+.mo-hairline-lift {
+  animation: moHairlineLift 220ms var(--vc-ease-expo) both;
+}
+
+.mo-skeleton {
+  background-color: var(--muted);
+  border-radius: var(--radius);
+  animation: moSkeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Scroll Reveal (Progressive enhancement: visible by default when JS is unavailable) */
+html.js-ready .vc-reveal,
+html.js-ready .mo-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+  transition-delay: var(--vc-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-ready .vc-reveal.is-in,
+html.js-ready .mo-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Offscreen ambient animation pause contract */
+[data-offscreen="true"],
+[data-offscreen="true"] .mo-dot-building,
+[data-offscreen="true"] .vc-dot-building,
+[data-offscreen="true"] .mo-skeleton {
+  animation-play-state: paused !important;
 }
 
 ::selection {
@@ -241,8 +378,25 @@
   outline-offset: 2px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .vc-reveal,
+  .mo-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mo-dot-building,
+  .vc-dot-building,
+  .mo-log-line,
+  .mo-hairline-lift,
+  .mo-skeleton {
+    animation: none !important;
+  }
+}
+
 @media (scripting: none) {
-  .vc-reveal {
+  .vc-reveal,
+  .mo-reveal {
     opacity: 1;
     transform: none;
   }
@@ -250,10 +404,14 @@
 
 @media (forced-colors: active) {
   :root,
+  [data-theme="light"],
+  .light,
   [data-theme="dark"],
   .dark {
     --border: CanvasText;
+    --border-strong: CanvasText;
     --focus-ring: Highlight;
     --accent: Highlight;
+    --ring: Highlight;
   }
 }

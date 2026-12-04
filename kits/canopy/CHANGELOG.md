@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.0] - 2026-12-04
+
+### Added
+- Registered `lint.json` in `meta.json` `files` and expanded `lint.json` with full anti-vibecode guards (`forbidVibecodeGradients`, `forbidPlaceholders`, `requireIconLibrary: "@phosphor-icons/react"`, 7 required CSS custom properties, and sharp-geometry banned class rules).
+- Added explicit `[data-theme="light"], .light` token scope, `[data-offscreen="true"]` ambient animation pause rules, and semantic wash/topbar/backdrop tokens (`--warning`, `--warning-wash`, `--destructive-wash`, `--topbar-bg`, `--backdrop`) in `tokens.css`.
+- Expanded `tokens/tokens.json` to 49 W3C DTCG leaf tokens (including `radius.md`, `radius.lg`, and `motion.easing` curves), expanded `tokens/figma-variables.json` to 16 Light/Dark variables (adding `color/muted-ink` and `color/border`), and expanded `tokens/tailwind.css` `@theme` bridge.
+
+### Improved
+- Refactored all non-canvas TSX templates (`AppShell.tsx`, `NodeGraph.tsx`, `StatusBadge.tsx`, `TypewriterHeading.tsx`, `Sparkline.tsx`) to 100% semantic CSS custom properties with zero hardcoded `#hex` utilities or redundant fallbacks while preserving all exported component and prop signatures.
+- Enhanced `templates/NodeGraph.tsx` with arrow-key node traversal (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`), `aria-pressed`, and focus-ring framing; updated `templates/WireframeCanvas.tsx` to read computed theme tokens (`--accent`, `--ink-rgb`) and emit `data-offscreen` pause state.
+- Upgraded `@keyframes skeletonPulse` in `tokens.css` to compositor-only `opacity` animation and made `.dashed-box`, `.dashed-border-*`, `.corner-brackets-*`, `.cta-rule`, `.hero-bg-layer`, and `.bento-mesh` fully dual-mode aware.
+- Upgraded all markdown specifications (`SKILL.md`, `DESIGN.md`, `MOTION.md`, `APP_PATTERNS.md`, `ASSETS.md`, `CHECKLIST.md`, `ACCESSIBILITY.md`, `DATA_VIZ.md`, `CONTENT.md`, `EVALS.md`, `README.md`) to Commercial v2.2.0 depth with strict brand safety and updated `metadata.author` to `uikits.tech`.
+
 ## [2.1.0] - 2026-12-03
 
 ### Improved

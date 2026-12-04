@@ -1,7 +1,7 @@
 {
   "id": "relay",
-  "name": "Relay \u2014 AI Chatbot & Support",
-  "version": "2.1.0",
+  "name": "Relay — AI Chatbot & Support",
+  "version": "2.2.0",
   "status": "stable",
   "category": "ai-chatbot",
   "license": "MIT",
@@ -11,15 +11,16 @@
     "react-dom",
     "@phosphor-icons/react"
   ],
+  "radius": "0.5rem",
   "iconLibrary": "@phosphor-icons/react",
   "metadata": {
-    "author": "uikits-md",
+    "author": "uikits.tech",
     "backbone": "uikit-backbone",
     "iconLibrary": "@phosphor-icons/react",
     "wcag": "2.2 AA",
     "preview": "/previews/relay-hero.webp"
   },
-  "tagline": "Sky-blue omnichannel AI chatbot and support inbox with DiceBear customer avatars, workflow pills, and 3-pane live chat.",
+  "tagline": "Sky-blue omnichannel AI chatbot and support inbox with illustrated customer avatars, workflow pills, and 3-pane live chat.",
   "supports": [
     "landing",
     "saas-app",
@@ -51,15 +52,22 @@
     "appContainer": "1440px"
   },
   "accessibility": {
-    "contrastTarget": "WCAG 2.2 AA",
-    "reducedMotion": "prefers-reduced-motion: reduce",
-    "keyboardNav": "Esc closes overlays, Cmd/Ctrl+K opens search"
+    "contrastTarget": "WCAG 2.2 AA (4.5:1 body, 3:1 large display)",
+    "reducedMotion": "prefers-reduced-motion: reduce disables directional message streams, pill pops, typing pulses, drawer slides, and reveal transforms",
+    "keyboardNav": "Esc closes overlays and nested modals, focus trap in mobile drawer, Cmd/Ctrl+K opens support command palette, focus-visible cobalt rings"
   },
   "motionProfile": [
-    "Message Stream & Pill Pop"
+    "message-stream-in",
+    "workflow-pill-pop",
+    "typing-dot-pulse",
+    "copilot-drawer-slide",
+    "source-card-lift"
   ],
   "recommendedFor": [
-    "Sky-blue omnichannel AI chatbot and support inbox with DiceBear customer avatars, workflow pills, and 3-pane live chat."
+    "Omnichannel AI customer support consoles & shared inboxes",
+    "AI copilot live-chat widgets & automated ticket triage workspaces",
+    "Help center knowledge-base grounding & confidence management portals",
+    "SLA monitoring, deflection telemetry, and customer operations SaaS"
   ],
   "keywords": [
     "relay",
@@ -68,7 +76,17 @@
     "support",
     "inbox",
     "live-chat",
-    "helpdesk"
+    "helpdesk",
+    "copilot",
+    "knowledge-base",
+    "omnichannel",
+    "customer-ops",
+    "sky-blue",
+    "sla",
+    "tickets",
+    "saas",
+    "dashboard",
+    "landing"
   ],
   "files": [
     "SKILL.md",
@@ -90,6 +108,7 @@
     "tokens/tailwind.css",
     "tokens/figma-variables.json",
     "lint.json",
+    "meta.json",
     "templates/ChatbotInboxShell.tsx",
     "templates/AiSupportCopilotThread.tsx",
     "templates/KnowledgeBaseSources.tsx",

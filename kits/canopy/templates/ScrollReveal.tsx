@@ -10,8 +10,8 @@ export interface ScrollRevealProps {
 }
 
 /**
- * Forest Technical blur-in scroll reveal with immediate viewport check, reduced-motion safety, and IntersectionObserver fallback.
- * Note: For horizontal overflow tracks (`overflow-x-auto`), wrap the outer track rather than off-screen cards.
+ * Forest Technical compositor-only scroll reveal with immediate viewport check, reduced-motion safety, and IntersectionObserver fallback.
+ * Note: For horizontal overflow tracks (`overflow-x-auto`), wrap the outer track rather than individual off-screen cards.
  */
 export function ScrollReveal({
   children,
@@ -35,8 +35,7 @@ export function ScrollReveal({
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 24) {
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
       setShown(true);
       return;
     }

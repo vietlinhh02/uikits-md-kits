@@ -1,39 +1,51 @@
 import type { ReactNode } from "react";
-import { Info, CheckCircle as CheckCircle2, WarningCircle as AlertCircle } from "@phosphor-icons/react";
+import {
+  Info,
+  CheckCircle as CheckCircle2,
+  WarningCircle as AlertCircle,
+} from "@phosphor-icons/react";
 
 type Variant = "info" | "verified" | "terracotta";
 
-const VARIANT_MAP: Record<Variant, { box: string; iconColor: string; Icon: typeof Info }> = {
+const VARIANT_MAP: Record<
+  Variant,
+  { box: string; iconColor: string; Icon: typeof Info }
+> = {
   info: {
-    box: "border-[#6a9bcc]/35 bg-[#6a9bcc]/10 text-[#23394f]",
-    iconColor: "text-[#6a9bcc]",
+    box: "border-[var(--cl-info-border)] bg-[var(--cl-info-surface)] text-[var(--cl-info-ink)]",
+    iconColor: "text-[var(--cl-info)]",
     Icon: Info,
   },
   verified: {
-    box: "border-[#788c5d]/35 bg-[#788c5d]/10 text-[#2f3b22]",
-    iconColor: "text-[#788c5d]",
+    box: "border-[var(--cl-verified-border)] bg-[var(--cl-verified-surface)] text-[var(--cl-verified-ink)]",
+    iconColor: "text-[var(--cl-verified)]",
     Icon: CheckCircle2,
   },
   terracotta: {
-    box: "border-[#d97757]/40 bg-[#d97757]/10 text-[#4f2618]",
-    iconColor: "text-[#d97757]",
+    box: "border-[var(--cl-terracotta-border)] bg-[var(--cl-terracotta-surface)] text-[var(--cl-terracotta-ink)]",
+    iconColor: "text-[var(--accent)]",
     Icon: AlertCircle,
   },
 };
+
+export interface EditorialCalloutProps {
+  variant?: Variant;
+  title: string;
+  children: ReactNode;
+}
 
 export function EditorialCallout({
   variant = "info",
   title,
   children,
-}: {
-  variant?: Variant;
-  title: string;
-  children: ReactNode;
-}) {
+}: EditorialCalloutProps) {
   const cfg = VARIANT_MAP[variant];
   const Icon = cfg.Icon;
   return (
-    <div className={`rounded-[12px] border p-3.5 text-xs ${cfg.box}`}>
+    <div
+      role="note"
+      className={`rounded-[12px] border p-3.5 text-xs ${cfg.box}`}
+    >
       <div className="flex items-center gap-2 font-medium">
         <Icon className={`h-4 w-4 shrink-0 ${cfg.iconColor}`} />
         <span>{title}</span>

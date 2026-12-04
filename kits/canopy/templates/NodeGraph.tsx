@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { MagnifyingGlassPlus as ZoomIn, MagnifyingGlassMinus as ZoomOut, ArrowCounterClockwise as RotateCcw } from "@phosphor-icons/react";
+import {
+  MagnifyingGlassPlus as ZoomIn,
+  MagnifyingGlassMinus as ZoomOut,
+  ArrowCounterClockwise as RotateCcw,
+} from "@phosphor-icons/react";
 
 export interface CodeGraphNode {
   id: string;
@@ -24,10 +28,10 @@ export interface NodeGraphProps {
 }
 
 const CLUSTER_COLORS: Record<CodeGraphNode["cluster"], string> = {
-  ast: "var(--chart-1, #118d4f)",
-  core: "var(--chart-2, #0284c7)",
-  ui: "var(--chart-3, #d97706)",
-  worker: "var(--chart-4, #475569)",
+  ast: "var(--chart-1)",
+  core: "var(--chart-2)",
+  ui: "var(--chart-3)",
+  worker: "var(--chart-4)",
 };
 
 /**
@@ -39,7 +43,7 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
 
   if (nodes.length === 0) {
     return (
-      <div className="dashed-box bg-[#f6fbf8] p-8 text-center font-mono text-xs text-[#062314]/65">
+      <div className="dashed-box bg-[var(--surface)] p-8 text-center font-mono text-xs text-[var(--muted-foreground)]">
         No graph nodes indexed. Run a repository scan to map module dependencies.
       </div>
     );
@@ -49,14 +53,14 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
   const activeNode = selectedId ? nodeMap.get(selectedId) : null;
 
   return (
-    <div className="corner-brackets-green border border-[#062314]/15 bg-white p-4">
+    <div className="corner-brackets-green border border-[var(--border)] bg-[var(--card)] p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.10em] text-[#062314]/65">
+          <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.10em] text-[var(--muted-foreground)]">
             {title}
           </h3>
           {activeNode && (
-            <p className="mt-0.5 font-mono text-xs text-[#062314]">
+            <p className="mt-0.5 font-mono text-xs text-[var(--foreground)]">
               Node: <strong>{activeNode.label}</strong> ({activeNode.cluster})
               {activeNode.metrics ? ` · ${activeNode.metrics}` : ""}
             </p>
@@ -68,30 +72,30 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
             type="button"
             aria-label="Zoom out graph"
             onClick={() => setZoom((z) => Math.max(0.7, Number((z - 0.15).toFixed(2))))}
-            className="dashed-box inline-flex h-7 w-7 items-center justify-center bg-[#fafbf9] text-[#062314] hover:border-[#118d4f] cursor-pointer"
+            className="dashed-box inline-flex h-7 w-7 items-center justify-center bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
-            <ZoomOut className="h-3.5 w-3.5" />
+            <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
             aria-label="Reset graph zoom"
             onClick={() => setZoom(1)}
-            className="dashed-box inline-flex h-7 w-7 items-center justify-center bg-[#fafbf9] text-[#062314] hover:border-[#118d4f] cursor-pointer"
+            className="dashed-box inline-flex h-7 w-7 items-center justify-center bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
             aria-label="Zoom in graph"
             onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))))}
-            className="dashed-box inline-flex h-7 w-7 items-center justify-center bg-[#fafbf9] text-[#062314] hover:border-[#118d4f] cursor-pointer"
+            className="dashed-box inline-flex h-7 w-7 items-center justify-center bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
-            <ZoomIn className="h-3.5 w-3.5" />
+            <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      <div className="dashed-box overflow-hidden bg-[#f6fbf8]">
+      <div className="dashed-box overflow-hidden bg-[var(--surface)]">
         <svg
           viewBox="0 0 640 260"
           role="img"
@@ -111,14 +115,14 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  stroke={active ? "#118d4f" : "rgba(6,35,20,0.22)"}
+                  stroke={active ? "var(--accent)" : "var(--border)"}
                   strokeWidth={active ? 2 : 1.25}
                   strokeDasharray={active ? undefined : "4 3"}
                 />
               );
             })}
 
-            {nodes.map((node) => {
+            {nodes.map((node, index) => {
               const isSelected = selectedId === node.id;
               const color = CLUSTER_COLORS[node.cluster];
               return (
@@ -126,6 +130,7 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
                   key={node.id}
                   tabIndex={0}
                   role="button"
+                  aria-pressed={isSelected}
                   aria-label={`${node.label}, cluster ${node.cluster}${node.metrics ? `, ${node.metrics}` : ""}`}
                   onClick={() => setSelectedId(node.id)}
                   onFocus={() => setSelectedId(node.id)}
@@ -133,17 +138,38 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
                       setSelectedId(node.id);
+                    } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                      e.preventDefault();
+                      const next = nodes[(index + 1) % nodes.length];
+                      if (next) setSelectedId(next.id);
+                    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                      e.preventDefault();
+                      const prev = nodes[(index - 1 + nodes.length) % nodes.length];
+                      if (prev) setSelectedId(prev.id);
                     }
                   }}
                   className="cursor-pointer focus:outline-none"
                 >
+                  {isSelected && (
+                    <rect
+                      x={node.x - 18}
+                      y={node.y - 18}
+                      width="36"
+                      height="36"
+                      rx="2"
+                      fill="none"
+                      stroke="var(--focus-ring)"
+                      strokeWidth="1.25"
+                      strokeDasharray="3 2"
+                    />
+                  )}
                   <rect
                     x={node.x - 14}
                     y={node.y - 14}
                     width="28"
                     height="28"
                     rx="2"
-                    fill="#ffffff"
+                    fill="var(--card)"
                     stroke={color}
                     strokeWidth={isSelected ? 2.5 : 1.5}
                   />
@@ -153,7 +179,7 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
                     y={node.y + 28}
                     textAnchor="middle"
                     fontSize="10.5"
-                    fill="#062314"
+                    fill="var(--foreground)"
                     className="font-mono"
                   >
                     {node.label}
@@ -165,7 +191,7 @@ export function NodeGraph({ title = "Code Dependency Graph", nodes, edges }: Nod
         </svg>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#062314]/70">
+      <div className="mt-3 flex flex-wrap items-center gap-4 font-mono text-[11px] text-[var(--muted-foreground)]">
         {(["ast", "core", "ui", "worker"] as const).map((cluster) => (
           <span key={cluster} className="inline-flex items-center gap-1.5">
             <span
