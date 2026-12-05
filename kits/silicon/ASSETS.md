@@ -42,7 +42,7 @@ Prepend this shared anchor to every generated hardware asset to maintain Silicon
 
 > **Shared Style Anchor**: `Ultra-crisp industrial hardware studio product photography on a deep matte carbon black (#0a0c0a) stage. Machined anodized dark charcoal aluminum and carbon-fiber geometry with razor-sharp chamfered edges and subtle luminous kinetic lime (#76b900) edge light channels. Zero text, zero watermarks, zero third-party logos, zero purple or cyan neon slop, crisp specular rim lighting, studio reflection on matte dark acrylic plinth.`
 
-### Template 1 — Flagship GPU Hero Plinth (`16:9` → `public/media/silicon-hero-gpu.webp`)
+### Template 1 — Flagship GPU Hero Plinth (`16:9` → `public/images/hero-gpu.webp`)
 ```text
 Three-quarter studio hero shot of an enterprise datacenter GPU accelerator card floating over a dark reflective matte obsidian plinth (#0a0c0a). Black anodized aluminum fin arrays, precision beveled carbon shroud, razor-thin #76b900 lime light channels tracing the upper and lower chamfers, clean PCIe bracket on left, dual power header on top right, dramatic studio rim light, zero logos or text.
 ```

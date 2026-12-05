@@ -5,7 +5,7 @@
 | UI Slot Type | Required Implementation (MUST) | Forbidden Fallback (BANNED) |
 | :--- | :--- | :--- |
 | **UI Controls & Navigation (`12px`–`24px`)** | `@phosphor-icons/react` exclusively (`weight="regular"` default; `weight="fill"` on play/pass/fail status glyphs; `weight="bold"` on compact chrome marks) tinted via semantic CSS tokens | ASCII arrows (`->`, `x`), unstyled emojis, or mixed third-party icon packs |
-| **Pipeline Stages & Query Schematics** | Crisp inline `<svg>` diagrams and hairline DOM tables styled with `var(--surface)`, `var(--border)`, `var(--accent)`, `var(--success)`, and `var(--cn-code-bg)` so Light & Dark switches remain razor-sharp | Blurry raster screenshots of SQL tables or light-only bitmaps that invert poorly in Dark mode |
+| **Pipeline Stages & Query Schematics** | DOM-first 3-column hairline node-card canvases (`<button>`/`<div>` nodes with `>= 12.5px` semibold titles, `>= 11px` mono telemetry, semantic LEDs) paired with gutter-only orthogonal `<svg>` connector lanes and hairline DOM tables styled with `var(--surface)`, `var(--border)`, `var(--accent)`, `var(--success)`, and `var(--cn-chrome)` so Light & Dark switches remain razor-sharp | Raw `<svg><rect><text>` node-graph boxes, connector lines crossing text, or blurry raster screenshots that invert poorly in Dark mode |
 | **Hero Showcases, Guides & Avatars** | Verified local `<img>` assets under `public/media/` (such as `/previews/console-hero.webp`) or `public/generated/console-*.webp` created with the 6 palette-locked prompts below | External stock placeholder URLs, blank gray rectangles, or unstyled empty wireframe boxes |
 | **SSO / Datasource / Connector Marks** | Clean geometric `<svg>` emblems or verified `@phosphor-icons/react` icons plated on `var(--cn-gutter)` / `var(--cn-chrome)` tiles | Single plain letters (`"N"`, `"P"`) or trademarked third-party vendor logos |
 
@@ -25,7 +25,7 @@
 
 ## 3. Procedural SVG & Canvas Guidelines
 
-1. **Hairline Architecture Diagrams**: Draw connector pipelines, stage dependencies, and database read-replica topologies in crisp inline `<svg>` (`rx="4"`, `strokeWidth="1.25"`) driven strictly by CSS variables (`var(--border)`, `var(--accent)`, `var(--success)`, `var(--foreground)`).
+1. **DOM-First Node-Card Topologies + Gutter-Only Orthogonal SVGs**: Build datasource pipelines, stage dependencies, and query-binding topologies from real interactive HTML/DOM `<button>`/`<div>` node cards (never `<svg><rect><text>` boxes) laid out in CSS Grid columns, restricting inline `<svg>` strictly to orthogonal `vectorEffect="non-scaling-stroke"` hairline connector paths inside dedicated column gutters so lines NEVER cross text.
 2. **Restrained Background Grid Rules**: Where a hero or docs header uses an architectural blueprint hairline grid, paint `1px` orthogonal rules in `var(--border)` at low opacity (`<= 0.45`)—never bright glowing grids or heavy blurred blobs.
 3. **Operational Sparklines**: Always consume `templates/Sparkline.tsx` mapped to `--chart-1`..`--chart-5` with `role="img"`, descriptive `aria-label`, and sibling `<table className="sr-only">`.
 

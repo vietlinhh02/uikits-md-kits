@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  ArrowRight,
   Check,
   Code,
   Database,
@@ -138,8 +139,9 @@ const CATEGORIES: Array<"All" | ConnectorCategory> = [
 
 /**
  * Orchestra multi-agent tool connector hub matrix.
- * Includes a live SVG edge-flow topology header (.oc-trace-edge), category filters,
- * search bar, and interactive bind/unbind controls with tabular latency metrics.
+ * Includes a DOM-first router-to-sandbox topology header with dedicated
+ * .oc-trace-edge hairline gutter, category filters, search bar, and
+ * interactive bind/unbind controls with tabular latency metrics.
  */
 export function ToolConnectorMatrix({
   connectors: initialConnectors = DEFAULT_CONNECTORS,
@@ -208,94 +210,88 @@ export function ToolConnectorMatrix({
           </p>
         </div>
 
-        <svg
-          viewBox="0 0 260 44"
-          role="img"
+        <div
+          role="group"
           aria-label={`Orchestrator router connected to ${boundCount} active tool endpoints`}
-          className="h-11 w-full max-w-[260px] shrink-0"
+          className="flex flex-wrap items-center gap-2 sm:flex-nowrap"
         >
-          <rect
-            x="2"
-            y="10"
-            width="76"
-            height="24"
-            rx="4"
-            fill="var(--muted)"
-            stroke="var(--oc-ice-border)"
-            strokeWidth="1"
-          />
-          <text
-            x="40"
-            y="25"
-            textAnchor="middle"
-            fill="var(--foreground)"
-            fontSize="10"
-            fontFamily="var(--font-mono)"
+          <div
+            className="flex items-center gap-2 rounded-[var(--radius)] border px-3 py-2"
+            style={{
+              backgroundColor: "var(--muted)",
+              borderColor: "var(--oc-ice-border)",
+            }}
           >
-            ROUTER
-          </text>
+            <span
+              className="relative inline-flex h-2 w-2 shrink-0 items-center justify-center"
+              aria-hidden="true"
+            >
+              <span
+                className="oc-node-ring absolute inset-0 rounded-full"
+                style={{ backgroundColor: "var(--highlight)" }}
+              />
+              <span
+                className="relative inline-block h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: "var(--highlight)" }}
+              />
+            </span>
+            <span className="oc-mono text-[11px] font-semibold tracking-[0.06em] text-[var(--foreground)]">
+              ROUTER
+            </span>
+          </div>
 
-          <line
-            x1="78"
-            y1="22"
-            x2="176"
-            y2="11"
-            stroke="var(--accent)"
-            strokeWidth="1.5"
-            className="oc-trace-edge"
-          />
-          <line
-            x1="78"
-            y1="22"
-            x2="176"
-            y2="33"
-            stroke="var(--highlight)"
-            strokeWidth="1.5"
-            className="oc-trace-edge"
-          />
+          <div className="flex items-center gap-1 px-1" aria-hidden="true">
+            <svg viewBox="0 0 40 8" className="h-2 w-10 shrink-0" focusable="false">
+              <line x1="0" y1="4" x2="40" y2="4" stroke="var(--input)" strokeWidth="1.4" />
+              <line
+                x1="0"
+                y1="4"
+                x2="40"
+                y2="4"
+                stroke={boundCount > 0 ? "var(--highlight)" : "var(--accent)"}
+                strokeWidth="2"
+                className="oc-trace-edge"
+              />
+            </svg>
+            <ArrowRight
+              className="h-3 w-3 shrink-0"
+              style={{
+                color: boundCount > 0 ? "var(--oc-emerald-ink)" : "var(--oc-ice-strong)",
+              }}
+              weight="bold"
+            />
+          </div>
 
-          <rect
-            x="176"
-            y="2"
-            width="82"
-            height="18"
-            rx="4"
-            fill="var(--surface)"
-            stroke="var(--border)"
-            strokeWidth="1"
-          />
-          <text
-            x="217"
-            y="14"
-            textAnchor="middle"
-            fill="var(--muted-foreground)"
-            fontSize="9"
-            fontFamily="var(--font-mono)"
-          >
-            {boundCount} BOUND
-          </text>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div
+              className="oc-mono inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 py-1.5 text-[11px] font-medium tabular-nums"
+              style={{
+                backgroundColor: "var(--surface)",
+                borderColor: "var(--border)",
+                color: "var(--foreground)",
+              }}
+            >
+              <span
+                className="inline-block h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: "var(--accent)" }}
+                aria-hidden="true"
+              />
+              <span>{boundCount} BOUND</span>
+            </div>
 
-          <rect
-            x="176"
-            y="24"
-            width="82"
-            height="18"
-            rx="4"
-            fill="var(--surface)"
-            stroke="var(--oc-emerald-border)"
-            strokeWidth="1"
-          />
-          <text
-            x="217"
-            y="36"
-            textAnchor="middle"
-            fill="var(--oc-emerald-ink)"
-            fontSize="9"
-            fontFamily="var(--font-mono)"
-          >
-            SANDBOX OK
-          </text>
-        </svg>
+            <div
+              className="oc-mono inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 py-1.5 text-[11px] font-medium"
+              style={{
+                backgroundColor: "var(--oc-emerald-wash)",
+                borderColor: "var(--oc-emerald-border)",
+                color: "var(--oc-emerald-ink)",
+              }}
+            >
+              <ShieldCheck className="h-3 w-3 shrink-0" weight="fill" aria-hidden="true" />
+              <span>SANDBOX OK</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">

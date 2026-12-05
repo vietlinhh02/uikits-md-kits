@@ -10,7 +10,7 @@ Every marketing page, documentation portal, and AI workspace built with `uikit-a
 - Constrain long-form prose and chat responses to `62ch`–`68ch` (`line-height: 1.65`) to reduce eye strain.
 - Verified Light Mode contrast: `--foreground` (`#141413`) on `--background` (`#faf9f5`) = **17.6:1 (AAA)**; `--muted-foreground` (`#5e5d59`) on `--background` = **6.2:1 (AA)**.
 - Verified Dark Mode contrast: `--foreground` (`#f5f3ec`) on `--background` (`#1a1917`) = **16.2:1 (AAA)**; `--muted-foreground` (`#a8a49b`) on `--background` = **7.2:1 (AAA)**; `--accent-foreground` (`#1a1917`) on `--accent` (`#e08868`) = **7.1:1 (AAA)**.
-- Callouts (`EditorialCallout.tsx`) use dedicated high-contrast ink tokens (`--cl-info-ink`, `--cl-verified-ink`, `--cl-terracotta-ink`) paired with translucent surfaces in both themes.
+- Callouts (`EditorialCallout.tsx`) use dedicated high-contrast ink tokens (`--al-info-ink`, `--al-verified-ink`, `--al-terracotta-ink`) paired with translucent surfaces in both themes.
 
 ## 3. Keyboard Navigation, Dialogs & Focus Restoration
 - **`CommandPalette` (`Cmd/Ctrl+K`)**: Implements `role="dialog"`, `aria-modal="true"`, combobox (`aria-controls`, `aria-activedescendant`), `role="listbox"` / `role="option"` / `aria-selected`, `ArrowUp`/`ArrowDown`/`Enter` navigation, `Escape` close, and focus restoration to the invoking element.

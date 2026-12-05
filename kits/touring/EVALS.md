@@ -5,7 +5,7 @@ Automated and visual assertions required before releasing any Touring surface:
 1. **Sharp `2px` Machined Geometry**:
    - All buttons, cards, selects, and drawers use `2px` (`0.125rem`) corners (`maxCornerRadiusRem: 0.25`), and `uikits-md check touring` exits with `0` errors.
 2. **Studio Motorsport Photography Centerpiece (`CLS === 0`)**:
-   - Hero embeds verified `/media/touring-hero-motorsport.webp` (`fetchPriority="high"`, `object-fit: cover`, locked `16:9` aspect ratio, calibrated scrim). Zero cartoon car SVGs.
+   - Hero embeds verified `/images/hero-motorsport.webp` (`fetchPriority="high"`, `object-fit: cover`, locked `16:9` aspect ratio, calibrated scrim). Zero cartoon car SVGs.
 3. **Collision-Free SVG Tachometer Telemetry**:
    - Interactive drive-mode tabs (`Road` / `Sport` / `Track`) sweep the tachometer gauge and update HP, Torque Nm, and 0–100 readouts cleanly with zero overlapping text.
 4. **Live Atelier Weight, Downforce & Price Calculator**:

@@ -42,7 +42,7 @@
 | `Escape` (Nested) | `<CommandPalette />` | First press clears non-empty filter query (`stopPropagation()`); second press closes dialog and restores focus to previous active element |
 | `Escape` (Drawer) | `<OrmStudioShell />` | Closes mobile slide-over studio sidebar (`role="dialog"`) and restores focus to the menu toggle button |
 | `Cmd+Enter` / `Ctrl+Enter` | `<TypedQueryEditor />` | Executes the active TypeScript ORM query inside the focused `<textarea>` without clicking |
-| `Space` / `Enter` | `<SchemaRelationDiagram />` | Selects model card (`aria-pressed="true"`), highlights linked teal/indigo foreign-key curves, and updates active `schema.pmdb` footer |
+| `Space` / `Enter` | `<SchemaRelationDiagram />` | Selects a typed foreign-key relation chip or DOM model card (`aria-pressed="true"`), highlights source/target models and exact `PK`/`FK` field rows, and updates active `schema.pmdb` footer |
 
 ---
 

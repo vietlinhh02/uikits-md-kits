@@ -28,7 +28,7 @@ Follow this strict lookup hierarchy before introducing any visual asset:
    - Use `templates/BentoFlowCard.tsx` for live DOM payment routing diagrams and `templates/Sparkline.tsx` for revenue trendlines so numeric figures stay crisp and interactive (`tabular-nums`).
 4. **Duotone Case-Study Cards & Light-on-Dark Contrast Treatment**:
    - Over editorial photography inside case-study cards, layer a deep-navy gradient scrim (`linear-gradient(180deg, rgba(6, 27, 49, 0.08) 0%, rgba(6, 27, 49, 0.78) 100%)`) so foreground white copy clears `>= 7:1` contrast.
-   - Monochrome dark marks placed on `var(--st-dark)` (`#0a2540`) surfaces must apply `brightness-0 invert`.
+   - Monochrome dark marks placed on `var(--ld-dark)` (`#0a2540`) surfaces must apply `brightness-0 invert`.
 5. **Bespoke Raster Asset Generation (`image-generator`)**:
    Whenever a page requires editorial photography, empty-state artwork, avatars, or social previews not present in `public/media/`, invoke your image-generation tool using the **6 Brand-Locked Prompt Templates** below, save to `public/generated/ledger-<slug>.webp`, and verify `img.complete === true && img.naturalWidth > 0`.
 

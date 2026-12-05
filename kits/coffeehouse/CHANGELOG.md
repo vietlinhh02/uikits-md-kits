@@ -14,5 +14,5 @@
   - `ScrollReveal.tsx`
   - `Sparkline.tsx`
 - 5 registered café motion primitives (`star-meter-fill`, `menu-card-rise`, `pill-toggle-spring`, `bag-badge-pop`, `warm-fade-in`) with offscreen pausing, `prefers-reduced-motion`, and No-JS visibility guarantees.
-- Hero Card & Visual Craft photography specification enforcing real studio `.webp` imagery (`/media/coffeehouse-hero-pour.webp`) with zero cartoon SVGs.
+- Hero Card & Visual Craft photography specification enforcing real studio `.webp` imagery (`/images/hero-pour.webp`) with zero cartoon SVGs.
 - WCAG 2.2 AA contrast audit, `lint.json` anti-vibecode rules, 11 screen blueprints (`APP_PATTERNS.md`), and agent evaluation gates (`EVALS.md`).

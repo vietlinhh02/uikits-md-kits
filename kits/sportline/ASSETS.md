@@ -15,7 +15,7 @@ Import all icons exclusively from `@phosphor-icons/react` (verified named export
 
 ## 2. STRICT Anti-Cartoon-SVG Mandate & Verified Studio Media
 
-1. **MANDATORY STUDIO FOOTWEAR PHOTOGRAPHY**: `apps/web/public/media/sportline-hero-runner.webp` (`/media/sportline-hero-runner.webp`) is a verified studio photograph of a sculpted white carbon-plated running shoe suspended over a brutalist concrete plinth. Every Sportline hero MUST embed it via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked `aspect-ratio` for `CLS === 0`, calibrated dark gradient scrim for overlaid typography, descriptive `alt`).
+1. **MANDATORY STUDIO FOOTWEAR PHOTOGRAPHY**: `public/images/hero-runner.webp` (`/images/hero-runner.webp`) is a verified studio photograph of a sculpted white carbon-plated running shoe suspended over a brutalist concrete plinth. Every Sportline hero MUST embed it via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked `aspect-ratio` for `CLS === 0`, calibrated dark gradient scrim for overlaid typography, descriptive `alt`).
 2. **NEVER draw footwear, garments, or athletes with primitive `<svg>` polygons**: Flat clipart sneakers or torso outlines are strictly banned.
 3. **External Stock Placeholders Forbidden**: Never embed external stock placeholder domains or bare placeholder boxes.
 

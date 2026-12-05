@@ -15,7 +15,7 @@ Use `@phosphor-icons/react` exclusively across all UI chrome, configurator tiers
 **ZERO primitive clipart SVGs for physical hardware subjects.**
 Never draw desktop towers, reference displays, laptops, keyboards, aluminum stands, mixed-reality headsets, rooms, or desks using flat `<svg>` rectangles, isometric polygons, or outline sketches.
 
-- Every flagship hardware hero and product showcase MUST render verified local `.webp` studio photography or 3D industrial renders (such as `/media/workstation-hero-rig.webp`).
+- Every flagship hardware hero and product showcase MUST render verified local `.webp` studio photography or 3D industrial renders (such as `/images/hero-rig.webp`).
 - Mandatory `<img>` performance & layout stability contract:
   - Hero LCP image: `fetchPriority="high"`, explicit container `aspect-ratio` (`CLS === 0`), `object-fit: cover`.
   - Below-fold product images: `loading="lazy"`, explicit `aspect-ratio`, descriptive `alt` text.

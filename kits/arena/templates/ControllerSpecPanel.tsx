@@ -65,7 +65,7 @@ const DEFAULT_PRESETS: readonly ControllerPreset[] = [
  */
 export function ControllerSpecPanel({
   presets = DEFAULT_PRESETS,
-  heroMediaSrc = "/media/arena-hero-esports.webp",
+  heroMediaSrc = "/images/hero-esports.webp",
   heroMediaAlt = "Carbon-weave wireless tactile console controller floating above an illuminated hexagonal esports plinth",
 }: ControllerSpecPanelProps) {
   const [activeId, setActiveId] = useState<string>(presets[0]?.id ?? "esports-120");

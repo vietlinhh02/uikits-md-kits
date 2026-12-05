@@ -32,3 +32,18 @@ Run these 6 automated and visual evaluation assertions against every application
 ## Eval 6 — Zero-Overlap Drawer Header & Reduced Motion Safety
 - **Check**: Render standalone preview inside `390px` (mobile), `720px`–`1080px` (50% preview drawer), and `1440px` (desktop), and toggle `prefers-reduced-motion: reduce`.
 - **Pass Criteria**: Zero overlapping or clipped header buttons; zero horizontal page overflow (`scrollWidth <= clientWidth`); animations halt cleanly under reduced motion and pause when offscreen (`[data-offscreen="true"]`).
+
+---
+
+## 100-Point Grading Rubric (Telecom — Global Carrier)
+
+Ship only at **>= 90 / 100** with **0** P0 disqualifiers (contrast failure, broken media, undefined CSS variables, third-party brand leak, or CLI/TypeScript error).
+
+| Dimension | Max Score | Passing Criteria |
+| :--- | :---: | :--- |
+| **Tokens** | **25** | Exact Light (`#ffffff` / `#f4f4f6` / `#121216` / `#d9001b`) & Dark (`#0d0d10` / `#18181d` / `#f6f6f8` / `#f43f5e`) semantic parity; full Backbone Bridge Tokens (`--surface-muted`, `--border-strong`, `--success`, `--warning`, `--focus-ring`, `--disabled-opacity`, `--chart-1..5`, `--chart-grid`, `--chart-axis`); zero undefined `var(--*)` references; exact `0px` (`sharp`) geometry. |
+| **Accessibility** | **25** | `0` `@axe-core/playwright` WCAG 2.2 AA violations across Light & Dark modes; verified `>= 4.5:1` body contrast; keyboard skip link (`#main-content`); visible `2px` `--focus-ring` outlines; nested `Escape` dismissal & focus restoration on overlays; `@media (forced-colors: active)` support. |
+| **Motion** | **15** | Compositor-only animations matching registered profiles (`chapter-band-slide`, `signal-bar-calibrate`, `cta-invert-snap`, `accordion-crisp-open`, `metric-tick-in`); `ScrollReveal` (`.tc-reveal`) leaves `0` stuck `opacity: 0` elements after scrolling; `[data-offscreen="true"]` pauses repeating ambient keyframes; `@media (prefers-reduced-motion: reduce)` and `@media (scripting: none)` verified. |
+| **Hygiene** | **20** | `npx uikits-md check telecom --dir .` exits `0`; `tsc --noEmit` exits `0`; `100%` `@phosphor-icons/react` icons (zero `lucide-react`); zero banned classes (`rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`); zero hardcoded `#hex` UI overrides; zero third-party trademarks, preview links, or external placeholder URLs. |
+| **Craft** | **15** | Authentic **Telecom — Global Carrier** visual hierarchy (`Barlow Condensed` display, `Inter` UI, `JetBrains Mono` `tabular-nums`); zero horizontal overflow at `390px`, `768px`, and `1440px`; DOM-first dense tables/metric rails or verified local `.webp` photography (`naturalWidth > 0`, `CLS === 0`) with zero clipart SVGs. |
+| **Total** | **100** | **Minimum Passing Score: 90 / 100** |

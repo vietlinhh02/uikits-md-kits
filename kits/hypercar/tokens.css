@@ -77,6 +77,13 @@
   --chart-5: #f87171;
   --chart-grid: rgba(246, 245, 240, 0.10);
   --chart-axis: #a5a299;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #141418;
+  --border-strong: rgba(246, 245, 240, 0.24);
+  --success: #34d399;
+  --focus-ring: #d4af37;
+  --disabled-opacity: 0.45;
 }
 
 [data-theme="light"],
@@ -142,6 +149,13 @@
   --chart-5: #b91c1c;
   --chart-grid: rgba(9, 9, 11, 0.10);
   --chart-axis: #55534d;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #efede6;
+  --border-strong: rgba(9, 9, 11, 0.28);
+  --success: #047857;
+  --focus-ring: #7c6112;
+  --disabled-opacity: 0.45;
 }
 
 /* Monolith Architectural Surfaces */

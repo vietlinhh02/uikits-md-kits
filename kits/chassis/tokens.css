@@ -114,6 +114,10 @@
   --chart-5: #d92d20;
   --chart-grid: rgba(0, 0, 0, 0.08);
   --chart-axis: #555552;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #dcdcd9;
+  --border-strong: rgba(0, 0, 0, 0.22);
 }
 
 .dark,
@@ -195,6 +199,11 @@
   --chart-5: #f87171;
   --chart-grid: rgba(241, 242, 242, 0.1);
   --chart-axis: #a1a19c;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #242422;
+  --border-strong: rgba(241, 242, 242, 0.22);
+  --disabled-opacity: 0.45;
 }
 
 /* Structural Chassis Utility Primitives */

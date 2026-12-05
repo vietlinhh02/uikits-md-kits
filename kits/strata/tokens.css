@@ -110,6 +110,11 @@
   --chart-5: #dc2626;
   --chart-grid: rgba(23, 23, 23, 0.08);
   --chart-axis: #525252;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f4f5f4;
+  --border-strong: rgba(23, 23, 23, 0.16);
+  --success: #168053;
 }
 
 [data-theme="dark"],
@@ -187,6 +192,12 @@
   --chart-5: #f87171;
   --chart-grid: rgba(255, 255, 255, 0.10);
   --chart-axis: #a1a1aa;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #1c1c1c;
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --success: #3ecf8e;
+  --disabled-opacity: 0.45;
 }
 
 /* Studio Structural Surfaces */

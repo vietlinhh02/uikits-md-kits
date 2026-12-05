@@ -57,7 +57,7 @@ Every screen in the Register design system connects around one continuous mercha
 ## 6. Developer & Merchant Docs (`Docs`)
 
 - **Quickstart & CLI Install**: Copyable CLI (`npx uikits-md@latest add register`) and registry commands with live `Copied` / clipboard-failure fallback messages.
-- **Token & Template Reference**: Summarizes `tokens.css`, `tokens/tokens.json`, `tokens/tailwind.css`, `tokens/figma-variables.json`, and all 7 templates, plus direct links back to the full skill pack install and file explorer views (`target="_top"`).
+- **Token & Template Reference**: Summarizes `tokens.css`, `tokens/tokens.json`, `tokens/tailwind.css`, `tokens/figma-variables.json`, and all 7 templates, plus and standard internal documentation links (`/docs/tokens`, `/docs/components`).
 
 ---
 

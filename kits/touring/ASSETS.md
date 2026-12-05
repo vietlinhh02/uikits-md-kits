@@ -18,7 +18,7 @@ All motorsport controls, chassis configurators, and circuit lap sheets MUST use 
 
 **NEVER draw sports cars, wheels, brake calipers, interiors, or tracks using primitive clipart `<svg>` polygons.** Physical automotive subjects MUST embed verified local `.webp` studio renders or motorsport photography (`fetchPriority="high"` on Hero LCP, `object-fit: cover`, locked `16:9` aspect ratio so `CLS === 0`, contrast-safe dark scrims, zero watermarks).
 
-- **Verified Local Hero Asset**: `/media/touring-hero-motorsport.webp` — satin dark-graphite widebody GT coupe with forged multi-spoke wheels, cobalt brake calipers, and carbon-fiber aero splitter on a dark studio plinth.
+- **Verified Local Hero Asset**: `/images/hero-motorsport.webp` — satin dark-graphite widebody GT coupe with forged multi-spoke wheels, cobalt brake calipers, and carbon-fiber aero splitter on a dark studio plinth.
 
 ---
 

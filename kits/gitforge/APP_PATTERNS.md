@@ -11,7 +11,11 @@
   - Mono eyebrow (`CODE HOSTING · DEVSECOPS`) with crisp emerald status dot (`bg-[var(--highlight)]`).
   - Calm weight-500 `Inter` `<h1>` (`clamp(36px, 4.8vw, 56px)`, `-0.025em` tracking) paired with a 1-line engineering value proposition in `var(--muted-foreground)`.
   - One primary engineering-blue CTA (`.gf-btn-primary`, `Start free workspace`) paired with one secondary hairline CTA (`.gf-btn-secondary`, `Inspect live diff`).
-  - Below the copy, mount an interactive `.gf-graph-paper` showcase tray hosting a live `<PullRequestDiffCard />` and `<PipelineChecksPanel />`—never a static screenshot box.
+  - Opposite the hero copy (right column on desktop, full width on narrow/drawer viewports), mount a **DOM-first Branch & Merge-Gate Pipeline Card** (NEVER a dashed `<svg>` branch-dot rail or `<svg><rect><text>` diagram):
+    - Crisp commit/ref header strip (`main ← feat/zero-downtime-migrations` · `3c8b10d` · `SLSA-L3 Signed` · `1 gate blocking`).
+    - Interactive horizontal HTML `<button>` pipeline gate cards (`01 SAST · 18s · Pass`, `02 Race Suite · 1m 14s · Pass`, `03 Dry-Run · 29s · Lock err`, `04 Merge Gate · Blocked`) with `>= 11px` mono IDs/durations, `>= 12.5px` semibold titles, semantic status LEDs, proportional duration micro-bars, upstream/downstream relation highlighting, and directional connectors placed strictly in dedicated CSS flex/grid gutters.
+    - Flush hairline runner-log / check detail bar directly inside the card showing command, exit status, and quick navigation links (`Inspect pipelines`, `Review PR #418`).
+  - Below the hero split, mount an interactive `.gf-graph-paper` showcase tray hosting a live `<PullRequestDiffCard />` and `<PipelineChecksPanel />`—never a static screenshot box.
 - **Pure-Black Enterprise Contrast Band**: Flip a full-bleed security & runner scale section onto `bg-[var(--gf-void)] text-[var(--gf-void-ink)]` with `border-y border-[var(--gf-void-border)]`, featuring 3 tabular engineering stats (`99.99%` runner availability, `18s` median SAST scan, `0` unverified artifacts) and an emerald `.gf-btn-merge` CTA.
 - **Velocity Strip**: 4-up hairline grid of `<VelocityMetricCard />` + `<Sparkline />` tiles wrapped in `<ScrollReveal />`.
 
@@ -52,9 +56,9 @@ Combine `templates/PullRequestDiffCard.tsx` and `templates/PipelineChecksPanel.t
   - Sticky `#f6f8fa` / `#161b22` file header with file path (`migrations/0042_ledger_lock.sql`), `+14 / -4` badge, `Unified` / `Split` toggle, collapsible chevron, and `Copy path` trigger (`aria-live="polite"`).
   - Line-numbered hunks with `--gf-diff-hunk-bg`, `--gf-diff-add-bg` + `--gf-diff-add-bar`, and `--gf-diff-del-bg` + `--gf-diff-del-bar`. Clicking any gutter `+` button opens an inline `.gf-panel-fade` review comment composer.
 - **Merge Gate & Checks (`PipelineChecksPanel.tsx`)**:
-  - Aggregate status header (`6 of 6 checks passed` or `1 check failed — merge blocked`) with animated `.gf-merge-bar`.
-  - Filterable job list (`SAST Policy`, `Unit & Race Suite`, `SBOM Attestation`, `OCI Image Scan`, `Migration Dry-Run`) with expandable console logs and `Re-run failed` action.
-  - Footer merge control (`.gf-btn-merge`, `Squash and merge`) disabled with clear reason text until required branch checks pass.
+  - Crisp commit/ref header strip (`main ← feat/zero-downtime-migrations` · `3c8b10d` · `SLSA-L3 Signed` · blocking gate status) with animated `.gf-merge-bar` and live `Re-run failed` / `Squash and merge` controls.
+  - Interactive horizontal **DOM-first pipeline gate cards** (`01 SAST`, `02 Race Suite`, `03 Dry-Run`, `04 Merge Gate`) rendered as real HTML `<button>` cards with proportional duration bars, dedicated connector gutters (never tiny SVG branch dots), upstream/downstream relation highlighting, and a flush hairline runner-log inspection bar directly below the rail.
+  - Filterable job list (`SAST Policy`, `Unit & Race Suite`, `Migration Dry-Run`, `SBOM Attestation`, `OCI Image Scan`) synced to gate selection with expandable console logs and protected-branch merge gating.
 
 ---
 

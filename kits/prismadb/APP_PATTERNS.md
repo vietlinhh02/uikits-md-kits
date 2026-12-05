@@ -40,7 +40,7 @@
 
 ## 4. Schema Graph & Query Detail Views (`/models/[id]` & `/queries/[id]`)
 
-- **Entity-Relation Canvas (`templates/SchemaRelationDiagram.tsx`)**: Filter models by relation cardinality (`All`, `1:N`, `1:1`, `Indexed`), click any model card to illuminate upstream/downstream teal and indigo SVG relation curves (`.pm-edge-trace`), inspect column attributes (`@id`, `@unique`, `FK`, `index`), and copy the active `schema.pmdb` declaration with polite screen-reader feedback.
+- **Entity-Relation Canvas (`templates/SchemaRelationDiagram.tsx`)**: Render a DOM-first **Active Relation Graph Bar** directly above the linked DOM model cards—never a duplicate `<svg><rect><text>` pill strip or curves crossing labels. Display clickable typed foreign-key relation chips (`Source [1:N] → Target · fkField`) with cardinality badges and live join/referential-action telemetry (`Source.id → Target.fkField · ON DELETE ...`). Clicking any relation chip OR model card highlights both source (`PK SOURCE`) and target (`FK TARGET`)—or selected (`SELECTED`) and upstream/downstream (`UPSTREAM` / `DOWNSTREAM`)—DOM model cards AND illuminates the exact primary-key (emerald `PK` badge) and foreign-key (indigo `FK → Model` directional badge) field rows inside those cards. Each DOM model card includes a semantic status LED, inline `>= 11px` tabular-nums latency & micro-bar telemetry, cardinality filter pills (`All`, `1:N`, `1:1`, `Indexed` or `Audit`), and one-click `schema.pmdb` declaration copy with `aria-live="polite"` feedback.
 - **Type-Safe Query Studio (`templates/TypedQueryEditor.tsx`)**: Switch presets (`findMany`, `aggregate`, `$transaction`), edit TypeScript inside the `#0c1017` code well, trigger execution via `Cmd/Ctrl+Enter` or `Run Query`, and inspect `.pm-step-fade` results across `Typed Output`, `Generated SQL`, and `Explain Plan` tabs.
 
 ---
@@ -52,7 +52,7 @@
   - Updating **Project Name** or **Default Branch (`main` / `preview/billing-v3`)** immediately updates `<OrmStudioShell />`'s top breadcrumb and branch toggle.
   - Changing **Read-Only Production Guard** updates the `Type-Checked` / `Read-Only` badge and mutation lock inside `<TypedQueryEditor />`.
   - Updating **Pool Connection Cap (`50` / `100` / `250`)** updates the connection pool ratio readout in the studio header and telemetry cards.
-  - Switching **Theme Polarity (`Light` / `Dark`)** updates `data-theme` cleanly across every card, drafting grain, SVG relation curve, code well, and sparkline.
+  - Switching **Theme Polarity (`Light` / `Dark`)** updates `data-theme` cleanly across every card, drafting grain, active relation graph bar, PK/FK field highlights, code well, and sparkline.
 - **Danger Zone**: `rounded-[var(--radius)] border p-4` styled with `var(--pm-crimson-wash)` and `var(--pm-crimson-border)`, requiring exact project slug entry before enabling the destructive pill (`bg-[var(--destructive)] text-[var(--destructive-foreground)] rounded-full`).
 
 ---

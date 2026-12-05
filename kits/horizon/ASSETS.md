@@ -4,7 +4,7 @@
 
 | UI Slot Type | Required Output (MUST) | Forbidden Fallback (BANNED) |
 | :--- | :--- | :--- |
-| **Hero Aircraft / Gimbal / Lens Showcase** | Verified local `.webp` studio photograph or 3D render from `public/media/` (e.g., `/media/horizon-hero-drone.webp`) with `fetchPriority="high"`, locked `aspect-ratio`, `object-fit: cover`, and descriptive `alt` | Flat `<svg>` drone/camera clipart polygons, empty gray rectangles, external stock placeholder URLs, CSS gradient boxes pretending to be photos |
+| **Hero Aircraft / Gimbal / Lens Showcase** | Verified local `.webp` studio photograph or 3D render from `public/images/` (e.g., `/images/hero-drone.webp`) with `fetchPriority="high"`, locked `aspect-ratio`, `object-fit: cover`, and descriptive `alt` | Flat `<svg>` drone/camera clipart polygons, empty gray rectangles, external stock placeholder URLs, CSS gradient boxes pretending to be photos |
 | **UI Controls (`14px`–`24px`)** | `@phosphor-icons/react` (`weight="regular"` default, `weight="bold"` for `14px` indicators) using semantic CSS variables | Raw ASCII arrows (`->`), emojis, or mixed icon packs |
 | **Telemetry Sparklines & Reticle Marks** | Precision `<svg>` charts (`templates/Sparkline.tsx`) and geometric Horizon optical reticles with opaque label pills and `tabular-nums` | Unlabeled decorative lines, overlapping SVG text, or fake spinner circles |
 
@@ -12,7 +12,7 @@
 
 ## 2. Hero Card, Studio Media & Precision SVG Craft Standard
 
-1. **Zero Cartoon / Clipart SVGs for Real-World Subjects**: Never draw drones, propellers, cinema cameras, optical lenses, gimbals, batteries, tripods, or mountain landscapes using flat `<svg>` `<polygon>`/`<rect>` clipart. Physical hardware subjects MUST embed verified local `.webp` studio renders (`/media/horizon-hero-drone.webp`) with locked aspect ratio (`CLS === 0`), `fetchPriority="high"` on LCP hero media, calibrated obsidian contrast scrims (`--hz-scrim`), and zero baked-in gibberish text or watermarks.
+1. **Zero Cartoon / Clipart SVGs for Real-World Subjects**: Never draw drones, propellers, cinema cameras, optical lenses, gimbals, batteries, tripods, or mountain landscapes using flat `<svg>` `<polygon>`/`<rect>` clipart. Physical hardware subjects MUST embed verified local `.webp` studio renders (`/images/hero-drone.webp`) with locked aspect ratio (`CLS === 0`), `fetchPriority="high"` on LCP hero media, calibrated obsidian contrast scrims (`--hz-scrim`), and zero baked-in gibberish text or watermarks.
 2. **Precision Technical SVG & Telemetry Discipline**: Restrict inline `<svg>` strictly to geometric brand monograms, horizon-level attitude bars, and tabular `<Sparkline />` telemetry plots—always applying:
    - **Specular Framing**: Subtle hairline border (`1px solid var(--border)` in light mode, `inset 0 1px 0 rgba(255,255,255,0.14)` on dark telemetry modules).
    - **Zero Text Collisions**: Every SVG annotation sits inside an opaque rounded pill (`rx="4"`) with generous coordinate clearance so labels never touch trendlines or neighboring text.
@@ -22,7 +22,7 @@
 
 ## 3. Verified Local Media Registry
 
-- `/media/horizon-hero-drone.webp` — Wide `16:9` alpine-mist studio render of the `Kestrel 4 Cine` matte-carbon quad-arm aerial cinema platform with suspended 3-axis cinema gimbal camera. Centered horizontally against cool mist so bottom-anchored obsidian scrims frame headline copy and telemetry cleanly while keeping the airframe unobstructed.
+- `/images/hero-drone.webp` — Wide `16:9` alpine-mist studio render of the `Kestrel 4 Cine` matte-carbon quad-arm aerial cinema platform with suspended 3-axis cinema gimbal camera. Centered horizontally against cool mist so bottom-anchored obsidian scrims frame headline copy and telemetry cleanly while keeping the airframe unobstructed.
 
 ---
 
@@ -32,7 +32,7 @@ Constrained to Horizon's visual palette: pure white (`#ffffff`), cool studio pli
 
 > **Shared Style Anchor**: `Ultra-crisp industrial product photography for precision aerial optics and cinema robotics. Palette strictly constrained to pure gallery white (#ffffff), cool studio mist (#f5f6f8), anodized matte carbon (#14171c), brushed titanium grey, and subtle optical engineering-blue (#0066cc) lens anti-reflective coating glint. Razor-sharp focus, soft diffused overhead studio lighting, generous clean negative space, zero text, zero logos, zero watermarks.`
 
-### Template 1 — Flagship Aerial Drone Hero (`16:9` -> `public/media/horizon-hero-drone.webp`)
+### Template 1 — Flagship Aerial Drone Hero (`16:9` -> `public/images/hero-drone.webp`)
 ```text
 Precision matte carbon-fiber quad-arm cinema drone with coaxial dual-blade rotors and a suspended 3-axis black anodized full-frame gimbal camera hovering level in cool alpine valley mist, soft overcast studio rim lighting, clean centered negative space, photorealistic industrial hardware photography, zero text or logos.
 ```
@@ -74,5 +74,5 @@ Wide minimalist hardware exhibition composition showing a matte carbon aerial ci
 
 ## 6. Image Performance & Core Web Vitals
 
-- **Hero LCP Image (`/media/horizon-hero-drone.webp`)**: Always set `fetchPriority="high"`, explicit container `aspect-ratio` (`16 / 8.5` desktop, `4 / 3` compact), and `decoding="sync"` to protect LCP and guarantee `CLS === 0`.
+- **Hero LCP Image (`/images/hero-drone.webp`)**: Always set `fetchPriority="high"`, explicit container `aspect-ratio` (`16 / 8.5` desktop, `4 / 3` compact), and `decoding="sync"` to protect LCP and guarantee `CLS === 0`.
 - **Below-the-Fold Plinth Tiles**: Set `loading="lazy"` and `decoding="async"` inside fixed aspect-ratio frames.

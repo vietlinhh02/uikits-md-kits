@@ -38,7 +38,7 @@ Every blueprint builds on warm neutral `#f8f7f5`, pure `#ffffff` application fra
 
 ## 6. Documentation & Integration Guide (`Docs`)
 - **Quickstart Commands**: Copyable CLI (`npx uikits-md@latest add erpgrid --platform all --out .`), registry add, and compliance check commands with real clipboard success AND explicit fallback error notice when clipboard access is blocked.
-- **27-File Manifest**: Grid inventory of included specs, tokens, and templates with direct links to `/kits/erpgrid#install-pack` and `/kits/erpgrid#skill-files` (`target="_top"`).
+- **27-File Manifest**: Grid inventory of included specs, tokens, and templates with standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing — Enterprise Suite Licensing (`Pricing`)
 - **3 Frame Tiers**: `Core Financials`, `Global Suite` (featured flat-cobalt top band), and `Sovereign Cloud`.
@@ -56,4 +56,4 @@ Every blueprint builds on warm neutral `#f8f7f5`, pure `#ffffff` application fra
 - **Error / Retry**: Sparse `#c73828` crimson left-border alert bar with `Retry sync` action.
 
 ## 11. Application-Frame Footer
-- **Consistent Anchor**: Warm-neutral `#f1efec` (dark `#0c0c0b`) footer band with `Erpgrid Cloud` version tag, 6-screen jump buttons, install & file explorer links (`target="_top"`), RFC 2606 support (`controllers@erpgrid.example.com`), and `Back to top` button.
+- **Consistent Anchor**: Warm-neutral `#f1efec` (dark `#0c0c0b`) footer band with `Erpgrid Cloud` version tag, 6-screen jump buttons, standard internal documentation & resource links (`/docs`, `/settings`), RFC 2606 support (`controllers@erpgrid.example.com`), and `Back to top` button.

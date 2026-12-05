@@ -8,7 +8,7 @@ Aperture's entire visual identity depends on **high-craft cinema imagery** paire
 
 | UI Slot Type | Mandatory Output | Forbidden Fallback |
 | :--- | :--- | :--- |
-| **Hero Screening Frame & Editorial Showreel Stills** | Verified local `<img>` in `public/media/` or `public/generated/` (e.g., `/media/aperture-hero-frame.webp`), or generated via the 6 prompts below | Empty gray boxes, external stock placeholder URLs, bare placeholder copy blocks, generic rainbow CSS blobs |
+| **Hero Screening Frame & Editorial Showreel Stills** | Verified local `<img>` in `public/images/` or `public/generated/` (e.g., `/images/hero-frame.webp`), or generated via the 6 prompts below | Empty gray boxes, external stock placeholder URLs, bare placeholder copy blocks, generic rainbow CSS blobs |
 | **UI Icons (`14px`–`24px`)** | Exclusively `@phosphor-icons/react` (`Aperture`, `FilmStrip`, `FilmSlate`, `Sliders`, `Sparkle`, `Play`, `Pause`, `Camera`, `VideoCamera`, `Waveform`, `Shuffle`, `Lock`, `MagnifyingGlass`, `Command`, `Sun`, `Moon`) | Raw ASCII characters (`->`, `*`, `x`), unstyled unicode emojis, mixed icon packs |
 | **Safe-Zone Crop Guides, Timecode Rulers & Waveforms** | Crisp procedural `<svg>` or `<canvas>` overlays bound to `currentColor` and `var(--border)` / `var(--ap-rose)` | Blurry rasterized screenshots of UI overlays |
 | **Telemetry Curves & Interactive Decks** | Live `<Sparkline />`, `<PromptParameterDeck />`, `<StoryboardTimelineRail />`, `<CommandPalette />` | Static non-interactive images pasted in place of interactive widgets |
@@ -42,7 +42,7 @@ Every generated still or showcase frame MUST anchor to Aperture's nocturnal pale
 
 > **Shared Visual Anchor**: `Anamorphic 35mm cinema still photographed in a midnight-indigo (#0a0c14) nocturnal atmosphere with cool indigo-slate (#131726) shadow depth, subtle periwinkle (#818cf8) atmospheric backlight, restrained cinema-rose (#f472b6) rim reflection, and crisp silver-white (#f5f7ff) specular highlights. Natural fine film grain, shallow depth of field, editorial film-festival grading, zero text overlays, zero watermarks, zero neon cyber clutter.`
 
-### Template 1 — Hero Screening Room Frame (`21:9` -> `public/media/aperture-hero-frame.webp`)
+### Template 1 — Hero Screening Room Frame (`21:9` -> `public/images/hero-frame.webp`)
 ```text
 Anamorphic 21:9 widescreen cinema still of a lone architect standing beneath a glass rain-streaked observatory canopy overlooking misty twilight fjords, lit by deep midnight-indigo (#0a0c14) night sky, cool periwinkle (#818cf8) horizon glow, and a distant warm cinema-rose (#f472b6) lantern reflection on wet basalt stone. Generous dark negative space in the upper center for display titles, fine 35mm film grain, zero text.
 ```

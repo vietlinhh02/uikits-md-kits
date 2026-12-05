@@ -90,6 +90,8 @@
   --destructive: #b91c3a;
   --destructive-foreground: #ffffff;
   --border: #d0dbe8;
+  --border-strong: var(--bk-border-strong);
+  --border-subtle: var(--bk-border-subtle);
   --input: #9fb2c8;
   --ring: #0b5ed7;
 
@@ -132,6 +134,9 @@
   --chart-5: #64748b;
   --chart-grid: rgba(15, 28, 46, 0.08);
   --chart-axis: #4b5a6f;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #eef3f9;
 }
 
 [data-theme="dark"],
@@ -223,6 +228,8 @@
   --destructive: #fb7185;
   --destructive-foreground: #0b111c;
   --border: #23334f;
+  --border-strong: var(--bk-border-strong);
+  --border-subtle: var(--bk-border-subtle);
   --input: #354c73;
   --ring: #60a5fa;
 
@@ -238,6 +245,10 @@
   --chart-5: #94a3b8;
   --chart-grid: rgba(241, 245, 249, 0.09);
   --chart-axis: #94a3b8;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #182338;
+  --disabled-opacity: 0.45;
 }
 
 /* Institutional Structural & Typographic Primitives */
@@ -574,6 +585,7 @@ html.js-ready .bk-reveal.is-in {
   [data-theme="dark"],
   .dark {
     --border: CanvasText;
+    --border-strong: CanvasText;
     --input: CanvasText;
     --focus-ring: Highlight;
     --accent: Highlight;

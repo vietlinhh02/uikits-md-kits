@@ -108,6 +108,12 @@
   --chart-5: #a78bfa;
   --chart-grid: rgba(156, 176, 212, 0.12);
   --chart-axis: #9cb0d4;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: rgba(156, 176, 212, 0.12);
+  --border-strong: rgba(156, 176, 212, 0.30);
+  --success: #34d399;
+  --warning: #fbbf24;
 }
 
 [data-theme="light"],
@@ -189,6 +195,13 @@
   --chart-5: #6d28d9;
   --chart-grid: rgba(15, 23, 42, 0.08);
   --chart-axis: #475569;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #e8eff9;
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --success: #047857;
+  --warning: #b45309;
+  --disabled-opacity: 0.45;
 }
 
 /* Base Root & Typography Helpers */

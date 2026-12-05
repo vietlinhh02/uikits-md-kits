@@ -108,6 +108,11 @@
   --chart-5: #6a26a4;
   --chart-grid: #c9ccb8;
   --chart-axis: #3d3d3d;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: var(--r9-panel);
+  --border-strong: #000000;
+  --success: #15803d;
 }
 
 [data-theme="dark"],
@@ -199,6 +204,12 @@
   --chart-5: #c084fc;
   --chart-grid: #34382d;
   --chart-axis: #b8b8ae;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: var(--r9-panel);
+  --border-strong: #868c80;
+  --success: #4ade80;
+  --disabled-opacity: 0.45;
 }
 
 /* Literal 1996 Black Outer Page Frame & Ribbon Chrome */

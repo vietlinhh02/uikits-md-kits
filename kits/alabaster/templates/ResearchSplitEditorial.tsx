@@ -45,7 +45,7 @@ export function ResearchSplitEditorial({
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
               Featured Paper
             </span>
-            <h3 className="cl-display text-2xl leading-snug tracking-[-0.015em] sm:text-3xl">
+            <h3 className="al-display text-2xl leading-snug tracking-[-0.015em] sm:text-3xl">
               Research and products that put human clarity first
             </h3>
             <p className="max-w-[60ch] text-sm leading-relaxed text-[var(--muted-foreground)]">
@@ -55,10 +55,10 @@ export function ResearchSplitEditorial({
           <div>
             <a
               href="#research-index"
-              className="cl-arrow-cta inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+              className="al-arrow-cta inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-2 text-xs font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               <span>Read the paper</span>
-              <ArrowRight className="cl-chevron h-3.5 w-3.5" />
+              <ArrowRight className="al-chevron h-3.5 w-3.5" />
             </a>
           </div>
         </div>
@@ -95,7 +95,7 @@ export function ResearchSplitEditorial({
           <a
             key={pub.title}
             href={pub.href ?? "#research-index"}
-            className="cl-arrow-cta grid grid-cols-1 items-center gap-2 py-4 transition-colors hover:bg-[var(--surface)]/60 px-2 sm:grid-cols-[120px_100px_1fr_auto]"
+            className="al-arrow-cta grid grid-cols-1 items-center gap-2 py-4 transition-colors hover:bg-[var(--surface)]/60 px-2 sm:grid-cols-[120px_100px_1fr_auto]"
           >
             <span className="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">
               {pub.date}
@@ -103,10 +103,10 @@ export function ResearchSplitEditorial({
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
               {pub.category}
             </span>
-            <span className="cl-display text-base font-medium text-[var(--foreground)]">
+            <span className="al-display text-base font-medium text-[var(--foreground)]">
               {pub.title}
             </span>
-            <ArrowRight className="cl-chevron hidden h-4 w-4 text-[var(--muted-foreground)] sm:block" />
+            <ArrowRight className="al-chevron hidden h-4 w-4 text-[var(--muted-foreground)] sm:block" />
           </a>
         ))}
       </div>

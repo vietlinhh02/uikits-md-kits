@@ -121,6 +121,10 @@
   --chart-5: #a78bfa;
   --chart-grid: rgba(245, 245, 247, 0.08);
   --chart-axis: #a1a1aa;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #1f1f25;
+  --border-strong: rgba(245, 245, 247, 0.18);
 }
 
 [data-theme="light"],
@@ -221,6 +225,11 @@
   --chart-5: #6d28d9;
   --chart-grid: rgba(17, 19, 21, 0.08);
   --chart-axis: #525866;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f1f3f5;
+  --border-strong: rgba(17, 19, 21, 0.18);
+  --disabled-opacity: 0.45;
 }
 
 /* Base Listening-Room Utilities */

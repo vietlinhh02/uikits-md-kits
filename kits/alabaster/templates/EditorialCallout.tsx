@@ -12,17 +12,17 @@ const VARIANT_MAP: Record<
   { box: string; iconColor: string; Icon: typeof Info }
 > = {
   info: {
-    box: "border-[var(--cl-info-border)] bg-[var(--cl-info-surface)] text-[var(--cl-info-ink)]",
-    iconColor: "text-[var(--cl-info)]",
+    box: "border-[var(--al-info-border)] bg-[var(--al-info-surface)] text-[var(--al-info-ink)]",
+    iconColor: "text-[var(--al-info)]",
     Icon: Info,
   },
   verified: {
-    box: "border-[var(--cl-verified-border)] bg-[var(--cl-verified-surface)] text-[var(--cl-verified-ink)]",
-    iconColor: "text-[var(--cl-verified)]",
+    box: "border-[var(--al-verified-border)] bg-[var(--al-verified-surface)] text-[var(--al-verified-ink)]",
+    iconColor: "text-[var(--al-verified)]",
     Icon: CheckCircle2,
   },
   terracotta: {
-    box: "border-[var(--cl-terracotta-border)] bg-[var(--cl-terracotta-surface)] text-[var(--cl-terracotta-ink)]",
+    box: "border-[var(--al-terracotta-border)] bg-[var(--al-terracotta-surface)] text-[var(--al-terracotta-ink)]",
     iconColor: "text-[var(--accent)]",
     Icon: AlertCircle,
   },

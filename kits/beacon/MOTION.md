@@ -8,10 +8,10 @@
 
 | Motion Class | Token | Duration | Easing Curve | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
-| **Snappy Utility Out** | `--rc-ease` / `--ease-out` | `150ms`–`200ms` | `cubic-bezier(0.2, 0.9, 0.3, 1)` | Command row highlight glide, filter tab switch, launcher settle |
-| **Tactile Keycap Spring** | `--rc-ease-spring` | `150ms` (`--rc-dur-snap`) | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Physical `.rc-kbd` press rebound & extension install micro-confirm |
-| **Smooth Panel Expo** | `--rc-ease-expo` | `200ms`–`320ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | Slide-over extension drawer, modal backdrop, inspector cross-fade |
-| **Scroll Settle Reveal** | `--rc-dur-reveal` | `440ms` (`--duration-slow`: `540ms`) | `cubic-bezier(0.2, 0.9, 0.3, 1)` | Below-the-fold feature grids, extension rows, and pricing cards |
+| **Snappy Utility Out** | `--bc-ease` / `--ease-out` | `150ms`–`200ms` | `cubic-bezier(0.2, 0.9, 0.3, 1)` | Command row highlight glide, filter tab switch, launcher settle |
+| **Tactile Keycap Spring** | `--bc-ease-spring` | `150ms` (`--bc-dur-snap`) | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Physical `.bc-kbd` press rebound & extension install micro-confirm |
+| **Smooth Panel Expo** | `--bc-ease-expo` | `200ms`–`320ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | Slide-over extension drawer, modal backdrop, inspector cross-fade |
+| **Scroll Settle Reveal** | `--bc-dur-reveal` | `440ms` (`--duration-slow`: `540ms`) | `cubic-bezier(0.2, 0.9, 0.3, 1)` | Below-the-fold feature grids, extension rows, and pricing cards |
 | **Ambient Optical Pulse** | `bcBeamPulse` | `6400ms` | `ease-in-out infinite` | Subtle atmospheric crimson beam breathing behind hero stage |
 | **Skeleton Shimmer** | `bcSkeletonPulse` | `1500ms` | `ease-in-out infinite` | Opacity-only frosted loading row pulse (paused offscreen) |
 
@@ -24,7 +24,7 @@ All four keyframes in `tokens.css` animate strictly on GPU compositor properties
 1. **`@keyframes bcLauncherPop` (`.bc-launcher-pop`)**:
    - `0%`: `opacity: 0; transform: translate3d(0, 6px, 0) scale(0.985);`
    - `100%`: `opacity: 1; transform: translate3d(0, 0, 0) scale(1);`
-   - Plays once (`200ms var(--rc-ease) both`) whenever `GlassLauncher`, a `⌘ K` overlay, or a modal mounts.
+   - Plays once (`200ms var(--bc-ease) both`) whenever `GlassLauncher`, a `⌘ K` overlay, or a modal mounts.
 2. **`@keyframes bcBeamPulse` (`.bc-beam-pulse`)**:
    - `0%, 100%`: `opacity: 0.72; transform: translate3d(0, 0, 0) scale(1);`
    - `50%`: `opacity: 1; transform: translate3d(0, -4px, 0) scale(1.015);`
@@ -45,14 +45,14 @@ All four keyframes in `tokens.css` animate strictly on GPU compositor properties
 | UI Element | Required Motion Behavior | Implementation |
 | :--- | :--- | :--- |
 | **Hero Optical Crimson Beams** | Gentle ambient luminance drift, paused when scrolled offscreen | `.bc-beam-pulse` + `IntersectionObserver` toggling `data-offscreen="true"` |
-| **Launcher Overlay (`GlassLauncher`)** | Crisp `200ms` pop-in (`0.985 -> 1`, `6px -> 0`) on mount/open | `.bc-launcher-pop` on outer `.rc-glass` dialog |
-| **Command Row Selection** | Instant `150ms` surface highlight glide on `ArrowUp`/`ArrowDown` or hover | `transition-colors duration-150` between `--rc-surface-hover` and `--rc-surface-active` |
+| **Launcher Overlay (`GlassLauncher`)** | Crisp `200ms` pop-in (`0.985 -> 1`, `6px -> 0`) on mount/open | `.bc-launcher-pop` on outer `.bc-glass` dialog |
+| **Command Row Selection** | Instant `150ms` surface highlight glide on `ArrowUp`/`ArrowDown` or hover | `transition-colors duration-150` between `--bc-surface-hover` and `--bc-surface-active` |
 | **Live Inspector Preview** | Zero-lag synchronous filter with crisp `140ms` content swap | Synchronous React state filter + opacity transition on preview panel |
 | **Physical Keycaps (`HotkeyChord`)** | Tactile `1px` downward depression (`scale(0.95)`) on pointer/key press | `active:translate-y-px active:scale-95` + `.bc-keycap-snap` on live chord press |
 | **Extension Cards (`ExtensionCard`)** | `150ms` `-2px` hover lift + zero-width-shift `Install` -> `Installed` mint swap | `hover:-translate-y-0.5 hover:border-[var(--input)]` + fixed min-width toggle |
 | **Below-the-Fold Sections & Grids** | Staggered fade-up settle (`+45ms` to `+75ms` between siblings) | `<ScrollReveal delayMs={idx * 55}>` |
 | **Horizontal Extension Tracks** | Whole outer scroll container reveals together (never per off-screen card) | `<ScrollReveal>` wrapping the `overflow-x-auto` container |
-| **Slide-Over Drawers & Modals** | Backdrop blur fade + panel pop/slide (`200ms var(--rc-ease-expo)`) | `.bc-launcher-pop` + `Esc` and backdrop click dismissal |
+| **Slide-Over Drawers & Modals** | Backdrop blur fade + panel pop/slide (`200ms var(--bc-ease-expo)`) | `.bc-launcher-pop` + `Esc` and backdrop click dismissal |
 
 ---
 
@@ -82,5 +82,5 @@ Never debounce local command filtering in `GlassLauncher`. Keystrokes update the
 ## 5. Accessibility (`prefers-reduced-motion: reduce`)
 
 Both CSS and React hooks strictly honor user motion preferences:
-- `@media (prefers-reduced-motion: reduce)` sets `animation: none !important` on `.bc-launcher-pop`, `.bc-beam-pulse`, `.bc-keycap-snap`, and `.bc-skeleton`, disables `.rc-kbd` transforms, and forces `.rc-reveal` to `opacity: 1 !important; transform: none !important; transition: none !important;`.
+- `@media (prefers-reduced-motion: reduce)` sets `animation: none !important` on `.bc-launcher-pop`, `.bc-beam-pulse`, `.bc-keycap-snap`, and `.bc-skeleton`, disables `.bc-kbd` transforms, and forces `.bc-reveal` to `opacity: 1 !important; transform: none !important; transition: none !important;`.
 - `ScrollReveal.tsx` checks `window.matchMedia("(prefers-reduced-motion: reduce)").matches` synchronously in `useEffect` and jumps straight to `visible = true`.

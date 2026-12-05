@@ -37,7 +37,7 @@ Eleven production screen blueprints organized around one consistent 2001 gaming 
 ## 6. Docs & Skill Pack Integration (`Docs`)
 
 - CLI & shadcn install commands with live clipboard copy & graceful error fallback when clipboard access is restricted.
-- Direct `<Link target="_top">` links to `/kits/console01#install-pack` and `/kits/console01#skill-files`, beveled palette swatch inspector, and 7-template catalog.
+- Standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation, beveled palette swatch inspector, and 7-template catalog.
 
 ## 7. Pricing — Console01 Club Pass (`Club Pass`)
 
@@ -59,4 +59,4 @@ Eleven production screen blueprints organized around one consistent 2001 gaming 
 
 ## 11. Footer Faceplate
 
-- Deep carbon `#10121d` faceplate footer with beveled top edge, `Console01 — Y2K Chrome Web` version badge (`v2.2.0`), direct links to all 6 preview screens, `<Link target="_top">` back to `/kits/console01#install-pack`, top-jump switch, and neutral metadata (`console01.example.com`).
+- Deep carbon `#10121d` faceplate footer with beveled top edge, `Console01 — Y2K Chrome Web` version badge (`v2.2.0`), direct links to all 6 preview screens, standard internal documentation routes (`/docs/quickstart`, `/docs/tokens`), top-jump switch, and neutral metadata (`console01.example.com`).

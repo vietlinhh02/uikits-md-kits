@@ -23,8 +23,8 @@ Never apply uncalibrated rainbow gradients or arbitrary neon hues to charts. Bin
 ## 2. Drop-In Templates & Chart Composition
 
 - **Inline KPI Velocity (`templates/Sparkline.tsx`)**: Embed inside `TelemetryCard` (`templates/StatusBadge.tsx`) or extension analytics tiles. Select semantic series via `tone="crimson" | "sky" | "mint" | "amber" | "violet"` (`fillOpacity="0.16"` translucent area wash + `1.75px` rounded polyline).
-- **Full Area, Bar & Breakdown Charts**: Pair Beacon's `--chart-*` tokens with `registry/backbone/components/charts/*` inside `rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 shadow-[var(--rc-specular)]` containers.
-- **Frosted Tooltips**: Style interactive hover tooltips with `.rc-glass rounded-[8px] px-2.5 py-1.5 font-mono text-[11px] tabular-nums` displaying exact series swatch dot, metric label, and formatted value.
+- **Full Area, Bar & Breakdown Charts**: Pair Beacon's `--chart-*` tokens with `registry/backbone/components/charts/*` inside `rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 shadow-[var(--bc-specular)]` containers.
+- **Frosted Tooltips**: Style interactive hover tooltips with `.bc-glass rounded-[8px] px-2.5 py-1.5 font-mono text-[11px] tabular-nums` displaying exact series swatch dot, metric label, and formatted value.
 
 ---
 

@@ -62,8 +62,8 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
-      style={{ "--cl-delay": `${delayMs}ms` } as CSSProperties}
-      className={`cl-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+      style={{ "--al-delay": `${delayMs}ms` } as CSSProperties}
+      className={`al-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
     >
       {children}
     </div>

@@ -22,7 +22,7 @@ const STORIES = [
     title: "Why Meridian scaled engineering planning to 3,000 seats",
     action: "Read story",
     stageClass:
-      "bg-[linear-gradient(135deg,var(--primary),var(--ln-silver))] text-[var(--primary-foreground)]",
+      "bg-[linear-gradient(135deg,var(--primary),var(--ob-silver))] text-[var(--primary-foreground)]",
   },
   {
     id: "vertex",
@@ -40,13 +40,13 @@ const STORIES = [
     title: "How Canopy cut weekly triage overhead by 60%",
     action: "Read story",
     stageClass:
-      "bg-[linear-gradient(135deg,var(--accent),var(--ln-highlight))] text-[var(--accent-foreground)]",
+      "bg-[linear-gradient(135deg,var(--accent),var(--ob-highlight))] text-[var(--accent-foreground)]",
   },
 ] as const;
 
 /**
  * Filterable editorial customer grid with 16:9 token-driven stages
- * and .ln-arrow-cta chevron slide.
+ * and .ob-arrow-cta chevron slide.
  */
 export function CustomerEditorialGrid() {
   const [selected, setSelected] = useState<(typeof CATEGORIES)[number]>("Featured");
@@ -79,7 +79,7 @@ export function CustomerEditorialGrid() {
         {visible.map((story) => (
           <article key={story.id} className="group space-y-3">
             <div
-              className={`ln-stage-glow flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[8px] border border-[var(--border)] transition-transform duration-300 group-hover:scale-[1.015] ${story.stageClass}`}
+              className={`ob-stage-glow flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[8px] border border-[var(--border)] transition-transform duration-300 group-hover:scale-[1.015] ${story.stageClass}`}
               style={{ transitionTimingFunction: "var(--ease-snap)" }}
             >
               <span className="text-xl font-medium tracking-[-0.02em]">{story.brand}</span>
@@ -87,9 +87,9 @@ export function CustomerEditorialGrid() {
             <h4 className="text-sm font-medium leading-snug text-[var(--foreground)]">
               {story.title}
             </h4>
-            <span className="ln-arrow-cta inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]">
+            <span className="ob-arrow-cta inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]">
               <span>{story.action}</span>
-              <ArrowRight className="ln-chevron h-3 w-3" weight="regular" />
+              <ArrowRight className="ob-chevron h-3 w-3" weight="regular" />
             </span>
           </article>
         ))}

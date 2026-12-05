@@ -129,6 +129,10 @@
   --chart-5: #b62d3c;
   --chart-grid: rgba(19, 52, 59, 0.08);
   --chart-axis: #4f686e;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f3f3ee;
+  --border-strong: #c6d0d2;
 }
 
 [data-theme="dark"],
@@ -229,6 +233,11 @@
   --chart-5: #f06a78;
   --chart-grid: rgba(238, 243, 244, 0.10);
   --chart-axis: #92a6ab;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #1d2326;
+  --border-strong: #364147;
+  --disabled-opacity: 0.45;
 }
 
 /* Base Answer-Engine Canvas & Editorial Typography Helpers */

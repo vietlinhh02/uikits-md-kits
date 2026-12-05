@@ -122,3 +122,50 @@ Vault pairs **Inter** (UI labels, tight institutional headings, navigation) with
 - Never use `rounded-xl`, `rounded-2xl`, `rounded-3xl`, `shadow-2xl`, `blur-3xl`, or multi-hue neon gradients.
 - Never hardcode `#hex` values in JSX templates or rely on pure `#000000` (`bg-black`).
 - Never repurpose bid-green (`#0ecb81`) or ask-red (`#f6465d`) for marketing card backgrounds or non-directional neutral buttons.
+
+---
+
+## 8. Component State Recipes, Z-Index & Data-Viz Palette
+
+All component primitives below follow **Vault — Crypto Exchange** full-pill actions paired with `var(--radius)` (`0.25rem`) containers (`--duration-fast: 140ms`, `--disabled-opacity: 0.46`) and bind 100% to semantic CSS custom properties so Light and Dark modes switch with zero hardcoded hex overrides.
+
+### Button State Recipes (`Primary` / `Secondary` / `Ghost`)
+- **Primary Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Secondary Button**: `inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Ghost Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+
+### Input State Recipes (`Default` / `Focus` / `Error` / `Disabled`)
+- **Default**: `w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-150`
+- **Focus**: `focus:border-[var(--focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25`
+- **Error (`aria-invalid="true"`)**: `border-[var(--destructive)] text-[var(--foreground)] focus:border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/25` paired with `text-xs text-[var(--destructive)]` inline message
+- **Disabled**: `disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:border-[var(--border)] disabled:opacity-[var(--disabled-opacity)]`
+
+### Badge & Card / Surface Recipes
+- **Neutral Badge**: `inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--muted-foreground)]`
+- **Semantic Status Badges**: Pair `text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10`, `text-[var(--warning)] border-[var(--warning)]/35 bg-[var(--warning)]/10`, and `text-[var(--destructive)] border-[var(--destructive)]/35 bg-[var(--destructive)]/10` with a `1.5` dot or Phosphor icon.
+- **Resting Card**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)]`
+- **Interactive / Elevated Surface**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--border-strong)]`
+- **Recessed Muted Panel**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]`
+
+### Z-Index Scale
+| Layer | Token / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Base Canvas** | `z-0` | Page background, subtle grids, ambient backdrop graphics |
+| **Content** | `z-10` | Cards, tables, forms, inline metric rails |
+| **Sticky Chrome** | `z-20` / `z-30` | Sticky topbars, table headers, pinned side rails |
+| **Floating Overlays** | `z-40` | Dropdown menus, popovers, combobox listboxes, tooltips |
+| **Dialogs & Palette** | `z-50` | Modal dialogs, slide-over drawers, `⌘K` command palette |
+| **Notifications** | `z-[60]` | Live toast banners (`role="status"` / `aria-live="polite"`) |
+| **Skip Navigation** | `z-[100]` | Keyboard-only `Skip to main content` focus target |
+
+### Data Visualization Palette (`--chart-1` .. `--chart-5`)
+
+| Token | Light Mode | Dark Mode | Semantic Series Role |
+| :--- | :--- | :--- | :--- |
+| `--chart-1` | `#8a6400` | `#f0b90b` | Primary series & lead KPI trend |
+| `--chart-2` | `#057a4b` | `#0ecb81` | Secondary comparison series |
+| `--chart-3` | `#c92a42` | `#f6465d` | Positive / throughput / cohort series |
+| `--chart-4` | `#0369a1` | `#38bdf8` | Warning / threshold / delta series |
+| `--chart-5` | `#474d57` | `#b7bdc6` | Anomaly / error / cap series |
+| `--chart-grid` | `rgba(30, 35, 41, 0.08)` | `rgba(234, 236, 239, 0.08)` | Horizontal/vertical axis hairlines |
+| `--chart-axis` | `#5e6673` | `#848e9c` | Tabular tick labels & legend captions |

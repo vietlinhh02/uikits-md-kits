@@ -116,6 +116,10 @@
   --chart-5: #da1249;
   --chart-grid: rgba(34, 34, 34, 0.08);
   --chart-axis: #6c6c6c;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f2f2f2;
+  --border-strong: #c1c1c1;
 }
 
 [data-theme="dark"],
@@ -197,6 +201,11 @@
   --chart-5: #fb7185;
   --chart-grid: rgba(248, 250, 252, 0.10);
   --chart-axis: #94a3b8;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #202736;
+  --border-strong: rgba(248, 250, 252, 0.18);
+  --disabled-opacity: 0.45;
 }
 
 .es-root {

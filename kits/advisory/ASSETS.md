@@ -18,7 +18,7 @@
   3. `object-fit: cover` and calibrated `var(--av-scrim)` charcoal gradient overlay ensuring `>= 7:1` AAA contrast for overlaid white display headlines.
   4. Descriptive, domain-accurate `alt` text (never empty on editorial photography).
 - Verified flagship asset included in the host web app:
-  - `/media/advisory-hero-boardroom.webp` — Minimalist architectural travertine boardroom with dark structural skylight beams and natural morning shafts of light.
+  - `/images/hero-boardroom.webp` — Minimalist architectural travertine boardroom with dark structural skylight beams and natural morning shafts of light.
 
 ---
 

@@ -7,7 +7,7 @@ All 11 screens follow a cohesive editorial and motorsport archive workflow for *
 ## 1. Landing Page (Editorial Monograph)
 
 - **Masthead Header**: Sticky `0px` bar featuring the wide-tracked `SCUDERIA VALENTI` masthead, 6 editorial view tabs, `Cmd+K` index trigger, and Chiaroscuro Dark / Gallery White polarity switch. Wraps cleanly to a two-row header at `@container (max-width: 1160px)` and compacts gracefully at `<= 520px`.
-- **Chiaroscuro Hero Plate**: Full-bleed 16:9 `/media/scuderia-hero-heritage.webp` studio render framed by a calibrated scrim, sweeping `2px` racing crimson rule, `Cormorant Garamond` display H1 (`THE 1964 BERLINETTA ARCHIVE`), sparse racing crimson primary CTA (`Explore Heritage`), and monochrome outline CTA (`Open Paddock Log`).
+- **Chiaroscuro Hero Plate**: Full-bleed 16:9 `/images/hero-heritage.webp` studio render framed by a calibrated scrim, sweeping `2px` racing crimson rule, `Cormorant Garamond` display H1 (`THE 1964 BERLINETTA ARCHIVE`), sparse racing crimson primary CTA (`Explore Heritage`), and monochrome outline CTA (`Open Paddock Log`).
 - **Interactive Circuit Telemetry Card**: Embedded `TrackTelemetryCard` switching live between `1964 Berlinetta`, `1987 Twin-Turbo`, and `2026 Hybrid LMH` lap traces on **Circuito Valenti**, updating sector splits, peak velocity, and redline RPM instantaneously.
 - **Editorial Chapters, Palette Strip & FAQ**: Three numbered gallery essays, click-to-copy chiaroscuro palette swatches, smooth CSS-grid FAQ accordions, and direct install links.
 
@@ -37,7 +37,7 @@ All 11 screens follow a cohesive editorial and motorsport archive workflow for *
 ## 6. Docs / Archival Reference
 
 - CLI and shadcn registry install boxes with live copy feedback (`Copied` for `1.8s`) and accessible clipboard error handling.
-- Summary of all 27 UTF-8 pack files and direct `target="_top"` links to `/kits/scuderia#install-pack` and `/kits/scuderia#skill-files`.
+- Summary of all 27 UTF-8 pack files and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing (Concierge & Patronage Tiers)
 

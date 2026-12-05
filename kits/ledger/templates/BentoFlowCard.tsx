@@ -118,9 +118,9 @@ export function BentoFlowCard({
     <div
       ref={rootRef}
       data-offscreen={offscreen ? "true" : undefined}
-      className="relative overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--card)] shadow-[var(--st-shadow-elevated)]"
+      className="relative overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--card)] shadow-[var(--ld-shadow-elevated)]"
     >
-      <div className="st-shutter-bar absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
+      <div className="ld-shutter-bar absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
 
       {/* Endpoint & Intent Chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-4 pt-3.5 pb-2.5">
@@ -129,9 +129,9 @@ export function BentoFlowCard({
             POST
           </span>
           <code className="font-semibold text-[var(--foreground)]">{endpoint}</code>
-          <span className="st-tabular text-[11px] text-[var(--muted-foreground)]">{intentId}</span>
+          <span className="ld-tabular text-[11px] text-[var(--muted-foreground)]">{intentId}</span>
         </div>
-        <span className="st-tabular inline-flex items-center gap-1.5 rounded-full border border-[var(--chart-3)]/30 bg-[var(--chart-3)]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--chart-3)]">
+        <span className="ld-tabular inline-flex items-center gap-1.5 rounded-full border border-[var(--chart-3)]/30 bg-[var(--chart-3)]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--chart-3)]">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--chart-3)]" aria-hidden="true" />
           200 OK · {totalMs}ms
         </span>
@@ -140,7 +140,7 @@ export function BentoFlowCard({
       {/* Focal Transaction & Fee/Net Split */}
       <div className="space-y-3 border-b border-[var(--border)] px-4 py-3.5">
         <div>
-          <p className="st-tabular font-mono text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          <p className="ld-tabular font-mono text-2xl font-semibold tracking-tight text-[var(--foreground)]">
             {grossAmount}
           </p>
           <p className="mt-1 font-mono text-[11.5px] text-[var(--muted-foreground)]">{instrument}</p>
@@ -149,13 +149,13 @@ export function BentoFlowCard({
         <dl className="grid grid-cols-2 divide-x divide-[var(--border)] overflow-hidden rounded-md border border-[var(--border)] bg-[var(--surface)]">
           <div className="px-3 py-2">
             <dt className="font-mono text-[10px] text-[var(--muted-foreground)]">{feeLabel}</dt>
-            <dd className="st-tabular mt-0.5 font-mono text-xs font-semibold text-[var(--muted-foreground)]">
+            <dd className="ld-tabular mt-0.5 font-mono text-xs font-semibold text-[var(--muted-foreground)]">
               {feeAmount}
             </dd>
           </div>
           <div className="px-3 py-2">
             <dt className="font-mono text-[10px] text-[var(--muted-foreground)]">{netLabel}</dt>
-            <dd className="st-tabular mt-0.5 font-mono text-xs font-semibold text-[var(--foreground)]">
+            <dd className="ld-tabular mt-0.5 font-mono text-xs font-semibold text-[var(--foreground)]">
               {netAmount}
             </dd>
           </div>
@@ -165,7 +165,7 @@ export function BentoFlowCard({
       {/* Proportional Interactive Execution Waterfall */}
       <div className="border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3.5">
         <div
-          className="st-tabular mb-2 flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)]"
+          className="ld-tabular mb-2 flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)]"
           aria-hidden="true"
         >
           <span>0ms</span>
@@ -193,7 +193,7 @@ export function BentoFlowCard({
               >
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`st-tabular font-mono text-[10px] font-semibold ${
+                    className={`ld-tabular font-mono text-[10px] font-semibold ${
                       isActive ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"
                     }`}
                   >
@@ -209,7 +209,7 @@ export function BentoFlowCard({
                     style={{ background: stage.barColorVar }}
                   />
                 </span>
-                <span className="st-tabular mt-1.5 block font-mono text-[11px] text-[var(--muted-foreground)]">
+                <span className="ld-tabular mt-1.5 block font-mono text-[11px] text-[var(--muted-foreground)]">
                   {stage.durationMs}ms
                 </span>
               </button>
@@ -230,7 +230,7 @@ export function BentoFlowCard({
                 {activeStage.summary}
               </p>
             </div>
-            <span className="st-tabular shrink-0 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--foreground)]">
+            <span className="ld-tabular shrink-0 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--foreground)]">
               {activeStage.metric}
             </span>
           </div>
@@ -261,7 +261,7 @@ export function BentoFlowCard({
                 <span role="cell" className="truncate text-[11.5px] text-[var(--muted-foreground)]">
                   {row.detail}
                 </span>
-                <span role="cell" className="st-tabular text-right font-mono text-[11px] text-[var(--muted-foreground)]">
+                <span role="cell" className="ld-tabular text-right font-mono text-[11px] text-[var(--muted-foreground)]">
                   {row.delta}
                 </span>
                 <span

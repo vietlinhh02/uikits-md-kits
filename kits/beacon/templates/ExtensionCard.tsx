@@ -36,7 +36,7 @@ export function ExtensionCard({
   }
 
   return (
-    <div className="flex flex-col justify-between rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)] shadow-[var(--rc-specular)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--input)]">
+    <div className="flex flex-col justify-between rounded-[12px] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)] shadow-[var(--bc-specular)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--input)]">
       <div>
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">

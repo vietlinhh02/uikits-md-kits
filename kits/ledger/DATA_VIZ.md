@@ -24,6 +24,6 @@ Never apply rainbow multi-stop gradients, 3D pie projections, or decorative drop
 - **Full Area / Bar Charts**: Pair Ledger's `--chart-*` tokens with `registry/backbone/` chart primitives for 30/90-day revenue comparisons. Always keep bar charts zero-based (`yMin = 0`) so volume ratios stay truthful.
 
 ## 3. Numeric Formatting, States & Accessibility
-- **Tabular Precision**: Apply `.st-tabular` (`font-mono tabular-nums`) to every axis tick, tooltip figure, currency total (`$142,890.00`), and rate delta (`+18.4%`).
+- **Tabular Precision**: Apply `.ld-tabular` (`font-mono tabular-nums`) to every axis tick, tooltip figure, currency total (`$142,890.00`), and rate delta (`+18.4%`).
 - **Complete Data States**: Every chart container MUST handle **Loading** (skeleton grid matching chart height), **Empty** (`No settled volume in this range`), and **Error** (ruby `var(--destructive)` retry banner).
 - **Screen-Reader Parity**: Provide `role="img"`, `<title>`, and a concise `aria-label` on SVG visualizations, paired with a `<table className="sr-only">` exposing period labels and exact formatted totals.

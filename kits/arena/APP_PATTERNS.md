@@ -8,7 +8,7 @@ This blueprint defines all **11 console storefront and web application screens**
 
 - **Sticky Console Channel Bar**: Brand mark (`Arena Console`), primary screen links (`Home`, `Library`, `Releases`, `Pass Tiers`, `Settings`, `Docs`), `⌘K` storefront search pill, and Dark/Light theme toggle. Adapts smoothly into a 2-row responsive header below `1160px` container width with zero button overlap.
 - **Flagship Hero Theater Band (`#0a0f1c`)**:
-  - Full-bleed verified studio hardware render (`/media/arena-hero-esports.webp`, `fetchPriority="high"`, locked `aspect-ratio: 16 / 9`, directional contrast scrim).
+  - Full-bleed verified studio hardware render (`/images/hero-esports.webp`, `fetchPriority="high"`, locked `aspect-ratio: 16 / 9`, directional contrast scrim).
   - Left column: pulsing live network badge (`Arena Network · 99.98% Uptime`), `Space Grotesk` display `<h1>`, concise lead paragraph, primary `#0070d1` pill CTA (`Explore Library`) + secondary outline pill (`View Release Calendar`).
   - Right column: translucent hardware telemetry card (`isolation: isolate`, specular top hairline) showing `4K Native`, `120 Hz VRR`, `0.8 ms Input`, and `4.2 GB/s NVMe`.
 - **Interactive Horizontal Game Tile Rail**: Genre filter pills (`All`, `Action RPG`, `Racing`, `Sci-Fi`, `Tactical`, `Strategy`), left/right scroll paddles, `.ar-tile` hover-scale cards with cyan perimeter rings, frame-rate badges (controlled by Settings), regional prices, and instant click-to-inspect.
@@ -58,7 +58,7 @@ This blueprint defines all **11 console storefront and web application screens**
 
 - CLI install (`npx uikits-md add arena --platform all --out .`), check command (`npx uikits-md check arena --dir .`), and registry URL (`https://uikits.tech/r/arena.json`) with clipboard copy button and explicit fallback error notice if clipboard permissions are blocked.
 - Interactive palette swatch list with contrast ratios and copy-hex feedback.
-- All 7 pack templates catalog and `target="_top"` links returning to `/kits/arena#install-pack` and `/kits/arena#skill-files`.
+- All 7 pack templates catalog and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ---
 

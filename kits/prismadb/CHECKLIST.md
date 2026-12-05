@@ -21,7 +21,7 @@ Verify every item below before shipping any `uikit-prismadb` studio, schema visu
 
 ## 3. Interactive Studio Parity & Keyboard Discipline (`APP_PATTERNS.md`, `ACCESSIBILITY.md`)
 - [ ] `<OrmStudioShell />` includes `<a href="#main-content">Skip to studio workspace</a>`, independently scrollable `<main id="main-content">`, and collapsible mobile drawer (`role="dialog" aria-modal="true"`) with `Escape` focus restoration.
-- [ ] `<SchemaRelationDiagram />` filters models (`All`, `1:N`, `1:1`, `Indexed`), illuminates linked teal/indigo SVG curves on selection, and copies `schema.pmdb` with polite screen-reader announcement.
+- [ ] `<SchemaRelationDiagram />` renders a DOM-first Active Relation Graph Bar (zero `<svg><rect><text>` boxes), filters models (`All`, `1:N`, `1:1`, `Indexed`), highlights source/target cards and exact `PK`/`FK` field rows on relation chip or model card click, and copies `schema.pmdb` with polite screen-reader announcement.
 - [ ] `<TypedQueryEditor />` switches presets, executes on click and `Cmd/Ctrl+Enter`, renders `Typed Output` / `Generated SQL` / `Explain Plan` tabs, and copies SQL cleanly.
 - [ ] `<CommandPalette />` opens via `Cmd/Ctrl+K`, supports `ArrowUp`/`ArrowDown`/`Enter`, clears query on first `Escape` (`stopPropagation()`), closes on second `Escape`, and restores trigger focus.
 - [ ] Saved Settings visibly update target screens (project title, default branch, pool cap, read-only guard, Light/Dark theme); styled Loading, Empty, Error (`role="alert"`), and Toast (`role="status"`) views are connected.
@@ -63,4 +63,75 @@ Verify every item below before shipping any `uikit-prismadb` studio, schema visu
 npx uikits-md check prismadb --dir .
 npx tsc --noEmit
 npm run build
+```
+
+---
+
+## 7. Automated Playwright + WCAG 2.2 AA Verification
+
+Run this Playwright + `@axe-core/playwright` check against your running **Prismadb — TypeScript ORM** app to verify responsive layout (`390px`, `768px`, `1440px`), image integrity, zero WCAG 2.2 AA violations, semantic token loading, and `prefers-reduced-motion`:
+
+```ts
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const VIEWPORTS = [
+  { name: "mobile-390", width: 390, height: 844 },
+  { name: "tablet-768", width: 768, height: 1024 },
+  { name: "desktop-1440", width: 1440, height: 900 },
+];
+
+for (const vp of VIEWPORTS) {
+  test(`prismadb layout, media, tokens & WCAG 2.2 AA (${vp.name})`, async ({ page }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.goto(process.env.APP_URL ?? "http://localhost:3000", { waitUntil: "networkidle" });
+
+    // Scroll top-to-bottom so below-the-fold ScrollReveal nodes trigger
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.body.scrollHeight; y += 360) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      window.scrollTo(0, 0);
+    });
+
+    const audit = await page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement);
+      const requiredTokens = [
+        "--background", "--surface", "--surface-muted", "--foreground",
+        "--primary", "--border", "--border-strong", "--focus-ring",
+        "--success", "--warning",
+      ];
+      const missingTokens = requiredTokens.filter((t) => !style.getPropertyValue(t).trim());
+      const brokenImages = Array.from(document.querySelectorAll("img"))
+        .filter((img) => !img.complete || img.naturalWidth === 0)
+        .map((img) => img.getAttribute("src") || "(missing src)");
+      const stuckReveals = Array.from(document.querySelectorAll(".pm-reveal"))
+        .filter((el) => parseFloat(getComputedStyle(el).opacity) === 0).length;
+      const horizontalOverflow = document.documentElement.scrollWidth > window.innerWidth;
+      return { missingTokens, brokenImages, stuckReveals, horizontalOverflow };
+    });
+
+    expect(audit.missingTokens).toEqual([]);
+    expect(audit.brokenImages).toEqual([]);
+    expect(audit.stuckReveals).toBe(0);
+    expect(audit.horizontalOverflow).toBe(false);
+
+    const axe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(axe.violations).toEqual([]);
+  });
+}
+
+test("prismadb honors prefers-reduced-motion: reduce", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(process.env.APP_URL ?? "http://localhost:3000", { waitUntil: "networkidle" });
+
+  const hiddenReveals = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".pm-reveal"))
+      .filter((el) => parseFloat(getComputedStyle(el).opacity) === 0).length
+  );
+  expect(hiddenReveals).toBe(0);
+});
 ```

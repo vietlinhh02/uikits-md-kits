@@ -92,7 +92,7 @@ Edgehost relies on `#ffffff` on `#f3f7f8` contrast and `1px` cool hairlines firs
 1. **White Deployment Stage (`.eh-stage` / `.eh-stage-outer`)**: Pure white `#ffffff` rounded container (`16px`–`24px`) floating on cool mist `#f3f7f8` with generous `24px`–`32px` internal inset and zero visual clutter.
 2. **Deep Teal-Slate Contrast Card (`.eh-contrast-card`)**: `#0f2228` card (`#0b191e` dark) housing live edge function responses, PoP latency readouts, and an electric-cyan `#22d3ee` invoke pill (`#071317` ink).
 3. **Segmented Environment Tab Rail**: Pill-shaped `--secondary` (`#e6eff2` / `#162d35`) track holding `All`, `Production`, `Preview`, and `Failed` pills; the active selection lifts onto pure white `--card` (`#ffffff` / `#0f2127`) with crisp ink and `--eh-primary` count badge.
-4. **Dot-Grid Edge Topology Panel (`.eh-dot-panel`)**: Muted slate panel (`#e6eff2` / `#162d35`) overlaid with a fine `16px` radial dot grid that frames regional PoP markers (`iad1`, `fra1`, `sin1`, `hnd1`, `sfo1`) and floating latency cards.
+4. **DOM-First Anycast PoP Routing Workbench (`.eh-workbench`)**: Studio-framed multi-band container pairing a crisp header bar (`GLOBAL ANYCAST EDGE MESH` · `38 / 38 PoPs online` · active release hash), 5 interactive HTML/DOM PoP region cards (`sfo1`, `iad1`, `fra1`, `sin1`, `hnd1`) on recessed `--eh-app-bg` with warm P95 latency micro-bars and upstream/downstream peer highlighting, a dedicated-gutter active routing-hop trace strip, and a flush deep teal-slate telemetry footer bar (never floating concentric SVG radar circles).
 5. **Action Pill Pair**: Always pair one filled pill (`.eh-pill-primary` on light stages or `.eh-pill-electric` on contrast cards) with a secondary outline pill (`border-[var(--eh-border-strong)]`) or soft `--secondary` pill.
 
 ---
@@ -110,3 +110,50 @@ Edgehost relies on `#ffffff` on `#f3f7f8` contrast and `1px` cool hairlines firs
 - Never place two filled primary cyan pills side by side in the same header or toolbar.
 - Never use `rounded-2xl`, `rounded-3xl`, `shadow-2xl`, `bg-black`, or generic purple/indigo/fuchsia gradients.
 - Never tint body copy in bright cyan; body prose stays `--foreground`, `--eh-ink-secondary`, or `--muted-foreground`.
+
+---
+
+## 6. Component State Recipes, Z-Index & Data-Viz Palette
+
+All component primitives below follow **Edgehost — Web Edge Cloud** full-pill actions paired with `var(--radius)` (`1rem`) containers (`--duration-fast: 150ms`, `--disabled-opacity: 0.48`) and bind 100% to semantic CSS custom properties so Light and Dark modes switch with zero hardcoded hex overrides.
+
+### Button State Recipes (`Primary` / `Secondary` / `Ghost`)
+- **Primary Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Secondary Button**: `inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Ghost Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+
+### Input State Recipes (`Default` / `Focus` / `Error` / `Disabled`)
+- **Default**: `w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-150`
+- **Focus**: `focus:border-[var(--focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25`
+- **Error (`aria-invalid="true"`)**: `border-[var(--destructive)] text-[var(--foreground)] focus:border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/25` paired with `text-xs text-[var(--destructive)]` inline message
+- **Disabled**: `disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:border-[var(--border)] disabled:opacity-[var(--disabled-opacity)]`
+
+### Badge & Card / Surface Recipes
+- **Neutral Badge**: `inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--muted-foreground)]`
+- **Semantic Status Badges**: Pair `text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10`, `text-[var(--warning)] border-[var(--warning)]/35 bg-[var(--warning)]/10`, and `text-[var(--destructive)] border-[var(--destructive)]/35 bg-[var(--destructive)]/10` with a `1.5` dot or Phosphor icon.
+- **Resting Card**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)]`
+- **Interactive / Elevated Surface**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--border-strong)]`
+- **Recessed Muted Panel**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]`
+
+### Z-Index Scale
+| Layer | Token / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Base Canvas** | `z-0` | Page background, subtle grids, ambient backdrop graphics |
+| **Content** | `z-10` | Cards, tables, forms, inline metric rails |
+| **Sticky Chrome** | `z-20` / `z-30` | Sticky topbars, table headers, pinned side rails |
+| **Floating Overlays** | `z-40` | Dropdown menus, popovers, combobox listboxes, tooltips |
+| **Dialogs & Palette** | `z-50` | Modal dialogs, slide-over drawers, `⌘K` command palette |
+| **Notifications** | `z-[60]` | Live toast banners (`role="status"` / `aria-live="polite"`) |
+| **Skip Navigation** | `z-[100]` | Keyboard-only `Skip to main content` focus target |
+
+### Data Visualization Palette (`--chart-1` .. `--chart-5`)
+
+| Token | Light Mode | Dark Mode | Semantic Series Role |
+| :--- | :--- | :--- | :--- |
+| `--chart-1` | `#0e7490` | `#22d3ee` | Primary series & lead KPI trend |
+| `--chart-2` | `#14b8a6` | `#2dd4bf` | Secondary comparison series |
+| `--chart-3` | `#0369a1` | `#38bdf8` | Positive / throughput / cohort series |
+| `--chart-4` | `#d97706` | `#fbbf24` | Warning / threshold / delta series |
+| `--chart-5` | `#be123c` | `#fb7185` | Anomaly / error / cap series |
+| `--chart-grid` | `rgba(15, 34, 40, 0.08)` | `rgba(237, 247, 249, 0.10)` | Horizontal/vertical axis hairlines |
+| `--chart-axis` | `#4a656e` | `#8ab0bb` | Tabular tick labels & legend captions |

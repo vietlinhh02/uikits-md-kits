@@ -299,7 +299,7 @@ export function CommandPalette({
                               item.status === "ready"
                                 ? "bg-[var(--chart-3)]"
                                 : item.status === "building"
-                                ? "bg-[var(--chart-4)] mo-dot-building vc-dot-building"
+                                ? "bg-[var(--chart-4)] mo-dot-building mo-dot-building"
                                 : "bg-[var(--destructive)]"
                             }`}
                           />

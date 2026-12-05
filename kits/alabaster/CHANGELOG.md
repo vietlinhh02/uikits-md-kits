@@ -5,7 +5,7 @@
 ### Added
 - `templates/CommandPalette.tsx`: 7th drop-in template providing a warm editorial `Cmd/Ctrl+K` command palette with live filtering across `Quick Prompts`, `Artifacts`, and `Navigation`, `ArrowUp`/`ArrowDown`/`Enter`/`Escape` keyboard controls, and automatic focus restoration.
 - Real compositor-only `@keyframes` in `tokens.css`: `alPaperRise`, `alDrawerSlide`, `alHaloPulse`, and `alSkeletonPulse`, plus `[data-offscreen="true"]` ambient animation pause guards and explicit `[data-theme="light"], .light` overrides.
-- Semantic Light & Dark callout tokens (`--cl-info-*`, `--cl-verified-*`, `--cl-terracotta-*`, `--cl-backdrop`, `--app-bg`, `--warning`) across `tokens.css`, `tokens/tokens.json` (51 leaf W3C DTCG tokens), `tokens/figma-variables.json` (20 Light/Dark variables), and `tokens/tailwind.css`.
+- Semantic Light & Dark callout tokens (`--al-info-*`, `--al-verified-*`, `--al-terracotta-*`, `--al-backdrop`, `--app-bg`, `--warning`) across `tokens.css`, `tokens/tokens.json` (51 leaf W3C DTCG tokens), `tokens/figma-variables.json` (20 Light/Dark variables), and `tokens/tailwind.css`.
 - Complete Commercial v2.2.0 specifications: expanded `SKILL.md`, `DESIGN.md`, `MOTION.md`, all 11 blueprints in `APP_PATTERNS.md`, 6 brand-locked editorial image-generation prompts referencing `/media/alabaster-editorial-desk.webp` in `ASSETS.md`, Playwright + CLI gates in `CHECKLIST.md`, plus upgraded `ACCESSIBILITY.md`, `DATA_VIZ.md`, `CONTENT.md`, `EVALS.md`, and `README.md`.
 
 ### Improved
@@ -18,11 +18,11 @@
 
 ### Added
 - `templates/ResearchSplitEditorial.tsx`: Warm oat `#f5f4ed` 50/50 editorial spotlight paired with a `1px` hairline publication index and `tabular-nums` dates.
-- Added `--cl-oat` (`#f5f4ed`), `--cl-focus-halo`, and `.cl-arrow-cta` chevron micro-slide tokens.
+- Added `--al-oat` (`#f5f4ed`), `--al-focus-halo`, and `.al-arrow-cta` chevron micro-slide tokens.
 
 ### Improved
 - `templates/ChatArtifactShell.tsx`: Replaced hardcoded light-mode hexes (`#d97757`, `#dedcd1`, `bg-white`, `#faf9f5`) with CSS variables (`var(--card)`, `var(--surface)`, `var(--border)`, `var(--accent)`, `var(--foreground)`) for full Dark Mode parity.
-- `tokens.css`: Removed `blur(6px)` lag from `.cl-reveal`, replacing with crisp `480ms cubic-bezier(0.165, 0.84, 0.44, 1)` compositor-only settle.
+- `tokens.css`: Removed `blur(6px)` lag from `.al-reveal`, replacing with crisp `480ms cubic-bezier(0.165, 0.84, 0.44, 1)` compositor-only settle.
 
 ## [2.0.0] - 2026-12-03
 

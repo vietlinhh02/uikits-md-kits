@@ -15,7 +15,7 @@ Verified domain icon set: `Gauge`, `Wind`, `ShieldCheck`, `SealCheck`, `SlidersH
 Physical automotive subjects MUST be rendered with verified local studio `.webp` photography or 3D renders stored under `public/media/` (`fetchPriority="high"` on the Hero LCP image, explicit locked `aspect-ratio: 16 / 9` or `16 / 10` for `CLS === 0`, `object-fit: cover`, descriptive `alt` text, and calibrated cinema-black directional scrims guaranteeing WCAG AA/AAA text legibility).
 
 Verified Hero Studio Plate:
-- `/media/hypercar-hero-cathedral.webp` — Exposed-carbon mid-engine hypercar resting under a narrow golden skylight shaft inside a cinema-black brutalist concrete cathedral with wet floor reflections.
+- `/images/hero-cathedral.webp` — Exposed-carbon mid-engine hypercar resting under a narrow golden skylight shaft inside a cinema-black brutalist concrete cathedral with wet floor reflections.
 
 ---
 

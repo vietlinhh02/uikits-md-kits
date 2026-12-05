@@ -6,49 +6,49 @@
   color-scheme: dark;
 
   /* Obsidian Precision Workspace Surface Ladder */
-  --ln-bg: #08090a;
-  --ln-surface-1: #0f1011;
-  --ln-surface-2: #141516;
-  --ln-surface-3: #191a1b;
-  --ln-surface-4: #222326;
-  --ln-surface-pill: #2e2e32;
+  --ob-bg: #08090a;
+  --ob-surface-1: #0f1011;
+  --ob-surface-2: #141516;
+  --ob-surface-3: #191a1b;
+  --ob-surface-4: #222326;
+  --ob-surface-pill: #2e2e32;
 
   /* Ink & Metallic Hierarchy */
-  --ln-ink: #f7f8f8;
-  --ln-silver: #d0d6e0;
-  --ln-muted: #8a8f98;
-  --ln-faint: #62666d;
+  --ob-ink: #f7f8f8;
+  --ob-silver: #d0d6e0;
+  --ob-muted: #8a8f98;
+  --ob-faint: #62666d;
 
   /* Brand Indigo & Utility Accents */
-  --ln-accent: #5e6ad2;
-  --ln-accent-hover: #6875e0;
-  --ln-highlight: #828fff;
-  --ln-cyan: #26b5ce;
-  --ln-amber: #f2994a;
-  --ln-green: #4cb782;
-  --ln-red: #eb5757;
+  --ob-accent: #5e6ad2;
+  --ob-accent-hover: #6875e0;
+  --ob-highlight: #828fff;
+  --ob-cyan: #26b5ce;
+  --ob-amber: #f2994a;
+  --ob-green: #4cb782;
+  --ob-red: #eb5757;
 
   /* Hairlines, Inset Depth & Stage Glow */
-  --ln-border: rgba(255, 255, 255, 0.08);
-  --ln-border-strong: rgba(255, 255, 255, 0.14);
-  --ln-inset-hairline: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --ln-shadow-tight:
+  --ob-border: rgba(255, 255, 255, 0.08);
+  --ob-border-strong: rgba(255, 255, 255, 0.14);
+  --ob-inset-hairline: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --ob-shadow-tight:
     0 8px 2px 0 rgba(0, 0, 0, 0),
     0 5px 2px 0 rgba(0, 0, 0, 0.01),
     0 3px 2px 0 rgba(0, 0, 0, 0.04),
     0 1px 1px 0 rgba(0, 0, 0, 0.07);
-  --ln-shadow-overlay: 0 24px 60px rgba(0, 0, 0, 0.55);
-  --ln-radial-stage: radial-gradient(
+  --ob-shadow-overlay: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --ob-radial-stage: radial-gradient(
     50% 50% at 50% 0%,
     rgba(255, 255, 255, 0.04) 0%,
     rgba(255, 255, 255, 0) 90%
   );
-  --ln-silver-gradient: linear-gradient(180deg, #ffffff 15%, #d0d6e0 100%);
-  --ln-focus-ring: 0 0 0 2px #08090a, 0 0 0 4px rgba(94, 106, 210, 0.75);
+  --ob-silver-gradient: linear-gradient(180deg, #ffffff 15%, #d0d6e0 100%);
+  --ob-focus-ring: 0 0 0 2px #08090a, 0 0 0 4px rgba(94, 106, 210, 0.75);
 
   /* Fonts */
-  --ln-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --ln-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --ob-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ob-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* shadcn/ui & Tailwind v4 Semantic Token Bridge */
   --background: #08090a;
@@ -98,43 +98,78 @@
   --chart-5: #eb5757;
   --chart-grid: rgba(255, 255, 255, 0.08);
   --chart-axis: #8a8f98;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #191a1b;
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --success: #4cb782;
+  --warning: #f2994a;
+
+  /* Backward-compatibility aliases */
+  --ln-bg: var(--ob-bg);
+  --ln-surface-1: var(--ob-surface-1);
+  --ln-surface-2: var(--ob-surface-2);
+  --ln-surface-3: var(--ob-surface-3);
+  --ln-surface-4: var(--ob-surface-4);
+  --ln-surface-pill: var(--ob-surface-pill);
+  --ln-ink: var(--ob-ink);
+  --ln-silver: var(--ob-silver);
+  --ln-muted: var(--ob-muted);
+  --ln-faint: var(--ob-faint);
+  --ln-accent: var(--ob-accent);
+  --ln-accent-hover: var(--ob-accent-hover);
+  --ln-highlight: var(--ob-highlight);
+  --ln-cyan: var(--ob-cyan);
+  --ln-amber: var(--ob-amber);
+  --ln-green: var(--ob-green);
+  --ln-red: var(--ob-red);
+  --ln-border: var(--ob-border);
+  --ln-border-strong: var(--ob-border-strong);
+  --ln-inset-hairline: var(--ob-inset-hairline);
+  --ln-shadow-tight: var(--ob-shadow-tight);
+  --ln-shadow-overlay: var(--ob-shadow-overlay);
+  --ln-radial-stage: var(--ob-radial-stage);
+  --ln-silver-gradient: var(--ob-silver-gradient);
+  --ln-focus-ring: var(--ob-focus-ring);
+  --ln-font-sans: var(--ob-font-sans);
+  --ln-font-mono: var(--ob-font-mono);
 }
 
 [data-theme="light"],
 .light {
   color-scheme: light;
 
-  --ln-bg: #fafafa;
-  --ln-surface-1: #ffffff;
-  --ln-surface-2: #f4f4f6;
-  --ln-surface-3: #eceef2;
-  --ln-surface-4: #e4e6eb;
-  --ln-surface-pill: #eceef2;
+  --ob-bg: #fafafa;
+  --ob-surface-1: #ffffff;
+  --ob-surface-2: #f4f4f6;
+  --ob-surface-3: #eceef2;
+  --ob-surface-4: #e4e6eb;
+  --ob-surface-pill: #eceef2;
 
-  --ln-ink: #111214;
-  --ln-silver: #3f434a;
-  --ln-muted: #5c606b;
-  --ln-faint: #777b86;
+  --ob-ink: #111214;
+  --ob-silver: #3f434a;
+  --ob-muted: #5c606b;
+  --ob-faint: #777b86;
 
-  --ln-accent: #5e6ad2;
-  --ln-accent-hover: #4c56b8;
-  --ln-highlight: #4c56b8;
-  --ln-cyan: #0891b2;
-  --ln-amber: #d97706;
-  --ln-green: #16a34a;
-  --ln-red: #d9383a;
+  --ob-accent: #5e6ad2;
+  --ob-accent-hover: #4c56b8;
+  --ob-highlight: #4c56b8;
+  --ob-cyan: #0891b2;
+  --ob-amber: #d97706;
+  --ob-green: #16a34a;
+  --ob-red: #d9383a;
 
-  --ln-border: rgba(17, 18, 20, 0.1);
-  --ln-border-strong: rgba(17, 18, 20, 0.16);
-  --ln-inset-hairline: inset 0 0 0 1px rgba(17, 18, 20, 0.05);
-  --ln-shadow-overlay: 0 20px 50px rgba(17, 18, 20, 0.12);
-  --ln-radial-stage: radial-gradient(
+  --ob-border: rgba(17, 18, 20, 0.1);
+  --ob-border-strong: rgba(17, 18, 20, 0.16);
+  --ob-inset-hairline: inset 0 0 0 1px rgba(17, 18, 20, 0.05);
+  --ob-shadow-overlay: 0 20px 50px rgba(17, 18, 20, 0.12);
+  --ob-radial-stage: radial-gradient(
     50% 50% at 50% 0%,
     rgba(94, 106, 210, 0.06) 0%,
     rgba(94, 106, 210, 0) 90%
   );
-  --ln-silver-gradient: linear-gradient(180deg, #111214 15%, #3f434a 100%);
-  --ln-focus-ring: 0 0 0 2px #fafafa, 0 0 0 4px rgba(94, 106, 210, 0.65);
+  --ob-silver-gradient: linear-gradient(180deg, #111214 15%, #3f434a 100%);
+  --ob-focus-ring: 0 0 0 2px #fafafa, 0 0 0 4px rgba(94, 106, 210, 0.65);
 
   --background: #fafafa;
   --foreground: #111214;
@@ -167,6 +202,39 @@
   --chart-5: #d9383a;
   --chart-grid: rgba(17, 18, 20, 0.08);
   --chart-axis: #5c606b;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #eceef2;
+  --border-strong: rgba(17, 18, 20, 0.16);
+  --success: #16a34a;
+  --warning: #d97706;
+  --disabled-opacity: 0.45;
+
+  /* Backward-compatibility aliases */
+  --ln-bg: var(--ob-bg);
+  --ln-surface-1: var(--ob-surface-1);
+  --ln-surface-2: var(--ob-surface-2);
+  --ln-surface-3: var(--ob-surface-3);
+  --ln-surface-4: var(--ob-surface-4);
+  --ln-surface-pill: var(--ob-surface-pill);
+  --ln-ink: var(--ob-ink);
+  --ln-silver: var(--ob-silver);
+  --ln-muted: var(--ob-muted);
+  --ln-faint: var(--ob-faint);
+  --ln-accent: var(--ob-accent);
+  --ln-accent-hover: var(--ob-accent-hover);
+  --ln-highlight: var(--ob-highlight);
+  --ln-cyan: var(--ob-cyan);
+  --ln-amber: var(--ob-amber);
+  --ln-green: var(--ob-green);
+  --ln-red: var(--ob-red);
+  --ln-border: var(--ob-border);
+  --ln-border-strong: var(--ob-border-strong);
+  --ln-inset-hairline: var(--ob-inset-hairline);
+  --ln-shadow-overlay: var(--ob-shadow-overlay);
+  --ln-radial-stage: var(--ob-radial-stage);
+  --ln-silver-gradient: var(--ob-silver-gradient);
+  --ln-focus-ring: var(--ob-focus-ring);
 }
 
 /* Compositor-Only Motion Keyframes */
@@ -220,6 +288,7 @@
 }
 
 /* Structural & Surface Primitives */
+.ob-root,
 .ln-root {
   background-color: var(--background);
   color: var(--foreground);
@@ -228,33 +297,39 @@
   -webkit-font-smoothing: antialiased;
 }
 
+.ob-hairline,
 .ln-hairline {
   border: 1px solid var(--border);
 }
 
+.ob-panel,
 .ln-panel {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--ln-inset-hairline);
+  box-shadow: var(--ob-inset-hairline);
 }
 
+.ob-panel-elevated,
 .ln-panel-elevated {
   background-color: var(--popover);
   border: 1px solid var(--input);
-  box-shadow: var(--ln-shadow-tight), var(--ln-shadow-overlay);
+  box-shadow: var(--ob-shadow-tight), var(--ob-shadow-overlay);
 }
 
+.ob-stage-glow,
 .ln-stage-glow {
-  background-image: var(--ln-radial-stage);
+  background-image: var(--ob-radial-stage);
 }
 
+.ob-silver-text,
 .ln-silver-text {
-  background: var(--ln-silver-gradient);
+  background: var(--ob-silver-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.ob-cta-primary,
 .ln-cta-primary {
   background-color: var(--accent);
   color: var(--accent-foreground);
@@ -264,38 +339,47 @@
     transform var(--duration-fast) var(--ease-snap);
 }
 
+.ob-cta-primary:hover,
 .ln-cta-primary:hover {
-  background-color: var(--ln-accent-hover);
+  background-color: var(--ob-accent-hover);
 }
 
+.ob-row-hover,
 .ln-row-hover {
   transition: background-color var(--duration-fast) ease;
 }
 
+.ob-row-hover:hover,
 .ln-row-hover:hover {
   background-color: var(--secondary);
 }
 
+.ob-arrow-cta svg,
 .ln-arrow-cta svg,
+.ob-arrow-cta .ob-chevron,
 .ln-arrow-cta .ln-chevron {
   transition: transform 200ms var(--ease-snap);
 }
 
+.ob-arrow-cta:hover svg,
 .ln-arrow-cta:hover svg,
+.ob-arrow-cta:hover .ob-chevron,
 .ln-arrow-cta:hover .ln-chevron {
   transform: translateX(3px);
 }
 
 /* Motion Primitives */
+html.js-ready .ob-reveal:not(.is-in),
 html.js-ready .ln-reveal:not(.is-in) {
   opacity: 0;
   transform: translateY(10px);
 }
 
+html.js-ready .ob-reveal.is-in,
 html.js-ready .ln-reveal.is-in {
   opacity: 1;
   transform: translateY(0);
-  animation: obReveal var(--duration-slow) var(--ease-out) var(--ln-delay, 0ms) both;
+  animation: obReveal var(--duration-slow) var(--ease-out) var(--ob-delay, var(--ln-delay, 0ms)) both;
 }
 
 .ob-cmdk-pop {
@@ -314,7 +398,7 @@ html.js-ready .ln-reveal.is-in {
   left: 0;
   height: 1px;
   width: 38%;
-  background: linear-gradient(90deg, transparent, var(--ln-highlight), transparent);
+  background: linear-gradient(90deg, transparent, var(--ob-highlight), transparent);
   animation: obBeamSweep 3.2s var(--ease-out) infinite;
   pointer-events: none;
 }
@@ -343,8 +427,11 @@ html.js-ready .ln-reveal.is-in {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ob-reveal,
   .ln-reveal,
+  html.js-ready .ob-reveal:not(.is-in),
   html.js-ready .ln-reveal:not(.is-in),
+  html.js-ready .ob-reveal.is-in,
   html.js-ready .ln-reveal.is-in {
     opacity: 1;
     transform: none;
@@ -356,16 +443,22 @@ html.js-ready .ln-reveal.is-in {
   .ob-skeleton {
     animation: none;
   }
+  .ob-arrow-cta svg,
   .ln-arrow-cta svg,
+  .ob-arrow-cta .ob-chevron,
   .ln-arrow-cta .ln-chevron,
+  .ob-cta-primary,
   .ln-cta-primary,
+  .ob-row-hover,
   .ln-row-hover {
     transition: none;
   }
 }
 
 @media (scripting: none) {
+  .ob-reveal,
   .ln-reveal,
+  html.js-ready .ob-reveal:not(.is-in),
   html.js-ready .ln-reveal:not(.is-in) {
     opacity: 1;
     transform: none;

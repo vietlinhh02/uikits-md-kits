@@ -7,7 +7,7 @@ Complete 11-screen architectural reference for **Touring Motorsport** unified ar
 ## 1. Sculptural Motorsport Showcase (`Home`)
 
 - **Sticky `2px` Header**: Satin-graphite `#0c0e12` bar with tri-tone emblem, 6 navigation links (`Home`, `Atelier`, `Track Days`, `Commissions`, `Settings`, `Docs`), `⌘K` search button, theme switch, and motorsport-cobalt `Configure` CTA. Cleanly adapts to a 2-row zero-overlap layout at `<= 1160px` drawer widths and compact mobile controls at `<= 520px`.
-- **Chassis Plinth & Live SVG Tachometer**: Locked `16:9` studio render `/media/touring-hero-motorsport.webp` (`fetchPriority="high"`, `CLS === 0`) paired with an interactive **Powertrain Tachometer Workbench** switching live between `Road`, `Sport`, and `Track` maps (updating RPM sweep, HP, Torque Nm, 0–100s, and top speed in `km/h` or `mph`).
+- **Chassis Plinth & Live SVG Tachometer**: Locked `16:9` studio render `/images/hero-motorsport.webp` (`fetchPriority="high"`, `CLS === 0`) paired with an interactive **Powertrain Tachometer Workbench** switching live between `Road`, `Sport`, and `Track` maps (updating RPM sweep, HP, Torque Nm, 0–100s, and top speed in `km/h` or `mph`).
 - **Engineering Pillar Strip**: 3 sharp `2px` cards (`Twin-Turbo Flat-Six`, `Carbon Monocoque`, `Active Aero Wing`) routing directly into `Atelier` and `Track Days`.
 
 ## 2. Bespoke Motorsport Configurator (`Atelier` / Workspace)
@@ -39,7 +39,7 @@ Complete 11-screen architectural reference for **Touring Motorsport** unified ar
 
 ## 6. Quickstart & Spec Docs (`Docs`)
 
-- Copyable CLI & shadcn registry commands, verified WCAG contrast matrix, `2px` machined corner guide, and `target="_top"` links back to `/kits/touring#install-pack` and `/kits/touring#skill-files`.
+- Copyable CLI & shadcn registry commands, verified WCAG contrast matrix, `2px` machined corner guide, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Commission Tiers (`Commissions` / Pricing)
 
@@ -62,4 +62,4 @@ Complete 11-screen architectural reference for **Touring Motorsport** unified ar
 
 ## 11. Global Footer
 
-- Crisp `1px` top border, optional tri-tone emblem, version tag, all 6 screen links, pack resource links (`target="_top"`), and `Back to top` control.
+- Crisp `1px` top border, optional tri-tone emblem, version tag, all 6 screen links, standard internal documentation & resource links (`/docs`, `/settings`), and `Back to top` control.

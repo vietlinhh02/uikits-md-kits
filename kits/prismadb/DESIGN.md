@@ -127,3 +127,42 @@ Load `Space Grotesk` (`500`, `600`), `Inter` (`400`, `500`, `600`), and `JetBrai
 | Bind Dark-mode `#2dd4bf` teal and `#818cf8` indigo backgrounds strictly to `#0c1017` foreground ink (`>= 6.39:1`). | Put `#ffffff` white ink on dark-mode `#2dd4bf` teal buttons (fails contrast at `1.92:1`). |
 | Render all latency figures (`3.4 ms`), row counts (`612,400`), pool metrics (`42/100`), and code gutters in `.pm-mono`. | Let live telemetry or SQL execution timers jitter horizontally with proportional digits. |
 | Keep every TSX template 100% bound to semantic CSS variables so Light ↔ Dark switching is instant. | Hardcode `#ffffff`, `#111827`, `#0f766e`, or `bg-zinc-950` inside reusable React components. |
+
+---
+
+## 7. Component State Recipes, Z-Index & Data-Viz Palette
+
+All component primitives below follow **Prismadb — TypeScript ORM** full-pill actions paired with `var(--radius)` (`0.75rem`) containers (`--duration-fast: 140ms`, `--disabled-opacity: 0.48`) and bind 100% to semantic CSS custom properties so Light and Dark modes switch with zero hardcoded hex overrides.
+
+### Button State Recipes (`Primary` / `Secondary` / `Ghost`)
+- **Primary Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Secondary Button**: `inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Ghost Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+
+### Input State Recipes (`Default` / `Focus` / `Error` / `Disabled`)
+- **Default**: `w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-150`
+- **Focus**: `focus:border-[var(--focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25`
+- **Error (`aria-invalid="true"`)**: `border-[var(--destructive)] text-[var(--foreground)] focus:border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/25` paired with `text-xs text-[var(--destructive)]` inline message
+- **Disabled**: `disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:border-[var(--border)] disabled:opacity-[var(--disabled-opacity)]`
+
+### Badge & Card / Surface Recipes
+- **Neutral Badge**: `inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--muted-foreground)]`
+- **Semantic Status Badges**: Pair `text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10`, `text-[var(--warning)] border-[var(--warning)]/35 bg-[var(--warning)]/10`, and `text-[var(--destructive)] border-[var(--destructive)]/35 bg-[var(--destructive)]/10` with a `1.5` dot or Phosphor icon.
+- **Resting Card**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)]`
+- **Interactive / Elevated Surface**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--border-strong)]`
+- **Recessed Muted Panel**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]`
+
+### Z-Index Scale
+| Layer | Token / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Base Canvas** | `z-0` | Page background, subtle grids, ambient backdrop graphics |
+| **Content** | `z-10` | Cards, tables, forms, inline metric rails |
+| **Sticky Chrome** | `z-20` / `z-30` | Sticky topbars, table headers, pinned side rails |
+| **Floating Overlays** | `z-40` | Dropdown menus, popovers, combobox listboxes, tooltips |
+| **Dialogs & Palette** | `z-50` | Modal dialogs, slide-over drawers, `⌘K` command palette |
+| **Notifications** | `z-[60]` | Live toast banners (`role="status"` / `aria-live="polite"`) |
+| **Skip Navigation** | `z-[100]` | Keyboard-only `Skip to main content` focus target |
+
+### Data Visualization & Backbone Bridge Tokens
+- Bind all charts, sparklines, and status meters to `--chart-1` through `--chart-5`, with structural gridlines on `--chart-grid` (Light `rgba(17, 24, 39, 0.08)` / Dark `rgba(243, 246, 250, 0.09)`) and tabular axis labels on `--chart-axis` (Light `#4b5563` / Dark `#94a3b8`).
+- Recessed control surfaces and secondary table headers bind to `--surface-muted` (Light `#f3f4f6` / Dark `#1c2433`) and elevated framing borders bind to `--border-strong` (Light `#d1d5db` / Dark `#334155`).

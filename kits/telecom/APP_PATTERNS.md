@@ -43,7 +43,7 @@ Grouped cleanly by target screen with draft state, **Save Changes** confirmation
 ## §6. Carrier API & Provisioning Docs (`Docs`)
 
 - Quickstart CLI (`npx uikits-md@latest add telecom --platform all --out .`) and shadcn registry install (`npx shadcn@latest add https://uikits.tech/r/telecom.json`) blocks with real copy confirmation and explicit clipboard failure notice.
-- Token reference table, 7-template architecture map, and `target="_top"` links back to `/kits/telecom#install-pack` and `/kits/telecom#skill-files`.
+- Token reference table, 7-template architecture map, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## §7. Business SLA Pricing (`Business SLA`)
 

@@ -31,10 +31,10 @@ npm install @phosphor-icons/react
 | **Surface 2** | `--secondary` / `--popover` | `#141516` | `#f4f4f6` |
 | **Surface 3** | `--muted` | `#191a1b` | `#eceef2` |
 | **Primary Ink** | `--foreground` | `#f7f8f8` | `#111214` |
-| **Silver Secondary** | `--ln-silver` | `#d0d6e0` | `#3f434a` |
+| **Silver Secondary** | `--ob-silver` | `#d0d6e0` | `#3f434a` |
 | **Muted Ink** | `--muted-foreground` | `#8a8f98` | `#5c606b` |
 | **Precision Accent** | `--accent` | `#5e6ad2` | `#5e6ad2` |
-| **Highlight** | `--ln-highlight` | `#828fff` | `#4c56b8` |
+| **Highlight** | `--ob-highlight` | `#828fff` | `#4c56b8` |
 | **Destructive** | `--destructive` | `#eb5757` | `#d9383a` |
 
 ## Stack & Compatibility
@@ -52,7 +52,7 @@ npm install @phosphor-icons/react
 
 ## Quick Setup
 
-1. Load `Inter` (`400`, `500`, `600`) and `JetBrains_Mono` in `src/app/layout.tsx` and apply `.ln-root`.
+1. Load `Inter` (`400`, `500`, `600`) and `JetBrains_Mono` in `src/app/layout.tsx` and apply `.ob-root`.
 2. Import `tokens.css` and `tokens/tailwind.css` after `@import "tailwindcss";` in `src/app/globals.css`.
 3. Compose screens using the 7 templates in `templates/` and pair with `registry/backbone/` as needed.
 4. Run `npx uikits-md check obsidian --dir .` before shipping.

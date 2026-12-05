@@ -17,3 +17,18 @@ Run these 6 automated and visual verification assertions whenever building or mo
 6. **Responsive Drawer & Keyboard Audit (`390px`, `768px`, `1440px`)**:
    - Verify `0px` horizontal overflow and zero overlapping header controls across `390px`, `768px`, `1024px`, and `1440px`.
    - Test `Tab` skip link, `Cmd/Ctrl+K` palette with nested `Escape`, and capture-phase `Escape` inside custom Language Select dropdown.
+
+---
+
+## 100-Point Grading Rubric (Synthesizer — AI Voice Lab)
+
+Ship only at **>= 90 / 100** with **0** P0 disqualifiers (contrast failure, broken media, undefined CSS variables, third-party brand leak, or CLI/TypeScript error).
+
+| Dimension | Max Score | Passing Criteria |
+| :--- | :---: | :--- |
+| **Tokens** | **25** | Exact Light (`#fafaf9` / `#ffffff` / `#101014` / `#101014`) & Dark (`#0c0c0e` / `#16161a` / `#f5f5f7` / `#f5f5f7`) semantic parity; full Backbone Bridge Tokens (`--surface-muted`, `--border-strong`, `--success`, `--warning`, `--focus-ring`, `--disabled-opacity`, `--chart-1..5`, `--chart-grid`, `--chart-axis`); zero undefined `var(--*)` references; exact `0.75rem` (`rounded`) geometry. |
+| **Accessibility** | **25** | `0` `@axe-core/playwright` WCAG 2.2 AA violations across Light & Dark modes; verified `>= 4.5:1` body contrast; keyboard skip link (`#main-content`); visible `2px` `--focus-ring` outlines; nested `Escape` dismissal & focus restoration on overlays; `@media (forced-colors: active)` support. |
+| **Motion** | **15** | Compositor-only animations matching registered profiles (`waveform-oscillate`, `playhead-smooth-flow`, `slider-detent-snap`, `voice-card-lift`, `pill-invert-press`); `ScrollReveal` (`.sy-reveal`) leaves `0` stuck `opacity: 0` elements after scrolling; `[data-offscreen="true"]` pauses repeating ambient keyframes; `@media (prefers-reduced-motion: reduce)` and `@media (scripting: none)` verified. |
+| **Hygiene** | **20** | `npx uikits-md check synthesizer --dir .` exits `0`; `tsc --noEmit` exits `0`; `100%` `@phosphor-icons/react` icons (zero `lucide-react`); zero banned classes (`rounded-3xl`, `rounded-2xl`, `shadow-2xl`, `bg-black`); zero hardcoded `#hex` UI overrides; zero third-party trademarks, preview links, or external placeholder URLs. |
+| **Craft** | **15** | Authentic **Synthesizer — AI Voice Lab** visual hierarchy (`Instrument Serif` display, `Plus Jakarta Sans` UI, `JetBrains Mono` `tabular-nums`); zero horizontal overflow at `390px`, `768px`, and `1440px`; DOM-first dense tables/metric rails or verified local `.webp` photography (`naturalWidth > 0`, `CLS === 0`) with zero clipart SVGs. |
+| **Total** | **100** | **Minimum Passing Score: 90 / 100** |

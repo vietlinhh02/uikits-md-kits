@@ -11,7 +11,7 @@ npx uikits-md add alabaster --platform all --out .
 
 ### 2. Via shadcn CLI Registry
 ```bash
-npx shadcn@latest add https://uikits.md/r/alabaster.json
+npx shadcn@latest add https://uikits.tech/r/alabaster.json
 ```
 
 ### 3. Via `uikits-md` MCP Server
@@ -36,8 +36,8 @@ npm install @phosphor-icons/react
 | Primary Ink | `#141413` | `#f5f3ec` | `--foreground` |
 | Muted Stone Ink | `#5e5d59` | `#a8a49b` | `--muted-foreground` |
 | Terracotta Accent | `#d97757` | `#e08868` | `--accent` |
-| Editorial Slate Blue | `#6a9bcc` | `#7db0e0` | `--cl-info` / `--chart-2` |
-| Sage Olive Verified | `#788c5d` | `#92a874` | `--cl-verified` / `--chart-3` |
+| Editorial Slate Blue | `#6a9bcc` | `#7db0e0` | `--al-info` / `--chart-2` |
+| Sage Olive Verified | `#788c5d` | `#92a874` | `--al-verified` / `--chart-3` |
 | Hairline Border | `#dedcd1` | `#3a3832` | `--border` |
 
 ## Included Files

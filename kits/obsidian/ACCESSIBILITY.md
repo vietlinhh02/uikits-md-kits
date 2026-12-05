@@ -19,5 +19,5 @@ Every marketing page, workspace shell, command palette, pricing rail, and teleme
 
 ## 4. Reduced Motion, No-JS & Data-Viz Fallbacks
 - `@media (prefers-reduced-motion: reduce)` disables `obReveal`, `obCmdkPop`, `obBeamSweep`, `obSkeletonShimmer`, and hover transitions; `<ScrollReveal />` reveals immediately on mount when reduced motion is active.
-- `@media (scripting: none)` guarantees `.ln-reveal` content stays visible (`opacity: 1; transform: none`).
+- `@media (scripting: none)` guarantees `.ob-reveal` content stays visible (`opacity: 1; transform: none`).
 - `<Sparkline />` sets `role="img"` and a descriptive `aria-label`; full multi-series charts MUST provide an accompanying `<table className="sr-only">` data summary.

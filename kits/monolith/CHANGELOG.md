@@ -21,7 +21,7 @@
 
 ### Added
 - `templates/BlueprintGridHero.tsx`: 12-column / 4-column orthogonal `1px` blueprint grid hero with `+` corner crosshairs, `-45deg` diagonal hatched spacer band, and `-0.055em` display tracking.
-- Empirical tokens in `tokens.css`: `--vc-blue: #0072f5`, `--vc-slate-muted: #4d4d4d`, `--vc-customers-bg: #ebebeb`, `.vc-blueprint-grid`, `.vc-hatched-band`, `--vc-ease-expo`, and `--vc-ease-snap`.
+- Empirical tokens in `tokens.css`: `--mo-blue: #0072f5`, `--mo-slate-muted: #4d4d4d`, `--mo-customers-bg: #ebebeb`, `.mo-blueprint-grid`, `.mo-hatched-band`, `--mo-ease-expo`, and `--mo-ease-snap`.
 
 ### Improved
 - `templates/DeploymentShell.tsx` & `templates/DeployStatusPill.tsx`: Replaced hardcoded light-mode hexes (`#eaeaea`, `#171717`, `#fafafa`, `bg-white`) with CSS variables (`var(--border)`, `var(--foreground)`, `var(--surface)`, `var(--card)`) for full Dark Mode parity.

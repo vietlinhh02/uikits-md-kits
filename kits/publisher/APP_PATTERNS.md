@@ -43,7 +43,7 @@ Complete 11-screen architectural blueprint unified around one coherent independe
 
 ## 7. Documentation & Install Hub (`Docs`)
 - CLI (`npx uikits-md add publisher --platform all --out .`) and registry (`npx shadcn@latest add https://uikits.tech/r/publisher.json`) quickstart snippets with clipboard copy confirmation and visible fallback error state if clipboard API access is blocked.
-- Complete 7-template inventory, core token matrix, and direct top-level links back to `/kits/publisher#install-pack` and `/kits/publisher#skill-files`.
+- Complete 7-template inventory, core token matrix, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 8. Authentication (`Studio Sign-In`)
 - Clean single-column centered card (`max-width: 420px`) on `#f3f5f8` slate ground: email field with explicit `<label>`, validation errors in `var(--destructive)`, magic-link confirmation state clearly marked as simulated in preview environments, and focus-visible `2px` growth-green outlines.

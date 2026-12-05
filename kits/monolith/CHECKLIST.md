@@ -47,7 +47,7 @@ assert page.evaluate("""() => {
   const broken = Array.from(document.querySelectorAll('img')).filter(
     (img) => !img.complete || img.naturalWidth === 0
   );
-  const stuck = Array.from(document.querySelectorAll('.vc-reveal, .mo-reveal')).filter(
+  const stuck = Array.from(document.querySelectorAll('.mo-reveal, .mo-reveal')).filter(
     (el) => parseFloat(getComputedStyle(el).opacity) < 0.99
   );
   const overflow = document.documentElement.scrollWidth > window.innerWidth;

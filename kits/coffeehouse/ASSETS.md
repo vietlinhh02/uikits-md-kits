@@ -17,7 +17,7 @@ Stroke weight guidance: `weight="regular"` (`18px–20px`) for nav and menu acti
 **NEVER** draw coffee cups, espresso machines, ceramic pitchers, latte art, croissants, pastries, cafés, or people using primitive `<svg>` polygons, circles, or outline clipart.
 
 - Every physical beverage, roast bag, bakery item, and café interior MUST render verified local `.webp` studio photography stored under `/media/`.
-- **Hero LCP Image Standard**: Embed `/media/coffeehouse-hero-pour.webp` via `<img>` with `fetchPriority="high"`, explicit `width`/`height` or locked CSS `aspect-ratio: 4 / 3` (`CLS === 0`), `object-fit: cover`, descriptive `alt` text, and a calibrated bottom dark-espresso scrim (`rgba(18, 34, 29, 0.82)`) wherever caption badges overlay the photograph.
+- **Hero LCP Image Standard**: Embed `/images/hero-pour.webp` via `<img>` with `fetchPriority="high"`, explicit `width`/`height` or locked CSS `aspect-ratio: 4 / 3` (`CLS === 0`), `object-fit: cover`, descriptive `alt` text, and a calibrated bottom dark-espresso scrim (`rgba(18, 34, 29, 0.82)`) wherever caption badges overlay the photograph.
 - **Zero Stock Placeholders**: Never embed external stock placeholder URLs or empty dashed image boxes anywhere in templates or previews.
 
 ---

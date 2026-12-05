@@ -60,3 +60,162 @@
 Both CSS and React primitives enforce reduced motion automatically:
 - **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` immediately sets `opacity: 1`, `transform: none`, `transition: none`, and `animation: none !important` across `.kk-reveal`, `.kk-btn-primary`, `.kk-arrow-cta`, `.kk-fade-rise`, `.kk-sweep`, `.kk-marquee`, and `.kk-skeleton`.
 - **React Hooks (`ScrollReveal.tsx`)**: Checks `window.matchMedia("(prefers-reduced-motion: reduce)").matches` synchronously on mount and jumps straight to `visible = true` while preserving instant state feedback on Express Pay, promo application, and batch label dispatch buttons.
+
+---
+
+## 5. Reference CSS Primitives & ScrollReveal Contract
+
+Registered **Kiosk — Commerce Platform** motion profiles: `checkout-slide`, `revenue-rise`, `pill-spring`, `merchant-marquee`, `shimmer-sweep`. All primitives animate compositor-only properties (`transform`, `opacity`), pause ambient loops when `[data-offscreen="true"]`, and disable motion immediately under `prefers-reduced-motion: reduce`.
+
+### A. Kit Motion Tokens, Keyframes & Reduced-Motion Guard (`tokens.css`)
+
+```css
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-expo: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-slide: cubic-bezier(0.26, 1, 0.48, 1);
+  --ease-out: var(--ease-expo);
+}
+
+@keyframes kkFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kkSweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+html.js-ready .kk-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--kk-delay, 0ms);
+}
+
+html.js-ready .kk-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-offscreen="true"] *,
+[data-offscreen="true"].kk-marquee,
+[data-offscreen="true"].kk-sweep,
+[data-offscreen="true"].kk-skeleton {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .kk-reveal,
+  .kk-reveal,
+  .kk-btn-primary,
+  .kk-arrow-cta svg,
+  .kk-arrow-cta .kk-chevron,
+  .kk-fade-rise,
+  .kk-sweep,
+  .kk-marquee,
+  .kk-skeleton {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none !important;
+  }
+}
+```
+
+### B. Progressive `ScrollReveal` & Offscreen Pause (`IntersectionObserver`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-ready");
+    const el = ref.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the initial viewport
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--kk-delay": `${delayMs}ms` } as CSSProperties}
+      className={`kk-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// Toggle data-offscreen="true" on ambient containers to pause repeating keyframes offscreen
+useEffect(() => {
+  const el = ambientRef.current;
+  if (!el || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => el.setAttribute("data-offscreen", entry.isIntersecting ? "false" : "true"),
+    { threshold: 0 }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}, []);
+```

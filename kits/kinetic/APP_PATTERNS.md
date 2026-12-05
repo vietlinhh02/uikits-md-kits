@@ -37,7 +37,7 @@ Complete 11-screen architectural reference for building visual website studios, 
 
 ## 6. Quickstart & Token Reference (`Docs`)
 
-- Copyable CLI (`npx uikits-md@latest add kinetic`) and shadcn registry (`https://uikits.tech/r/kinetic.json`) snippets with clipboard status and fallback messaging, dual-mode WCAG contrast table, motion primitive index, and `target="_top"` links back to `/kits/kinetic#install-pack` and `/kits/kinetic#skill-files`.
+- Copyable CLI (`npx uikits-md@latest add kinetic`) and shadcn registry (`https://uikits.tech/r/kinetic.json`) snippets with clipboard status and fallback messaging, dual-mode WCAG contrast table, motion primitive index, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Studio Plans (`Pricing`)
 
@@ -60,4 +60,4 @@ Complete 11-screen architectural reference for building visual website studios, 
 
 ## 11. Global Footer
 
-- Studio hairline top border, Kinetic mark & version badge, direct screen links, pack resource links (`target="_top"`), and smooth `Back to top` control.
+- Studio hairline top border, Kinetic mark & version badge, direct screen links, standard internal documentation & resource links (`/docs`, `/settings`), and smooth `Back to top` control.

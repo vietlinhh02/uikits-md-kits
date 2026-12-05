@@ -22,7 +22,7 @@ Always consume semantic chart CSS custom properties so visualizations adapt clea
 - **Forbidden**: Multi-hue rainbow gradients, drop-shadowed SVG paths, unaligned proportional numbers, or hardcoded dark hex strokes.
 
 ## 3. States & Screen-Reader Accessibility
-- **Loading**: Render matching chart-height `.ob-skeleton` blocks inside an `ln-panel`.
+- **Loading**: Render matching chart-height `.ob-skeleton` blocks inside an `ob-panel`.
 - **Empty**: Display a calm hairline frame explaining `No cycle telemetry recorded yet` with a filter-reset action.
 - **Error**: Show a `var(--destructive)` bordered callout with `Retry telemetry fetch`.
 - **A11y Fallback**: Every `<Sparkline />` sets `role="img"` + descriptive `aria-label` (e.g., `"Cycle 24 velocity: 12 to 48 issues completed"`). Full multi-series charts MUST include a sibling `<table className="sr-only">` summarizing series points for screen readers.

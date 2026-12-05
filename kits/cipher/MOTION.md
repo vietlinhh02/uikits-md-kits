@@ -62,3 +62,164 @@ Continuous GPU animations waste battery and frame budget when scrolled out of vi
 Both CSS and React hooks MUST enforce reduced motion automatically:
 - **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` forces `opacity: 1; transform: none; transition: none; animation: none;` across `.cp-reveal`, `.cp-btn-primary`, `.cp-arrow-cta`, `.cp-accordion-body`, `.cp-sheen-sweep::after`, `.cp-live-dot`, and `.cp-skeleton`.
 - **React (`templates/ScrollReveal.tsx`)**: Evaluates `window.matchMedia("(prefers-reduced-motion: reduce)").matches` inside `useEffect` and immediately sets `visible = true` without attaching an `IntersectionObserver` or delaying visibility.
+
+---
+
+## 5. Reference CSS Primitives & ScrollReveal Contract
+
+Registered **Cipher — Developer API Craft** motion profiles: `metallic-sheen-sweep`, `api-stream-reveal`, `pill-hover-glow`, `panel-drawer-snap`, `telemetry-pulse`. All primitives animate compositor-only properties (`transform`, `opacity`), pause ambient loops when `[data-offscreen="true"]`, and disable motion immediately under `prefers-reduced-motion: reduce`.
+
+### A. Kit Motion Tokens, Keyframes & Reduced-Motion Guard (`tokens.css`)
+
+```css
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 440ms;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-bento: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: var(--ease-expo);
+}
+
+@keyframes cpFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cpSweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+html.js-ready .cp-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--cp-delay, 0ms);
+}
+
+html.js-ready .cp-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-offscreen="true"] .cp-sheen-sweep::after,
+[data-offscreen="true"] .cp-live-dot,
+[data-offscreen="true"] .cp-skeleton,
+.cp-sheen-sweep[data-offscreen="true"]::after,
+.cp-live-dot[data-offscreen="true"],
+.cp-skeleton[data-offscreen="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .cp-reveal,
+  .cp-reveal,
+  .cp-btn-primary,
+  .cp-arrow-cta svg,
+  .cp-arrow-cta .cp-chevron,
+  .cp-accordion-body,
+  .cp-sheen-sweep::after,
+  .cp-live-dot,
+  .cp-skeleton {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+```
+
+### B. Progressive `ScrollReveal` & Offscreen Pause (`IntersectionObserver`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-ready");
+    const el = ref.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the initial viewport
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--cp-delay": `${delayMs}ms` } as CSSProperties}
+      className={`cp-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// Toggle data-offscreen="true" on ambient containers to pause repeating keyframes offscreen
+useEffect(() => {
+  const el = ambientRef.current;
+  if (!el || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => el.setAttribute("data-offscreen", entry.isIntersecting ? "false" : "true"),
+    { threshold: 0 }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}, []);
+```

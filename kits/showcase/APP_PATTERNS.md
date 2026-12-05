@@ -9,7 +9,7 @@ Complete 11-screen architectural reference for building visual discovery hubs, d
 - **Navigation Header**: Sticky `#ffffff` bar with Showcase emblem, compact nav links (`Home`, `Explore`, `Talent`, `Hiring Pro`, `Settings`, `Docs`), `⌘K` search pill trigger, and glossy black primary pill (`Post a Brief`). At drawer/tablet widths (`<= 1160px`), wraps cleanly to a 2-row header with horizontally scrollable nav rail and zero overlapping controls.
 - **Asymmetric Exhibition Hero**:
   - Left column: Audience pill switch (`Explore Work` / `Hire Studios`), `Instrument Serif` headline with italicized rose-crimson focal discipline (`Discover tactile craft in *3D sculpture*`), quick discipline filter pills, and primary CTA (`Explore Curated Shots`).
-  - Right column: Locked `4:3` hero plinth displaying verified studio render `/media/showcase-hero-sculpture.webp` (`fetchPriority="high"`, `CLS === 0`), floating author capsule (`Sora Atelier · Featured Pick`), and interactive 5-dot swatch strip that copies palette hex codes inline.
+  - Right column: Locked `4:3` hero plinth displaying verified studio render `/images/hero-sculpture.webp` (`fetchPriority="high"`, `CLS === 0`), floating author capsule (`Sora Atelier · Featured Pick`), and interactive 5-dot swatch strip that copies palette hex codes inline.
 - **Curated Preview Wall**: 6-shot featured gallery strip with live Heart bounce, Save bookmark toggle, and click-to-inspect palette modal.
 
 ## 2. Visual Masonry Workspace (`Explore`)
@@ -39,7 +39,7 @@ Complete 11-screen architectural reference for building visual discovery hubs, d
 
 ## 6. Documentation & Token Reference (`Docs`)
 
-- Quickstart CLI (`npx uikits-md@latest add showcase`), shadcn registry install (`https://uikits.tech/r/showcase.json`) with clipboard feedback and fallback error notice, live color swatch contrast table, typography specimen, and direct links back to `/kits/showcase#install-pack` and `/kits/showcase#skill-files`.
+- Quickstart CLI (`npx uikits-md@latest add showcase`), shadcn registry install (`https://uikits.tech/r/showcase.json`) with clipboard feedback and fallback error notice, live color swatch contrast table, typography specimen, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing & Hiring Tiers (`Hiring Pro`)
 
@@ -62,4 +62,4 @@ Complete 11-screen architectural reference for building visual discovery hubs, d
 
 ## 11. Global Footer
 
-- Pure white footer with hairline top divider (`1px solid var(--border)`), Showcase identity & version badge, direct screen links (`Home`, `Explore`, `Talent`, `Hiring Pro`, `Settings`, `Docs`), skill pack resource links (`target="_top"`), and `Back to top` button.
+- Pure white footer with hairline top divider (`1px solid var(--border)`), Showcase identity & version badge, direct screen links (`Home`, `Explore`, `Talent`, `Hiring Pro`, `Settings`, `Docs`), standard internal documentation & resource links (`/docs`, `/settings`), and `Back to top` button.

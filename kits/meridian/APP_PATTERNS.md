@@ -7,8 +7,8 @@ Every route in a Meridian application follows one unified operational workflow �
 ## 1. Landing & Platform Briefing (`/`)
 
 - **Top Navigation**: Sticky `56px` bar (`bg-[var(--mr-topbar-bg)] backdrop-blur-md border-b border-[var(--border)]`). Left: geometric Meridian crosshair mark + `MERIDIAN` wordmark (`font-mono text-xs tracking-[0.14em]`). Center: `Platform`, `Ontology`, `Telemetry`, `Security`, `Docs`. Right: `Sign In` ghost button + Signal Amber `Deploy Console` CTA (`.mr-btn-primary`).
-- **Hero Stage (7/5 Split)**: `.mr-telemetry-grid` ground (`#0b0d10`), `/0.1 SOVEREIGN TELEMETRY` uppercase `IBM Plex Mono` eyebrow, `64px` `Inter` (`-0.04em` tracking) headline, concise sub-copy, Signal Amber CTA + hairline secondary CTA on the left; live `<OntologyGraphPanel>` or OLAP SQL query readout panel on the right.
-- **Credibility Metric Strip**: 4 hairline-bordered KPI columns displaying Signal Amber `32px` `IBM Plex Mono` `tabular-nums` benchmarks (`1.42M/s` ingest, `14.2 ms` p99 OLAP scan, `99.994%` fleet uptime, `480` active supply nodes).
+- **Hero Stage (Split Briefing + Live DOM Topology)**: `.mr-telemetry-grid` ground (`#0b0d10`), `/0.1 SOVEREIGN TELEMETRY` uppercase `IBM Plex Mono` eyebrow, `64px` `Inter` (`-0.04em` tracking) headline, concise sub-copy, Signal Amber CTA + hairline secondary CTA on the left; live DOM-first `<OntologyGraphPanel>` on the right (`01 INGEST PIPELINES`, `02 OLAP & RELAY CORE`, `03 REGIONAL FLEETS` with dedicated gutter flow conduits, interactive HTML node cards displaying status LED, cluster tag, `>= 12.5px` title, mono `NODE-XXXX` ID, live `p99 ms` + throughput micro-bar, and explicit `UPSTREAM` / `DOWNSTREAM` relation badges—ZERO tiny `<svg><rect><text>` boxes). Anchor the bottom of the Hero stage with a dense hairline-divided tactical telemetry strip (`selected node + coordinates + P99 + THROUGHPUT + BLAST RADIUS + Trace Node →`).
+- **Unified 4-Cell Hairline Metric Rail**: Single cohesive `var(--surface)` container (`border border-[var(--border)] rounded-[var(--radius)]`) divided into 4 flush hairline cells (no disconnected floating boxes), displaying Signal Amber / semantic `28px` `IBM Plex Mono` `tabular-nums` benchmarks (`1.42M/s` ingest, `14.2 ms` p99 OLAP scan, `99.994%` fleet availability, active anomaly count), inline semantic deltas, and `<Sparkline>` trends—collapsing cleanly to `2×2` on tablet/drawer and `1-col` on mobile.
 - **Indexed Capabilities List (`/0.2`–`/0.4`)**: Full-width rows separated by `1px solid var(--border)` with a `6px` status dot, uppercase domain tag, capability statement, and right-aligned decimal index (`/0.2`, `/0.3`, `/0.4`).
 - **Split Polarity Closing Band**: Zero-gap 50/50 split (`rounded-none`) pairing dark surface (`#13171d` — `"Explore Architecture Docs →"`) beside Signal Amber (`#f5b700` with `#0b0d10` ink — `"Launch Operations Node →"`).
 
@@ -22,7 +22,7 @@ Every route in a Meridian application follows one unified operational workflow �
   - Collapsible `240px` desktop sidebar (`bg-[var(--surface)] border-r border-[var(--border)]`) housing cluster selector (`Kestrel-US-East-01`), decimal nav sections (`/0.1 MONITOR`, `/0.2 TOPOLOGY`, `/0.3 CONTROL`), active left-edge `2px` Signal Amber rail (`aria-current="page"`), and live ingest heartbeat card at bottom.
   - Mobile drawer (`< 1024px`) using `.mr-drawer-slide`, `role="dialog" aria-modal="true"`, Tab focus trap, nested `Escape` dismissal, body scroll lock, and focus restoration to the toggle button.
   - Sticky `56px` topbar carrying monospace breadcrumb (`kestrel-east / telemetry / overview`), `⌘K` `<CommandPalette>` trigger button, theme polarity toggle (`Dark`/`Light`), and primary `Create Incident` action.
-- **Overview Workspace Grid**: 4-up KPI instrument cards (each embedding `<Sparkline>` and `<StatusBadge>`) above a 12-column split pairing `<OntologyGraphPanel>` (7 cols) and a live incident feed summary (5 cols).
+- **Overview Workspace Grid**: Unified 4-cell hairline KPI metric rail (each cell embedding `<Sparkline>` and inline semantic delta) above a 12-column split pairing the DOM-first 3-tier `<OntologyGraphPanel>` (7–8 cols, with cluster filters, `Isolate Cluster`, density zoom `-`/`Reset`/`+`, Arrow-key focus cycling, dedicated gutter flow indicators, and upstream ice-blue / downstream amber-crimson blast-radius highlighting) beside the live node telemetry inspector or incident feed summary (4–5 cols).
 
 ---
 
@@ -93,7 +93,7 @@ Every route in a Meridian application follows one unified operational workflow �
 
 ## 10. Empty, Loading, Error & Toast States (Mandatory Across All Routes)
 
-- **Loading State**: `.mr-skeleton` blocks matching exact KPI card height, SVG stage bounds, and table row widths to prevent CLS (`CLS < 0.02`).
+- **Loading State**: `.mr-skeleton` blocks matching exact KPI rail cell height, DOM topology tier bounds, and table row widths to prevent CLS (`CLS < 0.02`).
 - **Empty State**: Bordered `.mr-telemetry-grid` container (`p-8 text-center`) with `@phosphor-icons/react` icon (`Funnel` or `Compass`), concise monospaced reason (`"No incidents match filter SEV-1 + region=eu-west"`), and a single primary reset button.
 - **Error Banner**: `border border-[var(--mr-crimson-border)] bg-[var(--mr-crimson-wash)] rounded-[var(--radius)] p-4` pairing `Warning` icon, concise error code (`ERR_OLAP_TIMEOUT · 504`), plain-English remediation, and an interactive `Retry Query` button.
 - **Toast Notification**: Fixed bottom-right (`bottom-4 right-4 z-50`), `.mr-panel-snap`, `role="status" aria-live="polite"`, `border-l-2 border-[var(--primary)]`, auto-dismissible with manual `X` close button.

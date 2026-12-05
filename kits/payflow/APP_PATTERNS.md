@@ -51,7 +51,7 @@ All 11 Payflow screens unify around one coherent consumer & merchant payments wo
 ## §6. Documentation & Developer Reference (`Docs`)
 
 - Copyable CLI, registry, and compliance check commands with clipboard error fallback alert.
-- Audited warm-cream & obsidian color swatch list with contrast ratios and copy confirmation, motion primitives overview, and `target="_top"` links back to `/kits/payflow#install-pack` and `/kits/payflow#skill-files`.
+- Audited warm-cream & obsidian color swatch list with contrast ratios and copy confirmation, motion primitives overview, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ---
 

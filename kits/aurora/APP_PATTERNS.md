@@ -7,7 +7,7 @@ Complete 11-screen architectural reference for **Aurora Mobility** centered on o
 ## 1. Radical-Subtraction Showroom (`Home`)
 
 - **Sticky Architectural Header**: Obsidian `#0a0b10` top bar with `Aurora` wordmark, 6 screen links (`Home`, `Configurator`, `Deliveries`, `Lease & Reserve`, `Settings`, `Docs`), `⌘K` search button, theme switch, and `0px` amber `Configure` CTA. Wraps cleanly to a 2-row zero-overlap layout at `<= 1160px` drawer widths and tightens at `<= 520px`.
-- **Studio EV Hero Stage**: Full-width locked `16:9` showcase rendering `/media/aurora-hero-ev.webp` (`fetchPriority="high"`, `CLS === 0`), optional subtle aurora stage glow (toggled via Settings), calibrated bottom scrim, `Space Grotesk` headline (`Aurora GT-E`), tabular KPI strip (`WLTP Range`, `0–100`, `Peak Charge`), and `0px` solid amber + ghost white CTA pair.
+- **Studio EV Hero Stage**: Full-width locked `16:9` showcase rendering `/images/hero-ev.webp` (`fetchPriority="high"`, `CLS === 0`), optional subtle aurora stage glow (toggled via Settings), calibrated bottom scrim, `Space Grotesk` headline (`Aurora GT-E`), tabular KPI strip (`WLTP Range`, `0–100`, `Peak Charge`), and `0px` solid amber + ghost white CTA pair.
 - **Quick Trim Preview Strip**: 3 sharp `0px` cards (`Standard RWD`, `Long Range AWD`, `Performance Dual`) deep-linking straight into `Configurator`.
 
 ## 2. Live EV Configurator (`Configurator` / Workspace)
@@ -38,7 +38,7 @@ Complete 11-screen architectural reference for **Aurora Mobility** centered on o
 
 ## 6. Quickstart & Token Specs (`Docs`)
 
-- Copyable CLI & shadcn registry commands, verified WCAG contrast matrix, `0px` geometry rule summary, and `target="_top"` links back to `/kits/aurora#install-pack` and `/kits/aurora#skill-files`.
+- Copyable CLI & shadcn registry commands, verified WCAG contrast matrix, `0px` geometry rule summary, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Financing & Reservation Tiers (`Lease & Reserve`)
 
@@ -61,4 +61,4 @@ Complete 11-screen architectural reference for **Aurora Mobility** centered on o
 
 ## 11. Global Footer
 
-- Crisp `1px` top hairline, Aurora mark & version badge, all 6 screen links, pack resource links (`target="_top"`), and `Back to top` button.
+- Crisp `1px` top hairline, Aurora mark & version badge, all 6 screen links, standard internal documentation & resource links (`/docs`, `/settings`), and `Back to top` button.

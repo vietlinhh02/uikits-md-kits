@@ -32,6 +32,11 @@
 
 ## 3. List & Build Activity / Module Graph (`templates/ModuleGraphGrid.tsx`)
 
+- **DOM-First 4-Tier Layered ESM Module Dependency Graph (`<LayeredModuleGraph />`)**:
+  - Render 4 horizontal HTML/DOM dependency columns (`01 ENTRY`, `02 PACKAGES`, `03 ROUTES`, `04 CHUNKS`) inside a `.sp-ruled-cell.sp-tick-frame` compiler blueprint stage, collapsing cleanly via `@container` at `<= 820px` (2×2 tiered layout with a full-row `02→03 ↓` bridge gutter) and `<= 520px` (1-column vertical pipeline with `↓` gutter connectors) for `0px` horizontal overflow across desktop, split-pane drawers, and mobile.
+  - Every module (`entry-server.ts`, `@spark/router`, `@spark/island-hydrate`, `routes/home.tsx`, `loaders/metrics.ts`, `dist/server.mjs`, `dist/islands.js`) is a keyboard-accessible `<button aria-pressed>` card—NEVER a clipped `<svg><rect><text>` box and NEVER paired with a redundant duplicate node-chip pile underneath.
+  - Each DOM node card renders: semantic status LED + relation indicator (`ACTIVE`, `↑ IN`, `↓ OUT`, or tier role), right-aligned `tabular-nums` transform time (`12 ms`), full unclipped module name (`>= 12.5px` semibold with `<wbr />` at `/`), proportional timing micro-bar (`4px`), and synced `gzip kB` / `raw kB` bundle weight + edge degree.
+  - Clicking any node card highlights direct upstream & downstream dependencies in emerald (`var(--sp-mint)`) or violet (`var(--sp-violet)`), illuminates active directional connectors strictly inside dedicated column gutters (using dashed pass-through lines for skip-tier edges such as `@spark/island-hydrate → dist/islands.js`), dims unrelated nodes (`opacity: 0.44`, restoring on hover/focus), and drives the adjacent `Module Inspector` and active trace strip seamlessly.
 - **Module Registry Toolbar**: Search input (`Search modules, loaders, or adapters...`), category pill tabs (`All`, `Core`, `SSR`, `Edge`, `Testing`) with `.sp-pill-snap` active feedback, and sort toggle (`Weekly Installs` / `Bundle Size`).
 - **Ruled Grid**: 3-column `grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4` cards (`bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-5`), each displaying module name (`@spark/edge-ssr`), `<StatusBadge />` (`Official` / `Community` / `Beta`), concise description, dashed divider, `tabular-nums` bundle size (`4.2 kB`) + weekly installs (`840k/wk`), and one-click CLI copy button.
 - **Build Activity Stream**: Chronological hairline-divided list (`44px` rows) logging live transforms (`src/routes/home.tsx`, `11 ms`, `<StatusBadge tone="mint">HMR</StatusBadge>`) with keyboard-accessible row selection.
@@ -40,11 +45,12 @@
 
 ## 4. Detail View — Module & Chunk Inspector
 
+- **Live Graph-Synced Inspector**: Selecting any DOM module card in the 4-tier dependency graph updates the right-hand `Module Inspector` with full source path, role badge, transform latency (`ms`), synced `gzip`/`raw` chunk weight, bidirectional clickable `Upstream inputs` (`←`) and `Downstream edges` (`→`) chips, plugin directory jump link, and live `spark.config.ts` / CLI tabs.
 - **Split Header**: Breadcrumb (`Modules / @spark/edge-ssr`), title + version badge (`v4.2.1`), `Install module` primary button, and copyable `spark.config.ts` registration snippet.
 - **Two-Column Detail Body**:
   - Left (`8 cols`): Compatibility matrix table (`Node 20+`, `Edge Worker`, `Deno-free ESM`), changelog releases, and `<Sparkline />` bundle-size trend across the last 12 releases.
   - Right (`4 cols`): Sticky hairline property card (`Gzipped Size`, `Tree-Shakeable`, `Zero Runtime Deps`, `Peer Range`, `License MIT`) and dependency tree list linking back to related modules.
-- **Slide-Over Inspector Variant**: Inside `<ModuleGraphGrid />`, clicking any module opens an inline or slide-over inspector drawer (`role="dialog" aria-modal="true"`) closing cleanly on `Escape` before any parent dialog.
+- **Slide-Over Inspector Variant**: Inside `<ModuleGraphGrid />`, clicking any module (or `Inspect config` from the layered graph trace strip) opens an accessible slide-over inspector drawer (`role="dialog" aria-modal="true"`) closing cleanly on `Escape` before any parent dialog.
 
 ---
 

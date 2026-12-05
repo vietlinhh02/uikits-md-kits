@@ -27,3 +27,18 @@ Run these 6 automated and visual evaluation assertions whenever an AI coding age
 ## Eval 6 — Responsive Viewport & Brand-Safety Hygiene
 - **Assertion**: Zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`) at both `390×844` (mobile, sidebar closed by default) and `1440×900` (desktop, collapsible sidebar); zero third-party trademarks, unverified stock image domains, or bare text stubs anywhere in the workspace.
 - **Verification**: Measure overflow at `390px`, `768px`, and `1440px`, and run `tsc --noEmit` + brand-safety grep with zero matches.
+
+---
+
+## 100-Point Grading Rubric (Solis — Biometric Wellness)
+
+Ship only at **>= 90 / 100** with **0** P0 disqualifiers (contrast failure, broken media, undefined CSS variables, third-party brand leak, or CLI/TypeScript error).
+
+| Dimension | Max Score | Passing Criteria |
+| :--- | :---: | :--- |
+| **Tokens** | **25** | Exact Light (`#f7f1e8` / `#ffffff` / `#2f241f` / `#2a72de`) & Dark (`#141210` / `#1e1b18` / `#f5efe6` / `#5c9dff`) semantic parity; full Backbone Bridge Tokens (`--surface-muted`, `--border-strong`, `--success`, `--warning`, `--focus-ring`, `--disabled-opacity`, `--chart-1..5`, `--chart-grid`, `--chart-axis`); zero undefined `var(--*)` references; exact `1rem` (`rounded`) geometry. |
+| **Accessibility** | **25** | `0` `@axe-core/playwright` WCAG 2.2 AA violations across Light & Dark modes; verified `>= 4.5:1` body contrast; keyboard skip link (`#main-content`); visible `2px` `--focus-ring` outlines; nested `Escape` dismissal & focus restoration on overlays; `@media (forced-colors: active)` support. |
+| **Motion** | **15** | Compositor-only animations matching registered profiles (`ring-arc-sweep`, `parchment-drift-in`, `breath-halo-pulse`, `card-gentle-settle`, `metric-count-ease`); `ScrollReveal` (`.sl-reveal`) leaves `0` stuck `opacity: 0` elements after scrolling; `[data-offscreen="true"]` pauses repeating ambient keyframes; `@media (prefers-reduced-motion: reduce)` and `@media (scripting: none)` verified. |
+| **Hygiene** | **20** | `npx uikits-md check solis --dir .` exits `0`; `tsc --noEmit` exits `0`; `100%` `@phosphor-icons/react` icons (zero `lucide-react`); zero banned classes (`rounded-3xl`, `shadow-2xl`, `bg-black`, `bg-slate-950`); zero hardcoded `#hex` UI overrides; zero third-party trademarks, preview links, or external placeholder URLs. |
+| **Craft** | **15** | Authentic **Solis — Biometric Wellness** visual hierarchy (`Instrument Serif` display, `Inter` UI, `JetBrains Mono` `tabular-nums`); zero horizontal overflow at `390px`, `768px`, and `1440px`; DOM-first dense tables/metric rails or verified local `.webp` photography (`naturalWidth > 0`, `CLS === 0`) with zero clipart SVGs. |
+| **Total** | **100** | **Minimum Passing Score: 90 / 100** |

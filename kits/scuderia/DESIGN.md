@@ -65,7 +65,7 @@ Light-to-medium `Cormorant Garamond` headlines provide dramatic chiaroscuro eleg
 ## 5. Hero Card & Visual Centerpiece Architecture
 
 1. **Full-Bleed Chiaroscuro Heritage Plate**:
-   - Embeds `/media/scuderia-hero-heritage.webp` via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked `aspect-ratio: 16 / 9`, zero CLS).
+   - Embeds `/images/hero-heritage.webp` via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked `aspect-ratio: 16 / 9`, zero CLS).
    - Paired with a calibrated dark editorial scrim along the bottom and upper-left bands so stark white `Cormorant Garamond` headlines stay effortlessly legible while keeping the diagonal architectural sunbeam and crimson coachwork completely unobstructed.
    - Anchored by an animated `2px` racing crimson rule sweep (`sd-crimson-rule-sweep`).
 2. **Interactive Circuit Sector Telemetry Card**:

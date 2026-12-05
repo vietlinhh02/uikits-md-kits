@@ -139,7 +139,7 @@ export function ChatArtifactShell({
 
       {mobileNavOpen && (
         <div
-          className="fixed inset-0 z-50 flex lg:hidden bg-[var(--cl-backdrop)] backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex lg:hidden bg-[var(--al-backdrop)] backdrop-blur-xs"
           onClick={() => setMobileNavOpen(false)}
         >
           <aside
@@ -150,7 +150,7 @@ export function ChatArtifactShell({
             className="al-paper-rise flex h-full w-64 flex-col border-r border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-lg"
           >
             <div className="mb-3 flex items-center justify-between px-1">
-              <span className="cl-display text-sm font-medium text-[var(--foreground)]">
+              <span className="al-display text-sm font-medium text-[var(--foreground)]">
                 Workspace
               </span>
               <button
@@ -180,7 +180,7 @@ export function ChatArtifactShell({
               <List className="h-4 w-4" />
             </button>
             <Sparkles className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-            <span className="cl-display truncate">Editorial Workspace</span>
+            <span className="al-display truncate">Editorial Workspace</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -239,7 +239,7 @@ export function ChatArtifactShell({
               >
                 {copied ? (
                   <>
-                    <Check className="h-3 w-3 text-[var(--cl-verified)]" />
+                    <Check className="h-3 w-3 text-[var(--al-verified)]" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -253,7 +253,7 @@ export function ChatArtifactShell({
           </div>
           <div
             ref={artifactBodyRef}
-            className="mt-3 flex-1 overflow-y-auto text-xs leading-relaxed text-[var(--cl-ink-soft)]"
+            className="mt-3 flex-1 overflow-y-auto text-xs leading-relaxed text-[var(--al-ink-soft)]"
           >
             {artifactContent}
           </div>

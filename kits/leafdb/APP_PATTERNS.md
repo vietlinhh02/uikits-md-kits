@@ -21,18 +21,20 @@
 
 - **Shell Architecture**: Mount `<DocumentDbShell />` (`min-h-screen flex flex-col bg-[var(--background)]`) with first-focusable `<a href="#main-content">Skip to content</a>`, `52px` sticky `.lf-chrome` studio header, `240px` collapsible left rail (`bg-[var(--app-bg)] border-r border-[var(--border)]`) listing Collections, Aggregation Pipelines, Vector Indexes, Cluster Topology, Access & VPC, and Settings, independently scrollable `<main id="main-content">`, and optional `340px` right Document Inspector drawer (`.lf-drawer-slide`).
 - **Mobile Drawer Behavior**: Below `1024px`, the left rail collapses into a slide-over drawer (`role="dialog" aria-modal="true"`) with `Escape` and backdrop dismissal restoring keyboard focus to the opening menu trigger.
-- **Cluster KPI Strip**: 4-column `.lf-card` telemetry strip (`grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4`) rendering `Ops / sec`, `p95 Read Latency`, `Vector Recall@10`, and `Active Connections` in `lf-mono text-[26px] tabular-nums` paired with `<Sparkline series={1..4} />`.
+- **Unified 4-Cell Hairline Metric Rail**: Single flush evergreen-slate container (`grid-cols-1 sm:grid-cols-2 xl:grid-cols-4` separated by `1px` `var(--border)` hairlines via `gap-px bg-[var(--border)]` or cell dividers, subtle specular emerald top rim, and a `2px` `var(--primary)` focal top accent on the lead cell—never 4 disconnected floating cards). Displays `p95 Vector Search`, `Cluster Throughput`, `Vector Recall@10`, and `Index Cache Hit %` (or `Oplog Retention`) in `lf-mono text-[24px] tabular-nums` with crisp inline semantic deltas (no redundant pill chrome) paired with grounded `<Sparkline series={1..4} />` curves.
 - **Global Command Palette (`⌘K`)**: Connect global `Cmd/Ctrl+K` and topbar Jump pill to `<CommandPalette />` (`.lf-drawer-slide`, `ArrowUp`/`ArrowDown`, `Enter`, nested `Escape` clearing filter text before closing).
 
 ---
 
 ## 3. Distributed Cluster & Replica Queue (`/clusters` — `templates/ClusterTopologyGrid.tsx`)
 
+- **Unified Cluster Metric Rail Header**: Flush 4-cell hairline summary rail atop `.lf-card` (`Cluster Throughput`, `Avg p95 Read`, `Replica Quorum`, `Avg Replica Lag`) using `100%` CSS variables (`gap-px bg-[var(--border)]` over `bg-[var(--surface)]` cells) and `tabular-nums`.
 - **Filter Toolbar**: `flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border)] bg-[var(--lf-gutter)] px-4 py-3` with pill status filters (`All`, `Healthy`, `Indexing`, `Rebalancing`, `Degraded`), live search (`Filter shard ID, region, or collection...`), and single `.lf-btn-primary` `Rebalance Shards` pill.
-- **Shard Topology Grid**: Responsive `grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 p-4` rendering `.lf-card` shard tiles displaying:
+- **Shard Topology Grid**: Responsive `grid-cols-1 md:grid-cols-2 gap-4 p-4` rendering `.lf-card` shard tiles displaying:
   - Shard ID & cloud region (`shard-us-01 · us-east-1`, `lf-mono text-xs text-[var(--accent)]`),
   - Primary / Secondary replica set roster (`3-node RS · Primary active`) with live `.lf-leaf-pulse` beacon,
   - Calibrated storage & memory meters (`.lf-shard-bar`) with right-aligned `tabular-nums` capacity (`64.2 / 128 GB`),
+  - Inline interactive DOM replica quorum strip (`az-a PRI → az-b +{lag}ms → az-c ARB`) where clicking any member opens the Node Inspector pre-focused on that member's replication path,
   - `p95` latency (`4.2 ms`), throughput (`18,420 ops/s`), and `<StatusBadge compact />`.
 - **Footer Summary Bar**: `border-t border-[var(--border)] bg-[var(--lf-gutter)] px-4 py-2.5 lf-mono text-[11px] tabular-nums` summarizing total ops/sec, active replicas, and vector index synchronization.
 
@@ -41,7 +43,11 @@
 ## 4. Pipeline Workbench & Node Detail (`/pipelines/[id]` & `/clusters/[shardId]`)
 
 - **Aggregation Pipeline Studio (`templates/AggregationPipelineCard.tsx`)**: Switch between saved pipelines (`semantic_catalog_rank`, `revenue_cohort_rollup`, `audit_session_trace`), add or toggle stages (`$vectorSearch`, `$match`, `$group`, `$project`, `$sort`, `$lookup`), edit JSON stage syntax inside the dark evergreen `var(--lf-code-bg)` editor with line numbers, press `Cmd/Ctrl+Enter` or `Run Pipeline` (triggering `.lf-pipe-flow`), and inspect results across interactive expandable `Documents` (`.lf-doc-expand`), `Raw JSON`, and `Explain Stats` tabs.
-- **Node Telemetry Inspector Drawer**: Clicking `Inspect Node` on any shard inside `<ClusterTopologyGrid />` slides open `.lf-drawer-slide` showing oplog retention window, replica lag in ms, active vector index memory, scrollable monospace replica diagnostics in `var(--lf-code-bg)`, and an interactive `Step Down Primary` action with confirmation feedback.
+- **Node Telemetry Inspector Drawer (`max-w-[480px]`)**: Clicking `Inspect Node` (or any AZ quorum chip) on a shard inside `<ClusterTopologyGrid />` slides open `.lf-drawer-slide` featuring:
+  - **DOM-First 3-Member Replica Set Topology (Zero SVG Text Boxes)**: Three interactive HTML/DOM `<button>` Replica Member Cards (`az-a · PRIMARY · 0ms lag · R/W`, `az-b · SECONDARY · +{lag}ms · Read`, `az-c · ARBITER · Voting quorum`) with `>= 13px` semibold zone titles, `>= 11px` mono IDs/metrics, live `.lf-leaf-pulse` oplog health dots, and calibrated `tabular-nums` replication sync bars (`.lf-shard-bar`).
+  - **Dedicated Horizontal Replication-Lag Connectors**: Between upstream `az-a` and downstream `az-b`/`az-c`, dedicated gutter rows render a horizontal `.lf-pipe-flow` replication wire, `<ArrowRight />`, and mono lag pill (`+{lag}ms oplog lag` / `2ms Raft heartbeat`)—never crossing any card or text.
+  - **Interactive Upstream/Downstream Tracing**: Selecting any replica card (`aria-pressed`) highlights upstream/downstream relationships (`UPSTREAM` / `DOWNSTREAM` badges), illuminates active connectors, dims unrelated members, and updates the live replication trace summary.
+  - Oplog retention window, 2×2 tabular telemetry grid, scrollable monospace replica diagnostics in `var(--lf-code-bg)`, and an interactive `Step Down Primary` action with live election term/lag updates and confirmation feedback.
 
 ---
 

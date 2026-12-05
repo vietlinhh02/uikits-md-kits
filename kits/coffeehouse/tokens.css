@@ -99,6 +99,8 @@
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --border: #ddd8ce;
+  --border-strong: var(--cf-border-strong);
+  --border-subtle: var(--cf-border-subtle);
   --input: #bfb8aa;
   --ring: #00754a;
 
@@ -140,6 +142,9 @@
   --chart-5: #b45309;
   --chart-grid: rgba(30, 57, 50, 0.1);
   --chart-axis: #526861;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #eeebe4;
 }
 
 [data-theme="dark"],
@@ -237,6 +242,8 @@
   --destructive: #f87171;
   --destructive-foreground: #1a0909;
   --border: #264038;
+  --border-strong: var(--cf-border-strong);
+  --border-subtle: var(--cf-border-subtle);
   --input: #375a50;
   --ring: #34d399;
 
@@ -250,6 +257,10 @@
   --chart-5: #fbbf24;
   --chart-grid: rgba(244, 241, 234, 0.1);
   --chart-axis: #a4b9b1;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #162420;
+  --disabled-opacity: 0.45;
 }
 
 /* Base Shell & Typography Helpers */

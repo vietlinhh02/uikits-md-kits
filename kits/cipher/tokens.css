@@ -121,6 +121,10 @@
   --chart-5: #ff6465;
   --chart-grid: rgba(240, 240, 240, 0.10);
   --chart-axis: #a1a4a5;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #18191c;
+  --border-strong: rgba(240, 240, 240, 0.16);
 }
 
 /* Explicit High-Contrast Light Mode Override */
@@ -211,6 +215,11 @@
   --chart-5: #dc2626;
   --chart-grid: rgba(9, 9, 11, 0.08);
   --chart-axis: #52525b;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f4f4f5;
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --disabled-opacity: 0.45;
 }
 
 /* Signature Surface & Typography Primitives */

@@ -30,7 +30,7 @@ All 11 full-stack screens below share one unified personal-finance comparison wo
 
 ## §6. Docs — Quickstart, Tokens & Kit Manifest
 - **Install & Copy**: CLI (`npx uikits-md@latest add ratewise`), registry (`https://uikits.tech/r/ratewise.json`), and lint check copy blocks with clipboard error fallback notice.
-- **Dual-Mode Palette & Links**: Verified contrast table, 27-file inventory, and `target="_top"` links back to `/kits/ratewise#install-pack` and `/kits/ratewise#skill-files`.
+- **Dual-Mode Palette & Links**: Verified contrast table, 27-file inventory, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## §7. Pricing — Partner Disclosure & Data Subscriptions
 - **Tiers**: `Consumer Portal ($0 Free Forever)`, `Ratewise Plus ($9/mo)` (custom rate-drop alerts & multi-account yield tracking), and `Institutional Rate Feed ($299/mo)` (JSON APY/APR feed API).
@@ -48,4 +48,4 @@ All 11 full-stack screens below share one unified personal-finance comparison wo
 - **Error**: Crimson-bordered inline alert (`role="alert"`) with explicit `Retry rate feed` action.
 
 ## §11. Global Footer
-- **Layout**: Soft mint-tinted (`#f6faf8`) 3-column footer (Brand + version + independent editorial disclaimer, Demo Screens navigation, Skill Pack links back to `/kits/ratewise#install-pack` & `#skill-files` with `target="_top"`).
+- **Layout**: Soft mint-tinted (`#f6faf8`) 3-column footer (Brand + version + independent editorial disclaimer, Application Screens navigation, and standard internal documentation links `/docs/tokens`, `/docs/components`).

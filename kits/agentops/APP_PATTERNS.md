@@ -40,7 +40,7 @@ Full blueprints for all 11 production screens sharing one coherent sample workfl
 
 ## 6. Docs & CLI Reference
 - Quickstart CLI & shadcn registry copy boxes (`npx uikits-md@latest add agentops`, `npx shadcn@latest add https://uikits.tech/r/agentops.json`) with clipboard fallback messaging.
-- Agentops CLI flag matrix (`--supervisor`, `--sandbox=strict`, `--max-tokens`), 7-template API directory, and `<Link target="_top">` links to `/kits/agentops#install-pack` and `/kits/agentops#skill-files`.
+- Agentops CLI flag matrix (`--supervisor`, `--sandbox=strict`, `--max-tokens`), 7-template API directory, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing & Concurrency Tiers
 - Monthly / Annual billing toggle updating tabular monthly USD totals (`Local CLI $0`, `Team $39`, `Cluster $149`) with `.toLocaleString("en-US")` trace retention limits (`25,000`, `500,000`, `5,000,000` spans/mo) and an emerald-framed `Team` tier.

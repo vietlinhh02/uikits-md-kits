@@ -6,7 +6,7 @@
 - **Dual-Tone Display Clauses**: Structure marketing headlines as a crisp primary assertion in `var(--foreground)` followed by a concise clarifying clause in `var(--muted-foreground)` (e.g., *"Financial infrastructure to grow your revenue."* + *"Accept payments, automate billing, and settle globally with one API."*).
 
 ## 2. Financial Microcopy & Format Standards
-- **Currency & Numerals**: Always format currency with explicit symbols and decimal precision (`$1,130.00`, `$42.00 USD`, `2.9% + 30¢`) inside `.st-tabular` (`font-mono tabular-nums`).
+- **Currency & Numerals**: Always format currency with explicit symbols and decimal precision (`$1,130.00`, `$42.00 USD`, `2.9% + 30¢`) inside `.ld-tabular` (`font-mono tabular-nums`).
 - **Identifiers & Timestamps**: Use realistic, deterministic prefixes in monospace:
   - Charges: `ch_3Q8x9L2a`
   - Payment Intents: `pi_9M4k2R7v`

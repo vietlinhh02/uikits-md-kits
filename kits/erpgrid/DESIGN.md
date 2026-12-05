@@ -96,3 +96,50 @@ Erpgrid's landing hero replaces decorative illustrations with a live **Executive
 | Format every amount via `.toLocaleString("en-US")` & `tabular-nums`. | Never print unformatted ledger amounts like `$482900`. |
 | Place SVG labels inside opaque `rx="4"` pills with generous spacing. | Never let chart labels collide with lines or adjacent digits. |
 | Support live Row Density and GL Code toggles from Settings. | Never hardcode static table density that ignores user settings. |
+
+---
+
+## 7. Component State Recipes, Z-Index & Data-Viz Palette
+
+All component primitives below follow **Erpgrid — Enterprise Suite** `var(--radius)` (`0.25rem`) geometry (`--duration-fast: 130ms`, `--disabled-opacity: 0.46`) and bind 100% to semantic CSS custom properties so Light and Dark modes switch with zero hardcoded hex overrides.
+
+### Button State Recipes (`Primary` / `Secondary` / `Ghost`)
+- **Primary Button**: `inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Secondary Button**: `inline-flex items-center justify-center gap-2 rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Ghost Button**: `inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-transparent px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+
+### Input State Recipes (`Default` / `Focus` / `Error` / `Disabled`)
+- **Default**: `w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-150`
+- **Focus**: `focus:border-[var(--focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25`
+- **Error (`aria-invalid="true"`)**: `border-[var(--destructive)] text-[var(--foreground)] focus:border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/25` paired with `text-xs text-[var(--destructive)]` inline message
+- **Disabled**: `disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:border-[var(--border)] disabled:opacity-[var(--disabled-opacity)]`
+
+### Badge & Card / Surface Recipes
+- **Neutral Badge**: `inline-flex items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--muted-foreground)]`
+- **Semantic Status Badges**: Pair `text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10`, `text-[var(--warning)] border-[var(--warning)]/35 bg-[var(--warning)]/10`, and `text-[var(--destructive)] border-[var(--destructive)]/35 bg-[var(--destructive)]/10` with a `1.5` dot or Phosphor icon.
+- **Resting Card**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)]`
+- **Interactive / Elevated Surface**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--border-strong)]`
+- **Recessed Muted Panel**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]`
+
+### Z-Index Scale
+| Layer | Token / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Base Canvas** | `z-0` | Page background, subtle grids, ambient backdrop graphics |
+| **Content** | `z-10` | Cards, tables, forms, inline metric rails |
+| **Sticky Chrome** | `z-20` / `z-30` | Sticky topbars, table headers, pinned side rails |
+| **Floating Overlays** | `z-40` | Dropdown menus, popovers, combobox listboxes, tooltips |
+| **Dialogs & Palette** | `z-50` | Modal dialogs, slide-over drawers, `⌘K` command palette |
+| **Notifications** | `z-[60]` | Live toast banners (`role="status"` / `aria-live="polite"`) |
+| **Skip Navigation** | `z-[100]` | Keyboard-only `Skip to main content` focus target |
+
+### Data Visualization Palette (`--chart-1` .. `--chart-5`)
+
+| Token | Light Mode | Dark Mode | Semantic Series Role |
+| :--- | :--- | :--- | :--- |
+| `--chart-1` | `#0a6ed1` | `#60a5fa` | Primary series & lead KPI trend |
+| `--chart-2` | `#1a1918` | `#d6d3ce` | Secondary comparison series |
+| `--chart-3` | `#157347` | `#4ade80` | Positive / throughput / cohort series |
+| `--chart-4` | `#9a5b00` | `#fbbf24` | Warning / threshold / delta series |
+| `--chart-5` | `#c73828` | `#f87171` | Anomaly / error / cap series |
+| `--chart-grid` | `rgba(26, 25, 24, 0.09)` | `rgba(244, 243, 241, 0.10)` | Horizontal/vertical axis hairlines |
+| `--chart-axis` | `#57534e` | `#a8a29e` | Tabular tick labels & legend captions |

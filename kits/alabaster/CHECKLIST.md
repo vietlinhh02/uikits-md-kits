@@ -43,12 +43,12 @@ Run every binary verification check below before declaring any `uikit-alabaster`
 
 Run this check against your running preview server before handoff:
 ```python
-# Assert 0 broken images, 0 stuck .cl-reveal elements, and 0px horizontal overflow
+# Assert 0 broken images, 0 stuck .al-reveal elements, and 0px horizontal overflow
 assert page.evaluate("""() => {
   const broken = Array.from(document.querySelectorAll('img')).filter(
     (img) => !img.complete || img.naturalWidth === 0
   );
-  const stuck = Array.from(document.querySelectorAll('.cl-reveal')).filter(
+  const stuck = Array.from(document.querySelectorAll('.al-reveal')).filter(
     (el) => getComputedStyle(el).opacity === '0'
   );
   const overflow = document.documentElement.scrollWidth > window.innerWidth;

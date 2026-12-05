@@ -65,3 +65,165 @@ All 6 keyframes in `tokens.css` strictly animate compositor-safe properties (`tr
 Both CSS and React hooks MUST enforce reduced motion automatically:
 - **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` forces `opacity: 1; transform: none; transition: none; animation: none;` across `.cv-reveal`, `.cv-btn-primary`, `.cv-arrow-cta`, `.cv-cursor-float`, `.cv-cursor-float-delayed`, `.cv-prompt-pop`, `.cv-selection-march`, and `.cv-skeleton-shimmer`.
 - **React Hooks**: `templates/ScrollReveal.tsx` checks `window.matchMedia("(prefers-reduced-motion: reduce)").matches` on mount and immediately sets `visible = true` without transition delay while preserving instant selection and tool feedback.
+
+---
+
+## 5. Reference CSS Primitives & ScrollReveal Contract
+
+Registered **Canvas — Multiplayer Studio** motion profiles: `cursor-glide`, `artboard-stagger`, `prompt-overlay-pop`, `selection-march`, `inspector-snap`. All primitives animate compositor-only properties (`transform`, `opacity`), pause ambient loops when `[data-offscreen="true"]`, and disable motion immediately under `prefers-reduced-motion: reduce`.
+
+### A. Kit Motion Tokens, Keyframes & Reduced-Motion Guard (`tokens.css`)
+
+```css
+:root {
+  --duration-fast: 150ms;
+  --duration-180: 180ms;
+  --duration-250: 250ms;
+  --duration-base: 260ms;
+  --duration-400: 400ms;
+  --duration-slow: 420ms;
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-swift: cubic-bezier(0.8, 0, 0.2, 1);
+  --ease-out: var(--ease-glide);
+}
+
+@keyframes cvFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cvCursorGlide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -5px, 0);
+  }
+}
+
+html.js-ready .cv-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--cv-delay, 0ms);
+}
+
+html.js-ready .cv-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-offscreen="true"] .cv-cursor-float,
+[data-offscreen="true"] .cv-cursor-float-delayed,
+[data-offscreen="true"] .cv-selection-march,
+[data-offscreen="true"] .cv-skeleton-shimmer,
+.cv-cursor-float[data-offscreen="true"],
+.cv-selection-march[data-offscreen="true"],
+.cv-skeleton-shimmer[data-offscreen="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .cv-reveal,
+  .cv-reveal,
+  .cv-btn-primary,
+  .cv-arrow-cta svg,
+  .cv-arrow-cta .cv-chevron,
+  .cv-cursor-float,
+  .cv-cursor-float-delayed,
+  .cv-prompt-pop,
+  .cv-selection-march,
+  .cv-skeleton-shimmer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+```
+
+### B. Progressive `ScrollReveal` & Offscreen Pause (`IntersectionObserver`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-ready");
+    const el = ref.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the initial viewport
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--cv-delay": `${delayMs}ms` } as CSSProperties}
+      className={`cv-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// Toggle data-offscreen="true" on ambient containers to pause repeating keyframes offscreen
+useEffect(() => {
+  const el = ambientRef.current;
+  if (!el || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => el.setAttribute("data-offscreen", entry.isIntersecting ? "false" : "true"),
+    { threshold: 0 }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}, []);
+```

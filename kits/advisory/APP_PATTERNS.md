@@ -4,7 +4,7 @@ Every blueprint enforces strict `0px` corners, alternating `#ffffff` / `#f5f5f3`
 
 ## 1. Landing & Flagship Hero Card Blueprint
 - **Top Chrome**: Full-width charcoal `#111315` navigation bar with left square emblem + `Advisory Partners` wordmark, 6 primary routes (`Home`, `Briefings`, `Research`, `Engagements`, `Settings`, `Docs`), `⌘K` search button, and Light/Dark theme switch. Zero overlapping controls across `390px–1280px` via clean 2-row reflow below `1160px`.
-- **Flagship Architectural Hero**: Locked `16:9` / `min-height: 460px` container embedding `/media/advisory-hero-boardroom.webp` (`fetchPriority="high"`, `object-fit: cover`) beneath `var(--av-scrim)`. Left 62% carries uppercase mono eyebrow (`Q4 2026 EXECUTIVE BRIEFING`), animated 2px teal rule (`.av-rule-accent`), weight-300 `Cormorant Garamond` headline (`Capital Allocation & Structural Productivity Outlook`), concise abstract, one deep-teal CTA (`Open Sector Briefings`), and one sharp outlined button (`Browse Research Archive`).
+- **Flagship Architectural Hero**: Locked `16:9` / `min-height: 460px` container embedding `/images/hero-boardroom.webp` (`fetchPriority="high"`, `object-fit: cover`) beneath `var(--av-scrim)`. Left 62% carries uppercase mono eyebrow (`Q4 2026 EXECUTIVE BRIEFING`), animated 2px teal rule (`.av-rule-accent`), weight-300 `Cormorant Garamond` headline (`Capital Allocation & Structural Productivity Outlook`), concise abstract, one deep-teal CTA (`Open Sector Briefings`), and one sharp outlined button (`Browse Research Archive`).
 - **Global Macro KPI Strip**: 4 hairline-divided cells right below the hero (`Global Capex`, `EBITDA Margin Shift`, `Supply Reallocation`, `Boardroom Confidence`) with `JetBrains Mono` `tabular-nums`, basis-point deltas, currency formatting synced with Settings (`USD` / `EUR`), and optional footnote indices (`[01]`–`[04]`).
 - **Editorial Proof & FAQ**: 3-column featured research rail on `#f5f5f3` stone, design palette swatch list with copy feedback, FAQ accordion, and final install CTA.
 
@@ -41,7 +41,7 @@ Every blueprint enforces strict `0px` corners, alternating `#ffffff` / `#f5f5f3`
 - **Interactive Scope Estimator**: Adjust practice workstreams (`1–4`) and quarterly board workshops (`1–6`) to calculate estimated quarterly investment live in the selected currency (`USD` / `EUR`), formatted with `.toLocaleString("en-US")`.
 
 ## 8. Authentication — Client Partner Portal (`Auth`)
-- **Split Architectural Layout**: Left panel displays verified architectural photography (`/media/advisory-hero-boardroom.webp`) with charcoal scrim and mandate confidentiality notice; right panel displays a sharp `0px` sign-in form with corporate email validation (`@example.com`), SSO passkey action, inline validation alerts, and simulated-session disclaimer.
+- **Split Architectural Layout**: Left panel displays verified architectural photography (`/images/hero-boardroom.webp`) with charcoal scrim and mandate confidentiality notice; right panel displays a sharp `0px` sign-in form with corporate email validation (`@example.com`), SSO passkey action, inline validation alerts, and simulated-session disclaimer.
 
 ## 9. Create / Request Briefing Form
 - **Structured Intake**: Practice selector, target region, board meeting date, briefing scope textarea, client validation with accessible `aria-invalid` / `aria-describedby` messages, Submit confirmation banner, and Cancel restoration.
@@ -52,4 +52,4 @@ Every blueprint enforces strict `0px` corners, alternating `#ffffff` / `#f5f5f3`
 - **Error / Retry**: High-contrast `--destructive` 2px left-border callout with actionable `Retry` control.
 
 ## 11. Institutional Charcoal Footer
-- **Consistent Anchor**: Shared across all 6 screens on `#111315` charcoal ground: wordmark + version badge, 6-screen navigation links, skill pack & install deep links (`target="_top"`), RFC 2606 contact (`briefings@advisory-partners.example.com`), and `Back to top` button.
+- **Consistent Anchor**: Shared across all 6 screens on `#111315` charcoal ground: wordmark + version badge, 6-screen navigation links, standard internal documentation & resource links (`/docs`, `/settings`), RFC 2606 contact (`briefings@advisory-partners.example.com`), and `Back to top` button.

@@ -114,6 +114,10 @@
   --chart-5: #a78bfa;
   --chart-grid: rgba(247, 248, 251, 0.08);
   --chart-axis: #96a0b5;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #161924;
+  --border-strong: #3a4057;
 }
 
 [data-theme="light"],
@@ -199,6 +203,11 @@
   --chart-5: #6d28d9;
   --chart-grid: rgba(14, 16, 21, 0.08);
   --chart-axis: #555c6e;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f1f2f5;
+  --border-strong: #b9bdc9;
+  --disabled-opacity: 0.45;
 }
 
 /* Showroom Architectural Helpers */

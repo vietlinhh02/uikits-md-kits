@@ -17,19 +17,19 @@
 
 | Role | Semantic Token | Brand Alias | Value | Approved Foreground & WCAG Contrast |
 | :--- | :--- | :--- | :--- | :--- |
-| **Page Ground** | `--background` | `--vc-bg` | `#fafafa` | `#171717` (`17.2:1` AAA), `#666666` (`5.5:1` AA) |
-| **Card / Panel Surface** | `--card`, `--surface` | `--vc-surface` | `#ffffff` | `#171717` (`18.1:1` AAA), `#666666` (`5.74:1` AA) |
-| **Subtle Surface / Hover** | `--surface-subtle`, `--muted` | `--vc-surface-subtle` | `#f5f5f5` | `#171717` (`16.5:1` AAA), `#666666` (`5.26:1` AA) |
-| **Primary Ink** | `--foreground` | `--vc-ink` | `#171717` | Used on `#fafafa` / `#ffffff` / `#f5f5f5` |
-| **Primary Solid CTA** | `--primary` | `--vc-ink-strong` | `#000000` | `--primary-foreground` `#ffffff` (`21.0:1` AAA) |
-| **Muted Metadata Ink** | `--muted-foreground` | `--vc-ink-muted` | `#666666` | Passes AA (`>= 4.5:1`) on `#ffffff`, `#fafafa`, `#f5f5f5` |
-| **Faint Hint Ink** | `--vc-ink-faint` | `--vc-ink-faint` | `#888888` | Large icons, separators, and decorative metadata only |
-| **Hairline Border** | `--border` | `--vc-border` | `#eaeaea` | Universal `1px` grid rails, table dividers, and card frames |
-| **Elevated Border / Input** | `--border-strong`, `--input` | `--vc-border-strong` | `rgba(0, 0, 0, 0.14)` | Card hover state and resting input outlines |
-| **Edge Blue Accent** | `--accent`, `--ring`, `--focus-ring` | `--vc-blue` (`#0072f5`) | `#0070f3` | `--accent-foreground` `#ffffff` (`4.52:1` AA) |
-| **Ready Mint / Cyan** | `--success`, `--chart-3` | `--vc-cyan` | `#50e3c2` | Indicator dot + `--success-foreground` `#0a5c47` (`7.9:1` AAA) on light |
-| **Building Amber** | `--warning`, `--chart-4` | `--vc-amber` | `#f5a623` | Indicator dot + `--status-building-foreground` `#9a6300` (`4.8:1` AA) on light tint |
-| **Error / Destructive Red** | `--destructive`, `--chart-5` | `--vc-error` | `#ee0000` | `#ffffff` solid (`4.53:1` AA) or `#ee0000` text on `--status-error-bg` |
+| **Page Ground** | `--background` | `--mo-bg` | `#fafafa` | `#171717` (`17.2:1` AAA), `#666666` (`5.5:1` AA) |
+| **Card / Panel Surface** | `--card`, `--surface` | `--mo-surface` | `#ffffff` | `#171717` (`18.1:1` AAA), `#666666` (`5.74:1` AA) |
+| **Subtle Surface / Hover** | `--surface-subtle`, `--muted` | `--mo-surface-subtle` | `#f5f5f5` | `#171717` (`16.5:1` AAA), `#666666` (`5.26:1` AA) |
+| **Primary Ink** | `--foreground` | `--mo-ink` | `#171717` | Used on `#fafafa` / `#ffffff` / `#f5f5f5` |
+| **Primary Solid CTA** | `--primary` | `--mo-ink-strong` | `#000000` | `--primary-foreground` `#ffffff` (`21.0:1` AAA) |
+| **Muted Metadata Ink** | `--muted-foreground` | `--mo-ink-muted` | `#666666` | Passes AA (`>= 4.5:1`) on `#ffffff`, `#fafafa`, `#f5f5f5` |
+| **Faint Hint Ink** | `--mo-ink-faint` | `--mo-ink-faint` | `#888888` | Large icons, separators, and decorative metadata only |
+| **Hairline Border** | `--border` | `--mo-border` | `#eaeaea` | Universal `1px` grid rails, table dividers, and card frames |
+| **Elevated Border / Input** | `--border-strong`, `--input` | `--mo-border-strong` | `rgba(0, 0, 0, 0.14)` | Card hover state and resting input outlines |
+| **Edge Blue Accent** | `--accent`, `--ring`, `--focus-ring` | `--mo-blue` (`#0072f5`) | `#0070f3` | `--accent-foreground` `#ffffff` (`4.52:1` AA) |
+| **Ready Mint / Cyan** | `--success`, `--chart-3` | `--mo-cyan` | `#50e3c2` | Indicator dot + `--success-foreground` `#0a5c47` (`7.9:1` AAA) on light |
+| **Building Amber** | `--warning`, `--chart-4` | `--mo-amber` | `#f5a623` | Indicator dot + `--status-building-foreground` `#9a6300` (`4.8:1` AA) on light tint |
+| **Error / Destructive Red** | `--destructive`, `--chart-5` | `--mo-error` | `#ee0000` | `#ffffff` solid (`4.53:1` AA) or `#ee0000` text on `--status-error-bg` |
 | **Terminal Log Surface** | `--terminal-bg` / `--terminal-header` | — | `#111111` / `#171717` | `--terminal-foreground` `#ededed` (`16.3:1` AAA) |
 
 ### Dark Mode (`[data-theme="dark"]`, `.dark`)

@@ -125,6 +125,10 @@
   --ease-snap: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-telemetry: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #1a2029;
+  --border-strong: rgba(238, 242, 246, 0.22);
 }
 
 /* Light Mode Parity — Daylight Compliance & Field Operations Console */
@@ -219,6 +223,11 @@
   --chart-5: #b91c1c;
   --chart-grid: rgba(15, 20, 25, 0.10);
   --chart-axis: #4b5563;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #eef1f5;
+  --border-strong: rgba(15, 20, 25, 0.26);
+  --disabled-opacity: 0.45;
 }
 
 /* Structural Primitives & Tactical Surfaces */

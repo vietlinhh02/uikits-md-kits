@@ -59,9 +59,9 @@
 
 ## 5. Hero Card & Studio Photography Architecture
 
-Sportline's Hero Centerpiece is a **Monochrome Studio Footwear Drop Frame** backed by verified photography `/media/sportline-hero-runner.webp`:
+Sportline's Hero Centerpiece is a **Monochrome Studio Footwear Drop Frame** backed by verified photography `/images/hero-runner.webp`:
 
-1. **Zero-CLS Photography Plinth**: Renders `/media/sportline-hero-runner.webp` via `<img>` with `fetchPriority="high"`, `object-fit: cover`, locked `16/10` aspect ratio (`CLS === 0`), and a calibrated bottom-left dark charcoal scrim (`linear-gradient(180deg, rgba(10,10,10,0.12) 0%, rgba(10,10,10,0.82) 100%)`) guaranteeing AAA legibility for overlaid white typography.
+1. **Zero-CLS Photography Plinth**: Renders `/images/hero-runner.webp` via `<img>` with `fetchPriority="high"`, `object-fit: cover`, locked `16/10` aspect ratio (`CLS === 0`), and a calibrated bottom-left dark charcoal scrim (`linear-gradient(180deg, rgba(10,10,10,0.12) 0%, rgba(10,10,10,0.82) 100%)`) guaranteeing AAA legibility for overlaid white typography.
 2. **Live Drop Countdown Strip**: Tabular monospace countdown badge (`LIVE DROP · 02:14:38 · 184 G`) pinned cleanly at the top edge in sparse drop crimson (`#dc2626`) — toggleable via Settings (`Show drop countdown badges`).
 3. **Interactive Quick-Reserve Footer**: Direct link into the `US`/`EU` size selector grid and instant `Add Stride Carbon 01` action.
 
@@ -79,7 +79,54 @@ Sportline's Hero Centerpiece is a **Monochrome Studio Footwear Drop Frame** back
 
 ## 7. Do / Don't Visual Checklist
 
-- **DO** embed `/media/sportline-hero-runner.webp` for footwear hero visuals with contrast-safe scrims.
+- **DO** embed `/images/hero-runner.webp` for footwear hero visuals with contrast-safe scrims.
 - **DO** invert `#111111` black pill CTAs cleanly to `#ffffff` white pills with `#0a0a0a` text in Dark mode.
 - **DON'T** draw running shoes or apparel using primitive `<svg>` clipart polygons.
 - **DON'T** pollute monochrome cards with purple/blue SaaS gradients or decorative blobs.
+
+---
+
+## 8. Component State Recipes, Z-Index & Data-Viz Palette
+
+All component primitives below follow **Sportline — Athletic Retail** full-pill actions paired with `var(--radius)` (`0.25rem`) containers (`--duration-fast: 140ms`, `--disabled-opacity: 0.45`) and bind 100% to semantic CSS custom properties so Light and Dark modes switch with zero hardcoded hex overrides.
+
+### Button State Recipes (`Primary` / `Secondary` / `Ghost`)
+- **Primary Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Secondary Button**: `inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Ghost Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+
+### Input State Recipes (`Default` / `Focus` / `Error` / `Disabled`)
+- **Default**: `w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-150`
+- **Focus**: `focus:border-[var(--focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25`
+- **Error (`aria-invalid="true"`)**: `border-[var(--destructive)] text-[var(--foreground)] focus:border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/25` paired with `text-xs text-[var(--destructive)]` inline message
+- **Disabled**: `disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:border-[var(--border)] disabled:opacity-[var(--disabled-opacity)]`
+
+### Badge & Card / Surface Recipes
+- **Neutral Badge**: `inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--muted-foreground)]`
+- **Semantic Status Badges**: Pair `text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10`, `text-[var(--warning)] border-[var(--warning)]/35 bg-[var(--warning)]/10`, and `text-[var(--destructive)] border-[var(--destructive)]/35 bg-[var(--destructive)]/10` with a `1.5` dot or Phosphor icon.
+- **Resting Card**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)]`
+- **Interactive / Elevated Surface**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--border-strong)]`
+- **Recessed Muted Panel**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]`
+
+### Z-Index Scale
+| Layer | Token / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Base Canvas** | `z-0` | Page background, subtle grids, ambient backdrop graphics |
+| **Content** | `z-10` | Cards, tables, forms, inline metric rails |
+| **Sticky Chrome** | `z-20` / `z-30` | Sticky topbars, table headers, pinned side rails |
+| **Floating Overlays** | `z-40` | Dropdown menus, popovers, combobox listboxes, tooltips |
+| **Dialogs & Palette** | `z-50` | Modal dialogs, slide-over drawers, `⌘K` command palette |
+| **Notifications** | `z-[60]` | Live toast banners (`role="status"` / `aria-live="polite"`) |
+| **Skip Navigation** | `z-[100]` | Keyboard-only `Skip to main content` focus target |
+
+### Data Visualization Palette (`--chart-1` .. `--chart-5`)
+
+| Token | Light Mode | Dark Mode | Semantic Series Role |
+| :--- | :--- | :--- | :--- |
+| `--chart-1` | `#111111` | `#ffffff` | Primary series & lead KPI trend |
+| `--chart-2` | `#dc2626` | `#f87171` | Secondary comparison series |
+| `--chart-3` | `#047857` | `#34d399` | Positive / throughput / cohort series |
+| `--chart-4` | `#1d4ed8` | `#60a5fa` | Warning / threshold / delta series |
+| `--chart-5` | `#b45309` | `#fbbf24` | Anomaly / error / cap series |
+| `--chart-grid` | `rgba(17, 17, 17, 0.08)` | `rgba(255, 255, 255, 0.10)` | Horizontal/vertical axis hairlines |
+| `--chart-axis` | `#59595e` | `#a1a1aa` | Tabular tick labels & legend captions |

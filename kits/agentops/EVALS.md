@@ -18,3 +18,18 @@ Run these 6 automated and visual verification assertions whenever building or up
 6. **Responsive Drawer & Keyboard Audit (`390px`, `768px`, `1440px`)**:
    - Confirm `0px` horizontal overflow and zero overlapping header buttons across `390px`, `768px`, `1024px`, and `1440px`.
    - Test `Tab` skip link, `Cmd/Ctrl+K` palette nested `Escape`, and capture-phase `Escape` inside the custom Traces Status Select dropdown.
+
+---
+
+## 100-Point Grading Rubric (Agentops — Terminal Agents)
+
+Ship only at **>= 90 / 100** with **0** P0 disqualifiers (contrast failure, broken media, undefined CSS variables, third-party brand leak, or CLI/TypeScript error).
+
+| Dimension | Max Score | Passing Criteria |
+| :--- | :---: | :--- |
+| **Tokens** | **25** | Exact Light (`#f5f8f6` / `#ffffff` / `#0c1713` / `#047857`) & Dark (`#070a09` / `#0f1513` / `#ecf5f0` / `#10b981`) semantic parity; full Backbone Bridge Tokens (`--surface-muted`, `--border-strong`, `--success`, `--warning`, `--focus-ring`, `--disabled-opacity`, `--chart-1..5`, `--chart-grid`, `--chart-axis`); zero undefined `var(--*)` references; exact `0.25rem` (`rounded`) geometry. |
+| **Accessibility** | **25** | `0` `@axe-core/playwright` WCAG 2.2 AA violations across Light & Dark modes; verified `>= 4.5:1` body contrast; keyboard skip link (`#main-content`); visible `2px` `--focus-ring` outlines; nested `Escape` dismissal & focus restoration on overlays; `@media (forced-colors: active)` support. |
+| **Motion** | **15** | Compositor-only animations matching registered profiles (`terminal-line-append`, `emerald-cursor-blink`, `tool-node-pulse`, `pane-crisp-reveal`, `log-filter-snap`); `ScrollReveal` (`.ao-reveal`) leaves `0` stuck `opacity: 0` elements after scrolling; `[data-offscreen="true"]` pauses repeating ambient keyframes; `@media (prefers-reduced-motion: reduce)` and `@media (scripting: none)` verified. |
+| **Hygiene** | **20** | `npx uikits-md check agentops --dir .` exits `0`; `tsc --noEmit` exits `0`; `100%` `@phosphor-icons/react` icons (zero `lucide-react`); zero banned classes (`rounded-3xl`, `rounded-2xl`, `shadow-2xl`, `bg-black`); zero hardcoded `#hex` UI overrides; zero third-party trademarks, preview links, or external placeholder URLs. |
+| **Craft** | **15** | Authentic **Agentops — Terminal Agents** visual hierarchy (`JetBrains Mono` display, `Inter` UI, `JetBrains Mono` `tabular-nums`); zero horizontal overflow at `390px`, `768px`, and `1440px`; DOM-first dense tables/metric rails or verified local `.webp` photography (`naturalWidth > 0`, `CLS === 0`) with zero clipart SVGs. |
+| **Total** | **100** | **Minimum Passing Score: 90 / 100** |

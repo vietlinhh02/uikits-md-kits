@@ -116,6 +116,11 @@
   --chart-5: #eb5757;
   --chart-grid: rgba(25, 25, 24, 0.08);
   --chart-axis: #6f6e69;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f1f1ef;
+  --border-strong: color-mix(in srgb, #191918 22%, transparent);
+  --success: #1f4d3a;
 }
 
 [data-theme="dark"],
@@ -213,6 +218,12 @@
   --chart-5: #f87171;
   --chart-grid: rgba(244, 244, 242, 0.1);
   --chart-axis: #a6a5a0;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #262625;
+  --border-strong: rgba(244, 244, 242, 0.24);
+  --success: #34d399;
+  --disabled-opacity: 0.45;
 }
 
 /* Base Workspace Surfaces & Typography Helpers */

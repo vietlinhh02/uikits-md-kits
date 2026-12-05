@@ -38,6 +38,6 @@
   --radius-lg: 0.875rem;
 
   --ease-beacon: var(--ease-out);
-  --ease-beacon-spring: var(--rc-ease-spring);
-  --ease-beacon-expo: var(--rc-ease-expo);
+  --ease-beacon-spring: var(--bc-ease-spring);
+  --ease-beacon-expo: var(--bc-ease-expo);
 }

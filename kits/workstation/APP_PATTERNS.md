@@ -4,7 +4,7 @@ Every screen shares a unified sample hardware workflow: an engineering studio (*
 
 ## 1. Flagship Storefront Landing (with Studio Hero Card Blueprint)
 - **Header**: Sticky pure-white (`#ffffff`) / dark-carbon (`#0b0e14`) bar with geometric `Workstation` mark, primary routes (`Home`, `Configure`, `Orders`, `Enterprise Fleet`, `Settings`, `Docs`), `⌘K` quick-search button, theme toggle, and reserved-unit badge.
-- **Hero Stage**: Edge-to-edge `/media/workstation-hero-rig.webp` studio photograph (`fetchPriority="high"`, locked `aspect-ratio`, `CLS === 0`) with left-aligned directional dark scrim, `Space Grotesk` headline, signal-blue pill CTA (`Configure Tower M4 >`), secondary outline CTA (`Explore Fleet Orders`), and a 4-cell specular hardware telemetry strip (`Up to 64-Core`, `22.4 dBA Floor`, `6K Reference OLED`, `Next-Day Fleet SLA`).
+- **Hero Stage**: Edge-to-edge `/images/hero-rig.webp` studio photograph (`fetchPriority="high"`, locked `aspect-ratio`, `CLS === 0`) with left-aligned directional dark scrim, `Space Grotesk` headline, signal-blue pill CTA (`Configure Tower M4 >`), secondary outline CTA (`Explore Fleet Orders`), and a 4-cell specular hardware telemetry strip (`Up to 64-Core`, `22.4 dBA Floor`, `6K Reference OLED`, `Next-Day Fleet SLA`).
 - **Binary Showcase Bands**: Pure white 3-card hardware gallery followed directly by a deep `#0f172a` studio contrast band highlighting spatial optics and enterprise burn-in testing, plus chevron quick-links (`ws-chevron-cta`).
 - **FAQ & Design System Swatch Strip**: Expandable hardware procurement answers and copyable token swatch row.
 
@@ -31,7 +31,7 @@ Every screen shares a unified sample hardware workflow: an engineering studio (*
 
 ## 6. Docs & Token Reference (`Docs`)
 - **Quickstart**: Copyable CLI (`npx uikits-md add workstation`) and registry commands with live clipboard confirmation and explicit clipboard-error fallback notice.
-- **Links**: Direct links (`target="_top"`) back to `/kits/workstation#install-pack` and `/kits/workstation#skill-files`, plus 27-file inventory and live token table.
+- **Links**: Standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation, plus 27-file inventory and live token table.
 
 ## 7. Pricing — Enterprise Fleet Tiers (`Enterprise Fleet`)
 - **Contrast Split**: 3 tiers (*Studio Single*, *Engineering Fleet* highlighted with signal-blue CTA, *Global Lab SLA* presented in deep `#0f172a` dark studio polarity) with interactive seat/rig volume toggle (`1–9 Rigs` vs `10+ Fleet`) recalculating per-rig pricing live in the active currency.
@@ -48,4 +48,4 @@ Every screen shares a unified sample hardware workflow: an engineering studio (*
 - **Error State**: High-contrast crimson border (`var(--destructive)`) banner with concise remediation copy and **Retry Telemetry** action.
 
 ## 11. Shared Storefront Footer
-- Wordmark + v2.2.0 version badge, quick links across all 6 screens, install/docs resources (`target="_top"`), sample-data disclosure, and keyboard-accessible **Back to top** button.
+- Wordmark + v2.2.0 version badge, quick links across all 6 screens, standard internal documentation & resource links (`/docs`, `/settings`), sample-data disclosure, and keyboard-accessible **Back to top** button.

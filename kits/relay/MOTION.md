@@ -59,3 +59,160 @@ Attach an `IntersectionObserver` to any section running continuous `.rl-typing-d
 Both CSS and React hooks enforce reduced motion automatically:
 - **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` zeroes `opacity: 1`, `transform: none`, `transition: none`, and `animation: none` across `.rl-reveal`, `.rl-msg-left`, `.rl-msg-right`, `.rl-pill-pop`, `.rl-typing-dot`, `.rl-drawer-slide`, `.rl-skeleton`, `.rl-btn-primary`, `.rl-source-card`, and `.rl-arrow-cta svg`.
 - **React Hooks (`ScrollReveal.tsx`)**: Inspects `window.matchMedia("(prefers-reduced-motion: reduce)").matches` on mount and immediately sets `visible = true` with zero delay while keeping macro insertion, thread replies, and keyboard focus rings instantaneous.
+
+---
+
+## 5. Reference CSS Primitives & ScrollReveal Contract
+
+Registered **Relay — AI Chatbot & Support** motion profiles: `message-stream-in`, `workflow-pill-pop`, `typing-dot-pulse`, `copilot-drawer-slide`, `source-card-lift`. All primitives animate compositor-only properties (`transform`, `opacity`), pause ambient loops when `[data-offscreen="true"]`, and disable motion immediately under `prefers-reduced-motion: reduce`.
+
+### A. Kit Motion Tokens, Keyframes & Reduced-Motion Guard (`tokens.css`)
+
+```css
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+  --ease-message: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pill: cubic-bezier(0.2, 1, 0.3, 1);
+  --ease-typing: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out: var(--ease-message);
+}
+
+@keyframes rlMsgLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-8px, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rlMsgRight {
+  from {
+    opacity: 0;
+    transform: translate3d(8px, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.js-ready .rl-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--rl-delay, 0ms);
+}
+
+html.js-ready .rl-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-offscreen="true"] .rl-typing-dot,
+[data-offscreen="true"] .rl-skeleton,
+[data-offscreen="true"] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .rl-reveal,
+  .rl-reveal,
+  .rl-msg-left,
+  .rl-msg-right,
+  .rl-pill-pop,
+  .rl-typing-dot,
+  .rl-drawer-slide,
+  .rl-skeleton,
+  .rl-btn-primary,
+  .rl-source-card,
+  .rl-arrow-cta svg {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+```
+
+### B. Progressive `ScrollReveal` & Offscreen Pause (`IntersectionObserver`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-ready");
+    const el = ref.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the initial viewport
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--rl-delay": `${delayMs}ms` } as CSSProperties}
+      className={`rl-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// Toggle data-offscreen="true" on ambient containers to pause repeating keyframes offscreen
+useEffect(() => {
+  const el = ambientRef.current;
+  if (!el || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => el.setAttribute("data-offscreen", entry.isIntersecting ? "false" : "true"),
+    { threshold: 0 }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}, []);
+```

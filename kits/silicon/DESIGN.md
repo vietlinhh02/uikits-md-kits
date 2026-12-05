@@ -67,7 +67,7 @@ Load `Barlow Condensed` (`weight: ["500", "600", "700", "800"]`, `--font-display
 
 Because Silicon is a flagship hardware-compute kit, the Hero stage follows the **Studio Hardware Plinth + Live Throughput Strip** archetype:
 
-1. **Verified Studio Hardware Render**: Embed `/media/silicon-hero-gpu.webp` via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked aspect ratio container so `CLS === 0`) showcasing the machined dark-carbon GPU shroud with `#76b900` lime light channels. Never approximate physical accelerators with clipart `<svg>` polygons.
+1. **Verified Studio Hardware Render**: Embed `/images/hero-gpu.webp` via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked aspect ratio container so `CLS === 0`) showcasing the machined dark-carbon GPU shroud with `#76b900` lime light channels. Never approximate physical accelerators with clipart `<svg>` polygons.
 2. **Calibrated Contrast Scrim**: Apply a directional carbon gradient scrim (`rgba(10, 12, 10, 0.92)` on the copy side fading to `rgba(10, 12, 10, 0.20)` over the machined shroud) so white display headlines achieve `> 15:1` contrast without obscuring the glowing lime chamfer edges.
 3. **Specular Top Framing & Edge Scan**: Frame the hero telemetry module with a `1px solid var(--border)` hairline, top specular edge (`inset 0 1px 0 rgba(244, 247, 244, 0.08)`), a `10px` kinetic lime `.si-corner-square`, and a subtle `siLimeEdgeScan` top beam that pauses automatically when offscreen.
 4. **Immediate Live Utility Above the Fold**: Pair the studio hero directly with interactive `FP4` / `FP8` / `FP16` precision toggles and animated TFLOPS throughput bars so engineers inspect real generational scaling without scrolling.
@@ -98,3 +98,50 @@ Because Silicon is a flagship hardware-compute kit, the Hero stage follows the *
 | Separate dense hardware grids with crisp `1px` hairlines and `.si-corner-square` index tags. | Never apply soft blur shadows (`shadow-xl`) or rainbow/purple gradients to hardware cards. |
 | Embed verified `/media/silicon-*.webp` studio renders for GPU hardware photography. | Never draw physical GPU shrouds or racks with primitive `<svg>` polygons. |
 | Format every TFLOPS, GB/s, Watt, and price readout in `font-mono tabular-nums` with locale separators. | Never mix variable-width proportional figures inside spec columns or benchmark bars. |
+
+---
+
+## 7. Component State Recipes, Z-Index & Data-Viz Palette
+
+All component primitives below follow **Silicon — GPU Compute** strict 0.125rem sharp corners (`--duration-fast: 140ms`, `--disabled-opacity: 0.48`) and bind 100% to semantic CSS custom properties so Light and Dark modes switch with zero hardcoded hex overrides.
+
+### Button State Recipes (`Primary` / `Secondary` / `Ghost`)
+- **Primary Button**: `inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Secondary Button**: `inline-flex items-center justify-center gap-2 rounded-[var(--radius)] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Ghost Button**: `inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-transparent px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+
+### Input State Recipes (`Default` / `Focus` / `Error` / `Disabled`)
+- **Default**: `w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-150`
+- **Focus**: `focus:border-[var(--focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25`
+- **Error (`aria-invalid="true"`)**: `border-[var(--destructive)] text-[var(--foreground)] focus:border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/25` paired with `text-xs text-[var(--destructive)]` inline message
+- **Disabled**: `disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:border-[var(--border)] disabled:opacity-[var(--disabled-opacity)]`
+
+### Badge & Card / Surface Recipes
+- **Neutral Badge**: `inline-flex items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--muted-foreground)]`
+- **Semantic Status Badges**: Pair `text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10`, `text-[var(--warning)] border-[var(--warning)]/35 bg-[var(--warning)]/10`, and `text-[var(--destructive)] border-[var(--destructive)]/35 bg-[var(--destructive)]/10` with a `1.5` dot or Phosphor icon.
+- **Resting Card**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)]`
+- **Interactive / Elevated Surface**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--border-strong)]`
+- **Recessed Muted Panel**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]`
+
+### Z-Index Scale
+| Layer | Token / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Base Canvas** | `z-0` | Page background, subtle grids, ambient backdrop graphics |
+| **Content** | `z-10` | Cards, tables, forms, inline metric rails |
+| **Sticky Chrome** | `z-20` / `z-30` | Sticky topbars, table headers, pinned side rails |
+| **Floating Overlays** | `z-40` | Dropdown menus, popovers, combobox listboxes, tooltips |
+| **Dialogs & Palette** | `z-50` | Modal dialogs, slide-over drawers, `⌘K` command palette |
+| **Notifications** | `z-[60]` | Live toast banners (`role="status"` / `aria-live="polite"`) |
+| **Skip Navigation** | `z-[100]` | Keyboard-only `Skip to main content` focus target |
+
+### Data Visualization Palette (`--chart-1` .. `--chart-5`)
+
+| Token | Light Mode | Dark Mode | Semantic Series Role |
+| :--- | :--- | :--- | :--- |
+| `--chart-1` | `#4d7c0f` | `#76b900` | Primary series & lead KPI trend |
+| `--chart-2` | `#0284c7` | `#38bdf8` | Secondary comparison series |
+| `--chart-3` | `#b45309` | `#fbbf24` | Positive / throughput / cohort series |
+| `--chart-4` | `#475569` | `#94a3b8` | Warning / threshold / delta series |
+| `--chart-5` | `#b91c1c` | `#f87171` | Anomaly / error / cap series |
+| `--chart-grid` | `rgba(17, 21, 17, 0.11)` | `rgba(244, 247, 244, 0.12)` | Horizontal/vertical axis hairlines |
+| `--chart-axis` | `#4b574b` | `#9fb09f` | Tabular tick labels & legend captions |

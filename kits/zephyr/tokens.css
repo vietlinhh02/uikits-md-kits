@@ -132,6 +132,10 @@
   --chart-5: #f87171;
   --chart-grid: rgba(244, 244, 246, 0.09);
   --chart-axis: #8f8f9e;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #1c1c22;
+  --border-strong: rgba(244, 244, 246, 0.22);
 }
 
 [data-theme="light"],
@@ -236,6 +240,11 @@
   --chart-5: #b91c1c;
   --chart-grid: rgba(14, 14, 17, 0.09);
   --chart-axis: #575766;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f2f2f6;
+  --border-strong: rgba(14, 14, 17, 0.24);
+  --disabled-opacity: 0.45;
 }
 
 /* Base Blueprint Canvas & Structural Surface Primitives */

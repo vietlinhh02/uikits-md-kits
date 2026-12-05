@@ -17,21 +17,21 @@
 
 | Semantic Token | Brand Alias | Hex / RGBA | Role | Approved Foreground & WCAG Contrast |
 | :--- | :--- | :--- | :--- | :--- |
-| `--background` | `--cl-bg` | `#faf9f5` | Primary warm alabaster page canvas | `--foreground` `#141413` (**17.6:1 AAA**), `--muted-foreground` `#5e5d59` (**6.2:1 AA**) |
-| `--app-bg` | `--cl-oat` | `#f5f4ed` | Warm oat editorial section & spotlight band | `--foreground` `#141413` (**16.9:1 AAA**), `--muted-foreground` `#5e5d59` (**5.9:1 AA**) |
-| `--surface` | `--cl-surface` | `#f0eee6` | Parchment sidebar rail, user bubbles & secondary chips | `--foreground` `#141413` (**16.1:1 AAA**), `--muted-foreground` `#5e5d59` (**5.6:1 AA**) |
-| `--cl-surface-2` | `--cl-surface-2` | `#e8e6dc` | Hover parchment state & `.al-skeleton` loading pulse | `--foreground` `#141413` (**14.9:1 AAA**) |
-| `--card` / `--popover` | `--cl-card` | `#ffffff` | Elevated Prompt Composer, Live Artifact viewer, modals & auth cards | `--card-foreground` `#141413` (**18.5:1 AAA**) |
-| `--foreground` / `--primary` | `--cl-ink` | `#141413` | Primary headlines, body ink & solid onboarding CTAs | `--primary-foreground` `#faf9f5` (**17.6:1 AAA**), `#ffffff` (**18.5:1 AAA**) |
-| `--cl-ink-soft` | `--cl-ink-soft` | `#30302e` | Long-form assistant prose & artifact body copy | On `#faf9f5` (**12.6:1 AAA**), on `#ffffff` (**13.2:1 AAA**) |
-| `--muted-foreground` | `--cl-muted` | `#5e5d59` | Helper labels, timestamps, breadcrumbs & captions | On `#faf9f5` (**6.2:1 AA**), on `#ffffff` (**6.5:1 AA**) |
-| `--accent` / `--ring` | `--cl-accent` | `#d97757` | Terracotta Send button, `New chat`, active indicators & focus ring | `#ffffff` for icons & bold UI labels >= 14px (**3.2:1 AA UI/Large**); pair smaller text with `#141413` (**5.7:1 AA**) |
-| `--cl-blue` / `--chart-2` | `--cl-info` | `#6a9bcc` | Editorial slate blue callout icon & chart series 2 | Pair text with `--cl-info-ink` `#23394f` on `--cl-info-surface` (**9.4:1 AAA**) |
-| `--cl-olive` / `--chart-3` | `--cl-verified` | `#788c5d` | Calm sage olive verified callout icon & chart series 3 | Pair text with `--cl-verified-ink` `#2f3b22` on `--cl-verified-surface` (**9.8:1 AAA**) |
+| `--background` | `--al-bg` | `#faf9f5` | Primary warm alabaster page canvas | `--foreground` `#141413` (**17.6:1 AAA**), `--muted-foreground` `#5e5d59` (**6.2:1 AA**) |
+| `--app-bg` | `--al-oat` | `#f5f4ed` | Warm oat editorial section & spotlight band | `--foreground` `#141413` (**16.9:1 AAA**), `--muted-foreground` `#5e5d59` (**5.9:1 AA**) |
+| `--surface` | `--al-surface` | `#f0eee6` | Parchment sidebar rail, user bubbles & secondary chips | `--foreground` `#141413` (**16.1:1 AAA**), `--muted-foreground` `#5e5d59` (**5.6:1 AA**) |
+| `--al-surface-2` | `--al-surface-2` | `#e8e6dc` | Hover parchment state & `.al-skeleton` loading pulse | `--foreground` `#141413` (**14.9:1 AAA**) |
+| `--card` / `--popover` | `--al-card` | `#ffffff` | Elevated Prompt Composer, Live Artifact viewer, modals & auth cards | `--card-foreground` `#141413` (**18.5:1 AAA**) |
+| `--foreground` / `--primary` | `--al-ink` | `#141413` | Primary headlines, body ink & solid onboarding CTAs | `--primary-foreground` `#faf9f5` (**17.6:1 AAA**), `#ffffff` (**18.5:1 AAA**) |
+| `--al-ink-soft` | `--al-ink-soft` | `#30302e` | Long-form assistant prose & artifact body copy | On `#faf9f5` (**12.6:1 AAA**), on `#ffffff` (**13.2:1 AAA**) |
+| `--muted-foreground` | `--al-muted` | `#5e5d59` | Helper labels, timestamps, breadcrumbs & captions | On `#faf9f5` (**6.2:1 AA**), on `#ffffff` (**6.5:1 AA**) |
+| `--accent` / `--ring` | `--al-accent` | `#d97757` | Terracotta Send button, `New chat`, active indicators & focus ring | `#ffffff` for icons & bold UI labels >= 14px (**3.2:1 AA UI/Large**); pair smaller text with `#141413` (**5.7:1 AA**) |
+| `--al-blue` / `--chart-2` | `--al-info` | `#6a9bcc` | Editorial slate blue callout icon & chart series 2 | Pair text with `--al-info-ink` `#23394f` on `--al-info-surface` (**9.4:1 AAA**) |
+| `--al-olive` / `--chart-3` | `--al-verified` | `#788c5d` | Calm sage olive verified callout icon & chart series 3 | Pair text with `--al-verified-ink` `#2f3b22` on `--al-verified-surface` (**9.8:1 AAA**) |
 | `--warning` / `--chart-4` | `--warning` | `#b45309` | Warm ochre caution state & chart series 4 | `#ffffff` (**5.0:1 AA**) |
 | `--destructive` / `--chart-5` | `--destructive` | `#b3402a` | Warm crimson inline errors, danger zone actions & chart series 5 | `#ffffff` (**5.8:1 AA**) |
-| `--border` | `--cl-border` | `#dedcd1` | Warm stone `1px` hairline structural dividers & card borders | Non-text UI boundary |
-| `--input` | `--cl-border-strong` | `#c9c6b8` | Form input outlines & stronger active dividers | Non-text interactive boundary |
+| `--border` | `--al-border` | `#dedcd1` | Warm stone `1px` hairline structural dividers & card borders | Non-text UI boundary |
+| `--input` | `--al-border-strong` | `#c9c6b8` | Form input outlines & stronger active dividers | Non-text interactive boundary |
 
 ### Warm Obsidian Dark Mode (`[data-theme="dark"]`, `.dark`)
 
@@ -42,8 +42,8 @@
 | `--surface` / `--card` | `#242320` | Dark parchment sidebar, cards & artifact panel | `--foreground` `#f5f3ec` (**14.2:1 AAA**), `--muted-foreground` `#a8a49b` (**6.3:1 AA**) |
 | `--secondary` / `--muted` | `#2e2c28` | Dark interactive hover surface & skeleton blocks | `--foreground` `#f5f3ec` (**12.4:1 AAA**) |
 | `--accent` / `--focus-ring` | `#e08868` | Luminous dark-mode terracotta accent & focus ring | `--accent-foreground` `#1a1917` (**7.1:1 AAA**) |
-| `--cl-info` / `--cl-info-ink` | `#7db0e0` / `#dbe9f8` | Dark slate blue callout icon & legible tinted copy | `#dbe9f8` on dark info surface (**10.6:1 AAA**) |
-| `--cl-verified` / `--cl-verified-ink` | `#92a874` / `#e2ebd6` | Dark sage olive verified icon & copy | `#e2ebd6` on dark verified surface (**11.2:1 AAA**) |
+| `--al-info` / `--al-info-ink` | `#7db0e0` / `#dbe9f8` | Dark slate blue callout icon & legible tinted copy | `#dbe9f8` on dark info surface (**10.6:1 AAA**) |
+| `--al-verified` / `--al-verified-ink` | `#92a874` / `#e2ebd6` | Dark sage olive verified icon & copy | `#e2ebd6` on dark verified surface (**11.2:1 AAA**) |
 | `--destructive` | `#f87171` | High-legibility dark error & danger accent | `--destructive-foreground` `#1a1917` (**7.3:1 AAA**) |
 | `--border` / `--input` | `#3a3832` / `#4a4740` | Warm dark hairline borders & input strokes | Subtle structural separation |
 
@@ -57,11 +57,11 @@ Load `Newsreader`, `Inter`, and `JetBrains_Mono` via `next/font/google` in `src/
 
 | Role | Font Family | Size (Mobile → Desktop) | Weight | Tracking / Line Height | Copy-Paste Tailwind Recipe |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Editorial H1** | `Newsreader` | `34px` → `48px` → `64px` | `400`–`500` | `-0.02em` / `1.08` | `cl-display text-[clamp(34px,4.8vw,64px)] font-normal leading-[1.08] tracking-[-0.02em] text-[var(--foreground)]` |
-| **Section Display H2** | `Newsreader` | `28px` → `38px` | `400` | `-0.015em` / `1.16` | `cl-display text-[28px] sm:text-[38px] font-normal leading-[1.16] tracking-[-0.015em] text-[var(--foreground)]` |
-| **Workspace Page H1** | `Newsreader` | `22px` → `28px` | `500` | `-0.015em` / `1.22` | `cl-display text-[22px] sm:text-[28px] font-medium leading-[1.22] tracking-[-0.015em] text-[var(--foreground)]` |
+| **Hero Editorial H1** | `Newsreader` | `34px` → `48px` → `64px` | `400`–`500` | `-0.02em` / `1.08` | `al-display text-[clamp(34px,4.8vw,64px)] font-normal leading-[1.08] tracking-[-0.02em] text-[var(--foreground)]` |
+| **Section Display H2** | `Newsreader` | `28px` → `38px` | `400` | `-0.015em` / `1.16` | `al-display text-[28px] sm:text-[38px] font-normal leading-[1.16] tracking-[-0.015em] text-[var(--foreground)]` |
+| **Workspace Page H1** | `Newsreader` | `22px` → `28px` | `500` | `-0.015em` / `1.22` | `al-display text-[22px] sm:text-[28px] font-medium leading-[1.22] tracking-[-0.015em] text-[var(--foreground)]` |
 | **Card / Artifact H3** | `Inter` | `16px` → `18px` | `500` | `-0.01em` / `1.35` | `text-[16px] sm:text-[18px] font-medium leading-snug tracking-[-0.01em] text-[var(--foreground)]` |
-| **Long-Form Prose** | `Inter` | `15px` → `16px` | `400` | `0em` / `1.65` | `max-w-[68ch] text-[15px] sm:text-[16px] leading-[1.65] text-[var(--cl-ink-soft)]` |
+| **Long-Form Prose** | `Inter` | `15px` → `16px` | `400` | `0em` / `1.65` | `max-w-[68ch] text-[15px] sm:text-[16px] leading-[1.65] text-[var(--al-ink-soft)]` |
 | **Compact UI Body** | `Inter` | `13px` → `14px` | `400` | `0em` / `1.55` | `text-sm leading-relaxed text-[var(--muted-foreground)]` |
 | **KPI Metric Figure** | `JetBrains Mono` | `24px` → `32px` | `500` | `-0.03em` / `1.15` | `font-mono text-[26px] sm:text-[32px] font-medium tabular-nums tracking-[-0.03em] text-[var(--foreground)]` |
 | **Table Cell / Date** | `JetBrains Mono` | `12px` | `400`–`500` | `0em` / `1.4` | `font-mono text-xs tabular-nums text-[var(--foreground)]` |
@@ -76,8 +76,8 @@ Load `Newsreader`, `Inter`, and `JetBrains_Mono` via `next/font/google` in `src/
 - **Organic Radius Scale**:
   - `8px` (`rounded-[8px]` / `--radius-sm`): Inline buttons, inputs, sidebar nav items, kbd chips, compact badges.
   - `10px` (`rounded-[10px]`): Primary `New chat` action, Send icon trigger, command palette option rows.
-  - `12px` (`rounded-[12px]` / `--radius-md`): `.cl-parchment` containers, `EditorialCallout`, secondary KPI cards, benchmark panels.
-  - `14px` (`rounded-[14px]`): `.cl-paper-card`, `CommandPalette` dialog, `ResearchSplitEditorial` feature frame, modals.
+  - `12px` (`rounded-[12px]` / `--radius-md`): `.al-parchment` containers, `EditorialCallout`, secondary KPI cards, benchmark panels.
+  - `14px` (`rounded-[14px]`): `.al-paper-card`, `CommandPalette` dialog, `ResearchSplitEditorial` feature frame, modals.
   - `18px` (`rounded-[18px]` / `--radius-lg`): Floating `PromptComposer` and 50/50 onboarding auth cards.
   - `9999px` (`rounded-full`): Status indicator dots, compact version pills (`v2 · Live`), and editorial pill CTAs.
 - **Elevation Philosophy**: Elevation is carried by **tonal warmth contrast** (`#faf9f5` → `#f0eee6` → `#ffffff`) plus crisp `1px solid var(--border)` hairlines. Use `shadow-xs` on floating `PromptComposer` and `shadow-lg` exclusively on modals, drawers, and `CommandPalette`.
@@ -109,17 +109,17 @@ Load `Newsreader`, `Inter`, and `JetBrains_Mono` via `next/font/google` in `src/
 - **Paper Card**: `rounded-[14px] border border-[var(--border)] bg-[var(--card)] p-5`
 - **Parchment Surface**: `rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4`
 - **Oat Editorial Band**: `rounded-[14px] border border-[var(--border)] bg-[var(--app-bg)] p-6 lg:p-8`
-- **Hairline Index Row**: `cl-arrow-cta border-b border-[var(--border)] py-4 transition-colors hover:bg-[var(--surface)]/60`
+- **Hairline Index Row**: `al-arrow-cta border-b border-[var(--border)] py-4 transition-colors hover:bg-[var(--surface)]/60`
 
 ### Inputs & Status Badges
 - **Standard Text Input**:
-  `w-full rounded-[10px] border border-[var(--input)] bg-[var(--card)] px-3.5 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-all focus:border-[var(--accent)] focus:shadow-[var(--cl-focus-ring)] focus:outline-none`
+  `w-full rounded-[10px] border border-[var(--input)] bg-[var(--card)] px-3.5 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-all focus:border-[var(--accent)] focus:shadow-[var(--al-focus-ring)] focus:outline-none`
 - **Live Artifact Badge**:
   `inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)]`
 - **Verified Sage Pill**:
-  `inline-flex items-center gap-1 rounded-full border border-[var(--cl-verified-border)] bg-[var(--cl-verified-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--cl-verified-ink)]`
+  `inline-flex items-center gap-1 rounded-full border border-[var(--al-verified-border)] bg-[var(--al-verified-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--al-verified-ink)]`
 - **Info Slate Pill**:
-  `inline-flex items-center gap-1 rounded-full border border-[var(--cl-info-border)] bg-[var(--cl-info-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--cl-info-ink)]`
+  `inline-flex items-center gap-1 rounded-full border border-[var(--al-info-border)] bg-[var(--al-info-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--al-info-ink)]`
 
 ---
 

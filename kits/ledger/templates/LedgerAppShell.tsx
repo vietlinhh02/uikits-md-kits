@@ -57,7 +57,7 @@ export function LedgerAppShell({
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-[var(--st-scrim)] lg:hidden"
+          className="fixed inset-0 z-30 bg-[var(--ld-scrim)] lg:hidden"
           onClick={() => {
             setMobileOpen(false);
             toggleBtnRef.current?.focus();
@@ -132,7 +132,7 @@ export function LedgerAppShell({
           <button
             type="button"
             onClick={onPrimaryAction}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] shadow-[var(--st-shadow-button)] transition-opacity hover:opacity-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] shadow-[var(--ld-shadow-button)] transition-opacity hover:opacity-95 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Create invoice</span>

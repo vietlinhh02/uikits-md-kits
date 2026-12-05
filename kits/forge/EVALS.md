@@ -45,3 +45,18 @@ Run these 6 automated and visual evaluation assertions whenever an AI coding age
   1. Run brand-safety grep across the workspace confirming zero third-party competitor names and zero placeholder URLs.
   2. Run `tsc --noEmit` on all TSX files confirming exit code `0`.
   3. Verify `document.documentElement.scrollWidth <= window.innerWidth` at both `1440×900` desktop and `390×844` mobile viewports, with the mobile file explorer defaulting closed and toggling cleanly as an accessible drawer.
+
+---
+
+## 100-Point Grading Rubric (Forge — AI Code IDE)
+
+Ship only at **>= 90 / 100** with **0** P0 disqualifiers (contrast failure, broken media, undefined CSS variables, third-party brand leak, or CLI/TypeScript error).
+
+| Dimension | Max Score | Passing Criteria |
+| :--- | :---: | :--- |
+| **Tokens** | **25** | Exact Light (`#f7f7f5` / `#ffffff` / `#141416` / `#b45309`) & Dark (`#111113` / `#18181c` / `#ededf0` / `#f59e0b`) semantic parity; full Backbone Bridge Tokens (`--surface-muted`, `--border-strong`, `--success`, `--warning`, `--focus-ring`, `--disabled-opacity`, `--chart-1..5`, `--chart-grid`, `--chart-axis`); zero undefined `var(--*)` references; exact `0.5rem` (`rounded`) geometry. |
+| **Accessibility** | **25** | `0` `@axe-core/playwright` WCAG 2.2 AA violations across Light & Dark modes; verified `>= 4.5:1` body contrast; keyboard skip link (`#main-content`); visible `2px` `--focus-ring` outlines; nested `Escape` dismissal & focus restoration on overlays; `@media (forced-colors: active)` support. |
+| **Motion** | **15** | Compositor-only animations matching registered profiles (`diff-hunk-highlight`, `terminal-block-append`, `tab-indicator-glide`, `agent-cursor-blink`, `palette-crisp-open`); `ScrollReveal` (`.fg-reveal`) leaves `0` stuck `opacity: 0` elements after scrolling; `[data-offscreen="true"]` pauses repeating ambient keyframes; `@media (prefers-reduced-motion: reduce)` and `@media (scripting: none)` verified. |
+| **Hygiene** | **20** | `npx uikits-md check forge --dir .` exits `0`; `tsc --noEmit` exits `0`; `100%` `@phosphor-icons/react` icons (zero `lucide-react`); zero banned classes (`rounded-3xl`, `rounded-2xl`, `bg-gradient-to-r from-indigo-500`, `bg-gradient-to-r from-purple-500`); zero hardcoded `#hex` UI overrides; zero third-party trademarks, preview links, or external placeholder URLs. |
+| **Craft** | **15** | Authentic **Forge — AI Code IDE** visual hierarchy (`Inter` display, `Inter` UI, `JetBrains Mono` `tabular-nums`); zero horizontal overflow at `390px`, `768px`, and `1440px`; DOM-first dense tables/metric rails or verified local `.webp` photography (`naturalWidth > 0`, `CLS === 0`) with zero clipart SVGs. |
+| **Total** | **100** | **Minimum Passing Score: 90 / 100** |

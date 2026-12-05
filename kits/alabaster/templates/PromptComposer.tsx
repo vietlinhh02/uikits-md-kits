@@ -26,7 +26,7 @@ export function PromptComposer({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-3 shadow-xs transition-all focus-within:border-[var(--accent)] focus-within:shadow-[var(--cl-focus-ring)]"
+      className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-3 shadow-xs transition-all focus-within:border-[var(--accent)] focus-within:shadow-[var(--al-focus-ring)]"
     >
       <label className="sr-only" htmlFor={id}>
         Message

@@ -21,4 +21,4 @@ Every page, dashboard route, modal, and interactive control built with `uikit-mo
 ## 4. Contrast, Reduced Motion, Forced Colors & No-JS Resilience
 - **Contrast Minimums**: Body text (`#171717` / `#666666` light; `#ededed` / `#a1a1a1` dark) exceeds `4.5:1`; primary actions (`#000000`/`#ffffff`) reach `21:1`; error text (`#ee0000` light / `#ff4545` dark) and focus links (`#0070f3` light / `#3291ff` dark) pass WCAG AA.
 - **Reduced Motion**: `@media (prefers-reduced-motion: reduce)` and `ScrollReveal.tsx` immediately reveal content (`opacity: 1; transform: none`) and freeze `moPulseDot`, `moLogLineIn`, `moHairlineLift`, and `moSkeletonPulse`.
-- **Forced Colors & No-JS**: `tokens.css` remaps `--border`, `--focus-ring`, and `--accent` to `CanvasText` / `Highlight` under `@media (forced-colors: active)`, and keeps `.vc-reveal` / `.mo-reveal` visible under `@media (scripting: none)`.
+- **Forced Colors & No-JS**: `tokens.css` remaps `--border`, `--focus-ring`, and `--accent` to `CanvasText` / `Highlight` under `@media (forced-colors: active)`, and keeps `.mo-reveal` / `.mo-reveal` visible under `@media (scripting: none)`.

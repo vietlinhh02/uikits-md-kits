@@ -11,7 +11,7 @@ const STATUS_MAP: Record<
   },
   building: {
     label: "Building",
-    dotClass: "bg-[var(--chart-4)] mo-dot-building vc-dot-building",
+    dotClass: "bg-[var(--chart-4)] mo-dot-building mo-dot-building",
     badgeClass:
       "border-[var(--status-building-border)] bg-[var(--status-building-bg)] text-[var(--status-building-foreground)]",
   },

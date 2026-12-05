@@ -17,7 +17,7 @@ export function ProPricingGlass({ onSelectPlan }: ProPricingGlassProps) {
 
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-      <div className="flex flex-col justify-between rounded-[14px] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--card-foreground)] shadow-[var(--rc-specular)]">
+      <div className="flex flex-col justify-between rounded-[14px] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--card-foreground)] shadow-[var(--bc-specular)]">
         <div>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-base font-semibold text-[var(--foreground)]">Free</h3>
@@ -52,7 +52,7 @@ export function ProPricingGlass({ onSelectPlan }: ProPricingGlassProps) {
       <div
         style={{
           borderColor: "color-mix(in srgb, var(--accent) 42%, transparent)",
-          boxShadow: "var(--rc-specular), var(--rc-crimson-aura)",
+          boxShadow: "var(--bc-specular), var(--bc-crimson-aura)",
         }}
         className="flex flex-col justify-between rounded-[14px] border bg-[var(--card)] p-6 text-[var(--card-foreground)]"
       >

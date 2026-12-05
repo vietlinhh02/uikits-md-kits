@@ -10,8 +10,8 @@ Beacon is engineered as a **keyboard-first, screen-reader-verified desktop utili
 - Wrap primary page content inside `<main id="main-content">` and mark active navigation links with `aria-current="page"`.
 
 ## 2. Dual-Mode Frosted Glass Contrast
-- **Obsidian Dark (`:root`, `[data-theme="dark"]`, `.dark`)**: `.rc-glass` (`rgba(20, 21, 26, 0.78)` over `#07080a`) preserves `>= 14.5:1` AAA contrast for `#ffffff` (`--foreground`) and `>= 6.2:1` AA contrast for `#a1a1aa` (`--muted-foreground`). Primary crimson buttons pair `#ff6363` (`--primary`) with obsidian `#07080a` (`--primary-foreground`, `6.9:1` AA+)—never white text on `#ff6363` small controls.
-- **Alabaster Light (`[data-theme="light"]`, `.light`)**: `.rc-glass` (`rgba(255, 255, 255, 0.88)` over `#f8f8fa`) preserves `>= 15.8:1` AAA contrast for `#111215` and `>= 6.5:1` AA for `#52525b`. Primary rose-crimson `#e11d48` pairs with `#ffffff` (`4.68:1` AA).
+- **Obsidian Dark (`:root`, `[data-theme="dark"]`, `.dark`)**: `.bc-glass` (`rgba(20, 21, 26, 0.78)` over `#07080a`) preserves `>= 14.5:1` AAA contrast for `#ffffff` (`--foreground`) and `>= 6.2:1` AA contrast for `#a1a1aa` (`--muted-foreground`). Primary crimson buttons pair `#ff6363` (`--primary`) with obsidian `#07080a` (`--primary-foreground`, `6.9:1` AA+)—never white text on `#ff6363` small controls.
+- **Alabaster Light (`[data-theme="light"]`, `.light`)**: `.bc-glass` (`rgba(255, 255, 255, 0.88)` over `#f8f8fa`) preserves `>= 15.8:1` AAA contrast for `#111215` and `>= 6.5:1` AA for `#52525b`. Primary rose-crimson `#e11d48` pairs with `#ffffff` (`4.68:1` AA).
 
 ## 3. Command Palette, Combobox & Nested Escape Contract
 - `GlassLauncher` implements full WAI-ARIA combobox + listbox semantics: `role="combobox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, `role="listbox"`, and `role="option"` with `aria-selected`.
@@ -23,7 +23,7 @@ Beacon is engineered as a **keyboard-first, screen-reader-verified desktop utili
 - `@media (forced-colors: active)` overrides `--border`, `--input`, `--focus-ring`, `--accent`, and `--primary` with system `CanvasText` and `Highlight` keywords.
 
 ## 5. Reduced Motion & No-JS Progressive Resilience
-- `@media (prefers-reduced-motion: reduce)` disables `.bc-launcher-pop`, `.bc-beam-pulse`, `.bc-keycap-snap`, `.bc-skeleton`, and `.rc-reveal` transitions.
+- `@media (prefers-reduced-motion: reduce)` disables `.bc-launcher-pop`, `.bc-beam-pulse`, `.bc-keycap-snap`, `.bc-skeleton`, and `.bc-reveal` transitions.
 - `ScrollReveal.tsx` checks `window.matchMedia("(prefers-reduced-motion: reduce)").matches`, checks initial viewport bounds immediately on mount, and degrades cleanly under `@media (scripting: none)`.
 
 ## 6. Accessible Telemetry & Data Visualization

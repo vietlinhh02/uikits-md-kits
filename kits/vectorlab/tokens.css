@@ -151,6 +151,11 @@
   --chart-5: #9333ea;
   --chart-grid: rgba(18, 18, 22, 0.08);
   --chart-axis: #555562;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #ececf0;
+  --border-strong: #c4c4ce;
+  --success: #047857;
 }
 
 [data-theme="dark"],
@@ -271,6 +276,12 @@
   --chart-5: #c084fc;
   --chart-grid: rgba(245, 245, 247, 0.1);
   --chart-axis: #a1a1b0;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #25252f;
+  --border-strong: #3f3f4e;
+  --success: #34d399;
+  --disabled-opacity: 0.45;
 }
 
 /* Base Native Studio Surface Utilities */

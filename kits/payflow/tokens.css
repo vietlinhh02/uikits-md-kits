@@ -85,6 +85,8 @@
   --destructive: #be123c;
   --destructive-foreground: #ffffff;
   --border: #e3dcd0;
+  --border-strong: var(--pf-border-strong);
+  --border-subtle: var(--pf-border-subtle);
   --input: #c8beb0;
   --ring: #111111;
 
@@ -126,6 +128,9 @@
   --chart-5: #78716c;
   --chart-grid: rgba(17, 17, 17, 0.08);
   --chart-axis: #59534d;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f2ede4;
 }
 
 [data-theme="dark"],
@@ -212,6 +217,8 @@
   --destructive: #fb7185;
   --destructive-foreground: #121110;
   --border: #302c28;
+  --border-strong: var(--pf-border-strong);
+  --border-subtle: var(--pf-border-subtle);
   --input: #47413b;
   --ring: #f59e0b;
 
@@ -227,6 +234,10 @@
   --chart-5: #a8a29e;
   --chart-grid: rgba(250, 247, 242, 0.09);
   --chart-axis: #a8a29e;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #24211e;
+  --disabled-opacity: 0.45;
 }
 
 /* Editorial Monochrome & Orbital Primitives */
@@ -505,6 +516,7 @@ html.js-ready .pf-reveal.is-in {
   [data-theme="dark"],
   .dark {
     --border: CanvasText;
+    --border-strong: CanvasText;
     --input: CanvasText;
     --focus-ring: Highlight;
     --accent: Highlight;

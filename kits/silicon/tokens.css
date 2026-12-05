@@ -107,6 +107,11 @@
   --chart-5: #f87171;
   --chart-grid: rgba(244, 247, 244, 0.12);
   --chart-axis: #9fb09f;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #141814;
+  --border-strong: #394639;
+  --success: #a3e635;
 }
 
 [data-theme="light"],
@@ -195,6 +200,12 @@
   --chart-5: #b91c1c;
   --chart-grid: rgba(17, 21, 17, 0.11);
   --chart-axis: #4b574b;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #eff2ed;
+  --border-strong: #aebaa9;
+  --success: #4d7c0f;
+  --disabled-opacity: 0.45;
 }
 
 /* Signature Silicon Hardware Surfaces & Corner Motif */

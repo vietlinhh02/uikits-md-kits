@@ -5,7 +5,7 @@
 | UI Slot Type | Required Implementation (MUST) | Forbidden Fallback (BANNED) |
 | :--- | :--- | :--- |
 | **UI Controls & Navigation (`12px`–`24px`)** | `@phosphor-icons/react` exclusively (`weight="regular"` default; `weight="fill"` on checkmarks/play/error glyphs; `weight="bold"` on compact marks) tinted via semantic CSS tokens | ASCII arrows (`->`, `x`), unstyled emojis, or mixed icon packs |
-| **Agent Topologies & Waterfall Diagrams** | Crisp procedural inline `<svg>` (using `.oc-trace-edge`, `var(--accent)`, `var(--highlight)`, `var(--border)`) or HTML5 `<canvas>` dot-matrix fields that adapt automatically to Light & Dark modes | Blurry raster screenshots of graphs or dark-only bitmaps that break in Light mode |
+| **Agent Topologies & Waterfall Diagrams** | DOM-first HTML `<button>` / `<div>` node cards (`>= 12.5px` semibold titles, `>= 11px` mono IDs/metrics) on CSS dot-matrix backdrops paired with dedicated hairline `.oc-trace-edge` gutter connectors that adapt automatically to Light & Dark modes | `<svg><rect><text>` node boxes that shrink on narrow screens, edges crossing text, or blurry raster graph screenshots |
 | **Hero Stages, Feature Covers & Avatars** | Verified local `<img>` assets under `public/media/` (such as `/previews/orchestra-hero.webp`) or `public/generated/orchestra-*.webp` generated from the 6 locked prompts below | External stock placeholder URLs, empty gray rectangles, or CSS boxes pretending to be photography |
 | **SSO / Workspace / Connector Emblems** | Multi-path geometric `<svg>` marks or verified `@phosphor-icons/react` emblems on `var(--muted)` plates | Single plain text letters (`"N"`, `"A"`) or trademarked third-party logos |
 
@@ -25,7 +25,7 @@
 
 ## 3. Procedural SVG & Canvas Guidelines
 
-1. **Agent Graph Schematics**: Render node boxes (`rx="4"`), directional bezier/orthogonal edges, and animated `.oc-trace-edge` flow paths directly in `<svg>` using `var(--surface)`, `var(--border)`, `var(--accent)`, and `var(--highlight)` so zoom, Retina DPI, and Light/Dark switches remain lossless.
+1. **DOM-First Agent Graph Topologies**: Render every execution node as a real HTML/DOM `<button>` or `<div>` card (top stage accent bar, `>= 12.5px` semibold title, `>= 11px` mono span ID & `tabular-nums` telemetry, semantic LED, proportional latency micro-bar, upstream/downstream relation highlighting). Confine directional `.oc-trace-edge` SVG hairlines strictly to dedicated column/row connector gutters using `var(--input)`, `var(--accent)`, and `var(--highlight)`—NEVER draw node cards or node labels as `<svg><rect><text>` boxes.
 2. **Hero Dot-Matrix Canvas Fields**: Keep procedural `<canvas>` dot-matrix backdrops strictly restrained (`opacity <= 0.28`), respect `window.devicePixelRatio`, pause `requestAnimationFrame` via `IntersectionObserver` when scrolled offscreen, and draw a static single frame when `prefers-reduced-motion: reduce` is active.
 3. **Sparklines & Telemetry**: Always consume `templates/Sparkline.tsx` with `var(--chart-1)`–`var(--chart-5)` and provide an accessible `aria-label` plus screen-reader data table.
 
@@ -78,7 +78,7 @@ Wide technical social card background anchored on void slate-black (#090d12) wit
 ## Hero Card, Studio Media & Precision SVG Craft Standard
 
 1. **Zero Cartoon / Clipart SVGs for Real-World Subjects**: Never draw architecture, interiors, garments, hardware enclosures, vehicles, food, people, or cinema frames using primitive `<svg>` polygons or flat line art. Physical subjects MUST use bespoke, palette-locked local `.webp` photography or 3D studio renders (`fetchPriority="high"` on hero LCP media, locked `aspect-ratio` for `CLS === 0`, contrast-safe gradient scrims for overlaid copy, zero baked-in text or logos).
-2. **Precision Technical SVG & Canvas Discipline**: Use inline `<svg>` or `<canvas>` exclusively for geometric brand monograms, interactive topology graphs, live waveforms, candlesticks, and telemetry charts—always enforcing:
-   - **Specular Depth & Framing**: Subtle top specular hairline (`inset 0 1px 0 rgba(255,255,255,0.14)` on dark surfaces or crisp multi-layered elevation on light surfaces) paired with subtle grid/coordinate framing.
-   - **Zero Text Collisions**: Every SVG node label MUST sit inside an opaque rounded badge backdrop (`rx="4"`) with explicit coordinate clearance so text never overlaps adjacent labels or connector edges; enforce `font-variant-numeric: tabular-nums` on every numeric readout.
+2. **DOM-First Topologies & Precision Sparkline Discipline**: Render topology node cards in HTML/DOM (`>= 12.5px` semibold titles, `>= 11px` mono IDs/metrics) with dedicated connector gutters so no edge line ever overlaps text or cards. Use inline `<svg>` strictly for geometric brand monograms, hairline `.oc-trace-edge` gutter tracks, and telemetry sparklines (`templates/Sparkline.tsx`)—always enforcing:
+   - **Specular Depth & Framing**: Subtle top specular hairline (`inset 0 1px 0 rgba(237,242,247,0.14)` on dark active cards or crisp multi-layered elevation on light surfaces) paired with subtle CSS dot-matrix grid framing.
+   - **Zero Text Collisions**: Never render node cards or telemetry inside `<svg><rect><text>` boxes; keep hop-latency pills in crisp DOM badges strictly separated from flow tracks and enforce `font-variant-numeric: tabular-nums` on every numeric readout.
    - **Real Utility Above the Fold**: Never leave the visual half of a Hero Card empty with faint decorative rings or fake spinner placeholders; every hero visual MUST pair domain-matched craft with interactive state or verified telemetry.

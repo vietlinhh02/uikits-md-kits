@@ -5,7 +5,7 @@
 **Obsidian — Precision Workspace** is a machined, dark-first software grammar engineered for issue trackers, triage consoles, developer tools, and high-signal technical product sites. Instead of noisy glow gradients or oversized rounded cards, Obsidian builds visual authority through four disciplined principles:
 
 1. **Four-Step Luminance Ladder**: Elevation is communicated by stepping surface brightness in tight, calibrated increments (`#08090a` -> `#0f1011` -> `#141516` -> `#191a1b` in Dark mode; `#fafafa` -> `#ffffff` -> `#f4f4f6` -> `#eceef2` in Light mode) rather than blurry drop shadows.
-2. **Moonlit `1px` Inset Hairlines**: Panels and chrome rails are etched with low-opacity `1px` borders (`var(--border)`) and crisp `inset 0 0 0 1px` inner rims (`--ln-inset-hairline`) that preserve crisp architectural separation across high-DPI displays.
+2. **Moonlit `1px` Inset Hairlines**: Panels and chrome rails are etched with low-opacity `1px` borders (`var(--border)`) and crisp `inset 0 0 0 1px` inner rims (`--ob-inset-hairline`) that preserve crisp architectural separation across high-DPI displays.
 3. **Metallic Silver Typography & Tight Geometry**: `Inter` (`"cv01"`, `"ss03"`) set at calibrated `510` medium weight with `-0.022em` display tracking pairs luminous primary ink (`#f7f8f8`) against metallic silver secondary chrome (`#d0d6e0`) and monospace `JetBrains Mono` (`tabular-nums`) for every issue ID, counter, latency, and price.
 4. **Single-Point Indigo Restraint**: Precision indigo (`#5e6ad2`) is strictly rationed to a single primary workspace action (`New issue`), active focus rings, billing switches, and primary telemetry series—keeping high-density queues calm and scannable for hours.
 
@@ -19,48 +19,48 @@ Route-specific empirical note: on 1440px marketing pricing pages, section headin
 
 | Semantic Token | Obsidian Alias | Value | Surface / Ink Role |
 | :--- | :--- | :--- | :--- |
-| `--background` | `--ln-bg` | `#08090a` | Foundational obsidian page canvas |
-| `--surface` / `--card` | `--ln-surface-1` | `#0f1011` | Workspace sidebar rail, inspector rail, feature panels |
-| `--popover` / `--secondary` | `--ln-surface-2` | `#141516` | Hover rows, dropdown containers, command palette, secondary buttons |
-| `--muted` | `--ln-surface-3` | `#191a1b` | Active selected list item, inline code chips, loading skeletons |
-| — | `--ln-surface-4` | `#222326` | Keycap badges (`⌘K`, `ESC`), pressed utility controls |
-| — | `--ln-surface-pill` | `#2e2e32` | Secondary dark pill CTAs (`Contact sales`) |
-| `--foreground` / `--primary` | `--ln-ink` | `#f7f8f8` | Luminous primary headings, marketing hero CTA fill |
-| `--primary-foreground` | `--ln-bg` | `#08090a` | Ink placed on primary `#f7f8f8` hero CTA pills |
-| — | `--ln-silver` | `#d0d6e0` | Metallic silver secondary display ink & silver gradient bottom stop |
-| `--muted-foreground` | `--ln-muted` | `#8a8f98` | Metadata, nav items, timestamps, activity subtitles |
-| — | `--ln-faint` | `#62666d` | Inline placeholders, section sublabels (decorative / large hints only) |
-| `--accent` / `--ring` / `--chart-1` | `--ln-accent` | `#5e6ad2` | Workspace primary CTA (`New issue`), billing toggle, active focus ring |
+| `--background` | `--ob-bg` | `#08090a` | Foundational obsidian page canvas |
+| `--surface` / `--card` | `--ob-surface-1` | `#0f1011` | Workspace sidebar rail, inspector rail, feature panels |
+| `--popover` / `--secondary` | `--ob-surface-2` | `#141516` | Hover rows, dropdown containers, command palette, secondary buttons |
+| `--muted` | `--ob-surface-3` | `#191a1b` | Active selected list item, inline code chips, loading skeletons |
+| — | `--ob-surface-4` | `#222326` | Keycap badges (`⌘K`, `ESC`), pressed utility controls |
+| — | `--ob-surface-pill` | `#2e2e32` | Secondary dark pill CTAs (`Contact sales`) |
+| `--foreground` / `--primary` | `--ob-ink` | `#f7f8f8` | Luminous primary headings, marketing hero CTA fill |
+| `--primary-foreground` | `--ob-bg` | `#08090a` | Ink placed on primary `#f7f8f8` hero CTA pills |
+| — | `--ob-silver` | `#d0d6e0` | Metallic silver secondary display ink & silver gradient bottom stop |
+| `--muted-foreground` | `--ob-muted` | `#8a8f98` | Metadata, nav items, timestamps, activity subtitles |
+| — | `--ob-faint` | `#62666d` | Inline placeholders, section sublabels (decorative / large hints only) |
+| `--accent` / `--ring` / `--chart-1` | `--ob-accent` | `#5e6ad2` | Workspace primary CTA (`New issue`), billing toggle, active focus ring |
 | `--accent-foreground` | — | `#ffffff` | Crisp text placed over `--accent` fills |
-| — | `--ln-accent-hover` | `#6875e0` | Primary indigo button hover step |
-| — | `--ln-highlight` | `#828fff` | Interactive link highlights (`Revert`), hairline beam glint |
-| `--chart-2` | `--ln-cyan` | `#26b5ce` | Secondary telemetry & throughput series |
-| `--chart-3` | `--ln-green` | `#4cb782` | SLA healthy, completed milestones, positive delta indicators |
-| `--chart-4` | `--ln-amber` | `#f2994a` | In-progress / high-priority warning status rings |
-| `--destructive` / `--chart-5` | `--ln-red` | `#eb5757` | Urgent priority, destructive actions, error callout borders |
-| `--border` / `--chart-grid` | `--ln-border` | `rgba(255, 255, 255, 0.08)` | Moonlit `1px` structural hairline |
-| `--input` | `--ln-border-strong` | `rgba(255, 255, 255, 0.14)` | Input borders, elevated popover rim |
+| — | `--ob-accent-hover` | `#6875e0` | Primary indigo button hover step |
+| — | `--ob-highlight` | `#828fff` | Interactive link highlights (`Revert`), hairline beam glint |
+| `--chart-2` | `--ob-cyan` | `#26b5ce` | Secondary telemetry & throughput series |
+| `--chart-3` | `--ob-green` | `#4cb782` | SLA healthy, completed milestones, positive delta indicators |
+| `--chart-4` | `--ob-amber` | `#f2994a` | In-progress / high-priority warning status rings |
+| `--destructive` / `--chart-5` | `--ob-red` | `#eb5757` | Urgent priority, destructive actions, error callout borders |
+| `--border` / `--chart-grid` | `--ob-border` | `rgba(255, 255, 255, 0.08)` | Moonlit `1px` structural hairline |
+| `--input` | `--ob-border-strong` | `rgba(255, 255, 255, 0.14)` | Input borders, elevated popover rim |
 
 ### B. Light Mode Tokens (`[data-theme="light"], .light`)
 
 | Semantic Token | Obsidian Alias | Value | Surface / Ink Role |
 | :--- | :--- | :--- | :--- |
-| `--background` | `--ln-bg` | `#fafafa` | Crisp architectural off-white canvas |
-| `--surface` / `--card` / `--popover` | `--ln-surface-1` | `#ffffff` | Workspace sidebar rail, cards, command palette |
-| `--secondary` | `--ln-surface-2` | `#f4f4f6` | Hover rows, secondary pill fills, subtle bands |
-| `--muted` | `--ln-surface-3` | `#eceef2` | Active nav items, inline code chips, skeletons |
-| `--foreground` / `--primary` | `--ln-ink` | `#111214` | Primary headings, light-mode primary CTA fill |
-| `--primary-foreground` | `--ln-bg` | `#fafafa` | Ink placed on primary `#111214` buttons |
-| — | `--ln-silver` | `#3f434a` | Secondary metallic graphite display stop |
-| `--muted-foreground` | `--ln-muted` | `#5c606b` | Secondary copy, timestamps, muted metadata |
-| `--accent` / `--ring` / `--chart-1` | `--ln-accent` | `#5e6ad2` | Workspace primary CTA, switches, focus ring |
-| — | `--ln-highlight` | `#4c56b8` | Interactive text links & light hover indigo |
-| `--chart-2` | `--ln-cyan` | `#0891b2` | Light-calibrated telemetry cyan |
-| `--chart-3` | `--ln-green` | `#16a34a` | Light-calibrated healthy emerald |
-| `--chart-4` | `--ln-amber` | `#d97706` | Light-calibrated warning amber |
-| `--destructive` / `--chart-5` | `--ln-red` | `#d9383a` | Light-calibrated destructive red |
-| `--border` | `--ln-border` | `rgba(17, 18, 20, 0.1)` | Crisp `1px` light structural hairline |
-| `--input` | `--ln-border-strong` | `rgba(17, 18, 20, 0.16)` | Light input and dialog rim |
+| `--background` | `--ob-bg` | `#fafafa` | Crisp architectural off-white canvas |
+| `--surface` / `--card` / `--popover` | `--ob-surface-1` | `#ffffff` | Workspace sidebar rail, cards, command palette |
+| `--secondary` | `--ob-surface-2` | `#f4f4f6` | Hover rows, secondary pill fills, subtle bands |
+| `--muted` | `--ob-surface-3` | `#eceef2` | Active nav items, inline code chips, skeletons |
+| `--foreground` / `--primary` | `--ob-ink` | `#111214` | Primary headings, light-mode primary CTA fill |
+| `--primary-foreground` | `--ob-bg` | `#fafafa` | Ink placed on primary `#111214` buttons |
+| — | `--ob-silver` | `#3f434a` | Secondary metallic graphite display stop |
+| `--muted-foreground` | `--ob-muted` | `#5c606b` | Secondary copy, timestamps, muted metadata |
+| `--accent` / `--ring` / `--chart-1` | `--ob-accent` | `#5e6ad2` | Workspace primary CTA, switches, focus ring |
+| — | `--ob-highlight` | `#4c56b8` | Interactive text links & light hover indigo |
+| `--chart-2` | `--ob-cyan` | `#0891b2` | Light-calibrated telemetry cyan |
+| `--chart-3` | `--ob-green` | `#16a34a` | Light-calibrated healthy emerald |
+| `--chart-4` | `--ob-amber` | `#d97706` | Light-calibrated warning amber |
+| `--destructive` / `--chart-5` | `--ob-red` | `#d9383a` | Light-calibrated destructive red |
+| `--border` | `--ob-border` | `rgba(17, 18, 20, 0.1)` | Crisp `1px` light structural hairline |
+| `--input` | `--ob-border-strong` | `rgba(17, 18, 20, 0.16)` | Light input and dialog rim |
 
 ### C. Verified WCAG 2.2 AA / AAA Contrast Pairings
 
@@ -84,14 +84,14 @@ Route-specific empirical note: on 1440px marketing pricing pages, section headin
 
 ## 3. Full Typography Scale & Copy-Paste Tailwind Recipes
 
-- **Sans & Display Family**: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` with `font-feature-settings: "cv01" 1, "ss03" 1;` enabled globally via `.ln-root`.
+- **Sans & Display Family**: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` with `font-feature-settings: "cv01" 1, "ss03" 1;` enabled globally via `.ob-root`.
 - **Monospace Family**: `"JetBrains Mono", ui-monospace, SFMono-Regular, monospace` (`tabular-nums` mandatory on all numeric metrics, IDs, counts, and prices).
 
 | Role | Size (Mobile → Desktop) | Weight | Tracking / Line Height | Copy-Paste Tailwind Recipe |
 | :--- | :--- | :--- | :--- | :--- |
 | **Hero Display (`h1`)** | `38px` → `64px` | `510` | `-0.022em` / `1.06` | `text-[clamp(38px,5vw,64px)] font-[510] tracking-[-0.022em] leading-[1.06] text-[var(--foreground)]` |
 | **Section Display (`h2`)** | `28px` → `48px` | `510` | `-0.022em` / `1.12` | `text-[clamp(28px,3.2vw,48px)] font-[510] tracking-[-0.022em] leading-[1.12] text-[var(--foreground)]` |
-| **Silver Gradient Headline** | `28px` → `56px` | `510` | `-0.022em` / `1.08` | `ln-silver-text text-[clamp(28px,4.2vw,56px)] font-[510] tracking-[-0.022em] leading-[1.08]` |
+| **Silver Gradient Headline** | `28px` → `56px` | `510` | `-0.022em` / `1.08` | `ob-silver-text text-[clamp(28px,4.2vw,56px)] font-[510] tracking-[-0.022em] leading-[1.08]` |
 | **App Header / Card Title (`h3`)** | `14px` → `18px` | `510` | `-0.015em` / `1.35` | `text-[15px] font-[510] tracking-[-0.015em] leading-[1.35] text-[var(--foreground)]` |
 | **Body Lead** | `15px` → `17px` | `400` | `-0.01em` / `1.6` | `text-[15px] sm:text-[17px] leading-[1.6] tracking-[-0.01em] text-[var(--muted-foreground)]` |
 | **Dense Workspace Row** | `13px` | `500` | `0em` / `1.4` | `text-[13px] font-medium leading-[1.4] text-[var(--foreground)]` |
@@ -118,10 +118,10 @@ Route-specific empirical note: on 1440px marketing pricing pages, section headin
 - `9999px` (`rounded-full`): Strictly limited to marketing CTA pills (`Sign up`, `Get started`, `Contact sales`), `Billed yearly` toggle switches, and `10px` status dots.
 
 ### Elevation & Z-Index Scale
-- **Level 0 (Canvas)**: `bg-[var(--background)]` with optional `.ln-stage-glow` subtle top radial sheen.
-- **Level 1 (Panel)**: `.ln-panel` (`bg-[var(--surface)] border border-[var(--border)] shadow-[var(--ln-inset-hairline)]`).
+- **Level 0 (Canvas)**: `bg-[var(--background)]` with optional `.ob-stage-glow` subtle top radial sheen.
+- **Level 1 (Panel)**: `.ob-panel` (`bg-[var(--surface)] border border-[var(--border)] shadow-[var(--ob-inset-hairline)]`).
 - **Level 2 (Interactive / Hover)**: `bg-[var(--secondary)] border border-[var(--border)]`.
-- **Level 3 (Floating Overlay)**: `.ln-panel-elevated` (`bg-[var(--popover)] border border-[var(--input)] shadow-2xl`).
+- **Level 3 (Floating Overlay)**: `.ob-panel-elevated` (`bg-[var(--popover)] border border-[var(--input)] shadow-2xl`).
 - **Z-Index Layers**: `z-0` ambient stage sheen / beam hairlines; `z-10` content; `z-20` sticky headers & table heads; `z-30` mobile drawer scrim; `z-40` mobile sidebar drawer & floating inspector; `z-50` `⌘K` command palette, modals & toast stack.
 
 ---
@@ -133,15 +133,15 @@ All primitives below are 100% CSS-variable-driven and switch cleanly between Dar
 ### Buttons
 - **Marketing Primary Pill**: `inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 py-2 text-xs font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 cursor-pointer`
 - **Marketing Secondary Pill**: `inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--secondary)] px-5 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] cursor-pointer`
-- **Workspace Primary Indigo (Max 1 per view)**: `ln-cta-primary inline-flex items-center gap-1.5 rounded-[5px] px-3 py-1.5 text-xs cursor-pointer`
+- **Workspace Primary Indigo (Max 1 per view)**: `ob-cta-primary inline-flex items-center gap-1.5 rounded-[5px] px-3 py-1.5 text-xs cursor-pointer`
 - **Ghost Icon Button**: `inline-flex items-center justify-center rounded-[5px] border border-[var(--border)] bg-[var(--secondary)] p-1.5 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] cursor-pointer`
 - **Destructive Action**: `inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--destructive)] px-3 py-1.5 text-xs font-medium text-[var(--destructive-foreground)] transition-opacity hover:opacity-90 cursor-pointer`
 
 ### Cards, Inputs, Badges & Rows
-- **Standard Hairline Panel**: `ln-panel rounded-[8px] p-5 text-[var(--foreground)]`
-- **Beam-Accented Feature Card**: `ln-panel ob-beam rounded-[8px] p-5 text-[var(--foreground)]`
+- **Standard Hairline Panel**: `ob-panel rounded-[8px] p-5 text-[var(--foreground)]`
+- **Beam-Accented Feature Card**: `ob-panel ob-beam rounded-[8px] p-5 text-[var(--foreground)]`
 - **Text Input / Search Field**: `w-full rounded-[6px] border border-[var(--input)] bg-[var(--secondary)] px-3 py-2 text-[13px] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] outline-none focus:border-[var(--accent)]`
-- **Dense Issue Queue Row**: `ln-row-hover flex h-10 items-center justify-between gap-3 border-b border-[var(--border)] px-3 text-[13px] text-[var(--foreground)] last:border-b-0`
+- **Dense Issue Queue Row**: `ob-row-hover flex h-10 items-center justify-between gap-3 border-b border-[var(--border)] px-3 text-[13px] text-[var(--foreground)] last:border-b-0`
 - **Status Badge**: Use `<IssueBadge status="in-progress" />` (`rounded-[4px] border border-[var(--border)] bg-[var(--secondary)] px-2 py-0.5 text-[11px] font-medium text-[var(--foreground)]`).
 
 ---

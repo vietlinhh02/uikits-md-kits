@@ -27,7 +27,7 @@ Every screen in **Dealpulse — Community Deals** revolves around one coherent c
   - `Dark Slate Mode` toggle -> flips entire preview cleanly between `#f2f4f7` Light and `#0d1017` Dark.
 
 ## §6. Docs / Help — Pack Install & Merchant Verification Spec
-- **Two-Column Reference**: CLI (`npx uikits-md@latest add dealpulse`) and registry (`npx shadcn@latest add https://uikits.tech/r/dealpulse.json`) install commands with copy feedback + clipboard fallback notice, temperature threshold rules (`>= 250° Hot`, `>= 100° Warm`, `< 0° Cold`), dual-mode token swatches, and `Link` (`target="_top"`) back to `/kits/dealpulse#install-pack` and `#skill-files`.
+- **Two-Column Reference**: CLI (`npx uikits-md@latest add dealpulse`) and registry (`npx shadcn@latest add https://uikits.tech/r/dealpulse.json`) install commands with copy feedback + clipboard fallback notice, temperature threshold rules (`>= 250° Hot`, `>= 100° Warm`, `< 0° Cold`), dual-mode token swatches, and standard internal documentation links (`/docs/quickstart`, `/docs/tokens`, `/docs/components`).
 
 ## §7. Pricing — Merchant Verified Tiers
 - **Monthly / Annual Switch**: Updates verified merchant partner tiers (`Community Free`, featured `Merchant Verified`, `Retail Network`) formatted via `.toLocaleString("en-US")`.

@@ -86,6 +86,7 @@
   --warning: #b45309;
   --warning-foreground: #ffffff;
   --border: #e4dccb;
+  --border-strong: var(--lp-border-strong);
   --input: #cdc3ae;
   --ring: #1d4ed8;
 
@@ -123,6 +124,10 @@
   --chart-5: #b91c1c;
   --chart-grid: rgba(31, 29, 26, 0.08);
   --chart-axis: #5e5850;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #ede6d8;
+  --success: #166534;
 }
 
 [data-theme="dark"],
@@ -206,6 +211,7 @@
   --warning: #fbbf24;
   --warning-foreground: #151412;
   --border: #34302a;
+  --border-strong: var(--lp-border-strong);
   --input: #4a443c;
   --ring: #60a5fa;
 
@@ -219,6 +225,11 @@
   --chart-5: #f87171;
   --chart-grid: rgba(245, 241, 232, 0.1);
   --chart-axis: #aba498;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #2a2723;
+  --success: #4ade80;
+  --disabled-opacity: 0.45;
 }
 
 /* Base Editorial Letter Utilities */
@@ -415,6 +426,7 @@
   [data-theme="dark"],
   .dark {
     --border: CanvasText;
+    --border-strong: CanvasText;
     --focus-ring: Highlight;
     --accent: Highlight;
     --lp-highlight: Mark;

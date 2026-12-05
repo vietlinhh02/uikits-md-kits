@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowRight,
   ArrowsClockwise,
   Cpu,
   Globe,
@@ -12,6 +13,135 @@ import {
   X,
 } from "@phosphor-icons/react";
 import { StatusBadge, type ClusterStatus } from "./StatusBadge";
+
+type ReplicaMemberKey = "az-a" | "az-b" | "az-c";
+type SemanticTone = "spring" | "cyan" | "forest" | "amber" | "coral";
+
+interface ReplicaMemberNode {
+  key: ReplicaMemberKey;
+  zone: string;
+  roleLabel: "PRIMARY" | "SECONDARY" | "ARBITER";
+  modeSummary: string;
+  tone: SemanticTone;
+  ledTone: Exclude<SemanticTone, "forest">;
+  modeTone: Exclude<SemanticTone, "forest">;
+  pulse: boolean;
+  detailLeft: string;
+  detailRight: string;
+  barLabel: string;
+  barPct: number;
+  barValueText: string;
+  barTone: Exclude<SemanticTone, "forest">;
+  connectorLabel: string;
+  connectorTone: Exclude<SemanticTone, "forest">;
+}
+
+function buildReplicaMembers(shard: ShardNodeRecord): ReplicaMemberNode[] {
+  const lag = shard.replicaLagMs;
+  const lagTone: Exclude<SemanticTone, "forest"> =
+    lag >= 120 ? "coral" : lag >= 40 ? "amber" : "cyan";
+  const syncPct = Math.max(44, Math.min(99, Math.round(100 - lag * 0.24)));
+  const fullQuorum = shard.replicaCount >= 3;
+  const electionTerm =
+    42 + shard.logs.filter((entry) => entry.startsWith("[election]")).length;
+
+  return [
+    {
+      key: "az-a",
+      zone: "az-a",
+      roleLabel: "PRIMARY",
+      modeSummary: "0ms lag · R/W",
+      tone: "spring",
+      ledTone: "spring",
+      modeTone: "spring",
+      pulse: true,
+      detailLeft: `Oplog head · ${shard.oplogHours}h window`,
+      detailRight: `${shard.opsPerSec.toLocaleString()} ops/s`,
+      barLabel: "Oplog sync",
+      barPct: 100,
+      barValueText: "100%",
+      barTone: "spring",
+      connectorLabel: "",
+      connectorTone: "spring",
+    },
+    {
+      key: "az-b",
+      zone: "az-b",
+      roleLabel: "SECONDARY",
+      modeSummary: `+${lag}ms · Read`,
+      tone: lagTone,
+      ledTone: lagTone,
+      modeTone: lagTone,
+      pulse: true,
+      detailLeft: `Read replica · ${shard.memoryPct}% RAM`,
+      detailRight: `p95 ${shard.p95Ms.toFixed(1)} ms`,
+      barLabel: "Oplog catch-up",
+      barPct: syncPct,
+      barValueText: `${syncPct}%`,
+      barTone: lagTone,
+      connectorLabel: `+${lag}ms oplog lag`,
+      connectorTone: lagTone,
+    },
+    {
+      key: "az-c",
+      zone: "az-c",
+      roleLabel: "ARBITER",
+      modeSummary: "Voting quorum",
+      tone: fullQuorum ? "forest" : "amber",
+      ledTone: fullQuorum ? "spring" : "amber",
+      modeTone: fullQuorum ? "spring" : "amber",
+      pulse: fullQuorum,
+      detailLeft: fullQuorum
+        ? `Raft voter · Term ${electionTerm}`
+        : `Quorum standby · Term ${electionTerm}`,
+      detailRight: fullQuorum ? "2 ms RTT · 0 GB" : "2/3 failover guard",
+      barLabel: "Quorum lock",
+      barPct: fullQuorum ? 100 : 67,
+      barValueText: `${shard.replicaCount}/3`,
+      barTone: fullQuorum ? "spring" : "amber",
+      connectorLabel: fullQuorum
+        ? "2ms Raft heartbeat"
+        : "Quorum degraded (2/3)",
+      connectorTone: fullQuorum ? "spring" : "amber",
+    },
+  ];
+}
+
+const TONE_TOKENS: Record<
+  SemanticTone,
+  { color: string; wash: string; border: string; bar: string }
+> = {
+  spring: {
+    color: "var(--lf-spring)",
+    wash: "var(--lf-spring-wash)",
+    border: "var(--lf-spring-border)",
+    bar: "var(--chart-1)",
+  },
+  cyan: {
+    color: "var(--lf-cyan-ink)",
+    wash: "var(--lf-cyan-wash)",
+    border: "var(--lf-cyan-border)",
+    bar: "var(--chart-2)",
+  },
+  forest: {
+    color: "var(--lf-spring)",
+    wash: "var(--lf-forest-wash)",
+    border: "var(--lf-forest-border)",
+    bar: "var(--chart-1)",
+  },
+  amber: {
+    color: "var(--lf-amber-ink)",
+    wash: "var(--lf-amber-wash)",
+    border: "var(--lf-amber-border)",
+    bar: "var(--warning)",
+  },
+  coral: {
+    color: "var(--lf-coral-ink)",
+    wash: "var(--lf-coral-wash)",
+    border: "var(--lf-coral-border)",
+    bar: "var(--destructive)",
+  },
+};
 
 export interface ShardNodeRecord {
   id: string;
@@ -134,9 +264,12 @@ const FILTER_OPTIONS: { id: "all" | ClusterStatus; label: string }[] = [
 
 /**
  * Leafdb distributed replica set & sharded cluster topology grid.
- * Features pill status filters, search, calibrated shard-bar-calibrate storage/memory
- * meters, leaf-pulse-glow primary indicators, live shard rebalancing, offscreen pause,
- * and a slide-open drawer-smooth-slide Node Inspector Drawer with Escape focus restore.
+ * Features a unified 4-cell hairline cluster metric rail, pill status filters,
+ * live search, inline DOM replica-member quorum chips, calibrated shard-bar-calibrate
+ * storage/memory meters, leaf-pulse-glow oplog indicators, live shard rebalancing,
+ * offscreen pause, and a slide-open drawer-smooth-slide Node Inspector Drawer with
+ * 3 interactive HTML/DOM Replica Member Cards (az-a / az-b / az-c) connected by
+ * dedicated horizontal replication-lag indicators and Escape focus restore.
  */
 export function ClusterTopologyGrid({
   initialShards = DEFAULT_SHARDS,
@@ -147,12 +280,23 @@ export function ClusterTopologyGrid({
   const [statusFilter, setStatusFilter] = useState<"all" | ClusterStatus>("all");
   const [search, setSearch] = useState("");
   const [selectedShardId, setSelectedShardId] = useState<string | null>(null);
+  const [replicaFocus, setReplicaFocus] = useState<{
+    shardId: string;
+    key: ReplicaMemberKey;
+  } | null>(null);
   const [rebalanceCycle, setRebalanceCycle] = useState(0);
 
   const gridRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const selectedShard = shards.find((s) => s.id === selectedShardId) ?? null;
+  const activeReplicaKey =
+    selectedShard && replicaFocus?.shardId === selectedShard.id
+      ? replicaFocus.key
+      : null;
+  const inspectedReplicaMembers = selectedShard
+    ? buildReplicaMembers(selectedShard)
+    : [];
 
   useEffect(() => {
     const el = gridRef.current;
@@ -239,6 +383,20 @@ export function ClusterTopologyGrid({
 
   const totalOps = shards.reduce((sum, s) => sum + s.opsPerSec, 0);
   const totalReplicas = shards.reduce((sum, s) => sum + s.replicaCount, 0);
+  const avgP95 =
+    shards.length > 0
+      ? shards.reduce((sum, s) => sum + s.p95Ms, 0) / shards.length
+      : 0;
+  const avgLag =
+    shards.length > 0
+      ? Math.round(
+          shards.reduce((sum, s) => sum + s.replicaLagMs, 0) / shards.length,
+        )
+      : 0;
+  const totalVectorIndexes = shards.reduce((sum, s) => sum + s.vectorIndexes, 0);
+  const minOplogHours =
+    shards.length > 0 ? Math.min(...shards.map((s) => s.oplogHours)) : 0;
+  const degradedCount = shards.filter((s) => s.status === "degraded").length;
 
   const barTone = (pct: number) => {
     if (pct >= 88) return "var(--destructive)";
@@ -252,6 +410,108 @@ export function ClusterTopologyGrid({
       aria-label="Distributed cluster shard topology"
       className="lf-card relative overflow-hidden"
     >
+      {/* Unified 4-Cell Hairline Cluster Metric Rail */}
+      <div
+        role="region"
+        aria-label="Cluster topology summary metrics"
+        className="grid grid-cols-1 gap-px border-b border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 xl:grid-cols-4"
+      >
+        <div className="relative bg-[var(--surface)] px-4 py-3.5 transition-colors hover:bg-[var(--lf-surface-hover)]">
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[2px]"
+            style={{ backgroundColor: "var(--primary)" }}
+          />
+          <div className="lf-mono flex items-baseline justify-between gap-2 text-[11px]">
+            <span className="font-semibold uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+              Cluster Throughput
+            </span>
+            <span className="font-semibold" style={{ color: "var(--lf-spring)" }}>
+              {shards.length} shards
+            </span>
+          </div>
+          <div className="lf-mono mt-1 text-[22px] font-semibold tracking-[-0.03em] tabular-nums text-[var(--foreground)]">
+            {totalOps.toLocaleString()}{" "}
+            <span className="text-[12px] font-medium text-[var(--muted-foreground)]">
+              ops/s
+            </span>
+          </div>
+          <div className="lf-mono mt-0.5 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+            {totalReplicas} voting replica members
+          </div>
+        </div>
+
+        <div className="bg-[var(--surface)] px-4 py-3.5 transition-colors hover:bg-[var(--lf-surface-hover)]">
+          <div className="lf-mono flex items-baseline justify-between gap-2 text-[11px]">
+            <span className="font-semibold uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+              Avg p95 Read
+            </span>
+            <span className="font-semibold" style={{ color: "var(--lf-cyan-ink)" }}>
+              B-Tree + HNSW
+            </span>
+          </div>
+          <div className="lf-mono mt-1 text-[22px] font-semibold tracking-[-0.03em] tabular-nums text-[var(--foreground)]">
+            {avgP95.toFixed(1)}{" "}
+            <span className="text-[12px] font-medium text-[var(--muted-foreground)]">
+              ms
+            </span>
+          </div>
+          <div className="lf-mono mt-0.5 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+            {totalVectorIndexes} resident HNSW indexes
+          </div>
+        </div>
+
+        <div className="bg-[var(--surface)] px-4 py-3.5 transition-colors hover:bg-[var(--lf-surface-hover)]">
+          <div className="lf-mono flex items-baseline justify-between gap-2 text-[11px]">
+            <span className="font-semibold uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+              Replica Quorum
+            </span>
+            <span
+              className="font-semibold"
+              style={{
+                color:
+                  degradedCount > 0 ? "var(--lf-amber-ink)" : "var(--lf-spring)",
+              }}
+            >
+              {degradedCount === 0 ? "All synced" : `${degradedCount} degraded`}
+            </span>
+          </div>
+          <div className="lf-mono mt-1 text-[22px] font-semibold tracking-[-0.03em] tabular-nums text-[var(--foreground)]">
+            {totalReplicas}/{shards.length * 3}{" "}
+            <span className="text-[12px] font-medium text-[var(--muted-foreground)]">
+              nodes
+            </span>
+          </div>
+          <div className="lf-mono mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+            Multi-AZ Raft consensus
+          </div>
+        </div>
+
+        <div className="bg-[var(--surface)] px-4 py-3.5 transition-colors hover:bg-[var(--lf-surface-hover)]">
+          <div className="lf-mono flex items-baseline justify-between gap-2 text-[11px]">
+            <span className="font-semibold uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+              Avg Replica Lag
+            </span>
+            <span
+              className="font-semibold"
+              style={{
+                color: avgLag >= 60 ? "var(--lf-amber-ink)" : "var(--lf-cyan-ink)",
+              }}
+            >
+              Oplog stream
+            </span>
+          </div>
+          <div className="lf-mono mt-1 text-[22px] font-semibold tracking-[-0.03em] tabular-nums text-[var(--foreground)]">
+            +{avgLag}{" "}
+            <span className="text-[12px] font-medium text-[var(--muted-foreground)]">
+              ms
+            </span>
+          </div>
+          <div className="lf-mono mt-0.5 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+            Min oplog retention {minOplogHours}h
+          </div>
+        </div>
+      </div>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--lf-gutter)] px-4 py-3">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter shards by status">
@@ -404,8 +664,56 @@ export function ClusterTopologyGrid({
                     </div>
                   </div>
 
+                  {/* Inline DOM Replica Quorum Strip (Click any AZ to trace in Inspector) */}
+                  <div className="mt-3.5 flex flex-wrap items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2">
+                    {buildReplicaMembers(shard).map((member, mIdx) => {
+                      const tone = TONE_TOKENS[member.tone];
+                      return (
+                        <div key={member.key} className="inline-flex items-center gap-1.5">
+                          {mIdx > 0 && (
+                            <ArrowRight
+                              className="h-3 w-3 shrink-0 text-[var(--muted-foreground)]"
+                              weight="bold"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              triggerRef.current = e.currentTarget;
+                              setSelectedShardId(shard.id);
+                              setReplicaFocus({ shardId: shard.id, key: member.key });
+                            }}
+                            className="lf-mono inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border px-2 py-0.5 text-[11px] transition-colors hover:bg-[var(--lf-surface-hover)]"
+                            style={{
+                              borderColor: tone.border,
+                              backgroundColor: tone.wash,
+                              color: "var(--foreground)",
+                            }}
+                          >
+                            <span
+                              className={`inline-block h-1.5 w-1.5 rounded-full ${
+                                member.pulse ? "lf-leaf-pulse" : ""
+                              }`}
+                              style={{ backgroundColor: tone.color }}
+                              aria-hidden="true"
+                            />
+                            <span className="font-semibold">{member.zone}</span>
+                            <span className="tabular-nums" style={{ color: tone.color }}>
+                              {member.key === "az-a"
+                                ? "PRI"
+                                : member.key === "az-b"
+                                  ? `+${shard.replicaLagMs}ms`
+                                  : "ARB"}
+                            </span>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+
                   {/* Tabular Telemetry Strip */}
-                  <div className="lf-mono mt-4 grid grid-cols-3 gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[11px]">
+                  <div className="lf-mono mt-3 grid grid-cols-3 gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[11px]">
                     <div>
                       <div className="text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
                         Throughput
@@ -486,7 +794,7 @@ export function ClusterTopologyGrid({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="lf-drawer-slide flex h-full w-full max-w-[440px] flex-col border-l border-[var(--input)] bg-[var(--popover)] text-[var(--popover-foreground)]"
+            className="lf-drawer-slide flex h-full w-full max-w-[480px] flex-col border-l border-[var(--input)] bg-[var(--popover)] text-[var(--popover-foreground)]"
             style={{ boxShadow: "var(--lf-shadow-drawer)" }}
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
@@ -522,15 +830,234 @@ export function ClusterTopologyGrid({
                 </span>
               </div>
 
+              {/* DOM-First 3-Member Replica Set Topology (Zero SVG Text Boxes) */}
+              <div className="space-y-2.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--lf-gutter)] p-3.5">
+                <div className="lf-mono flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className="font-semibold uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+                    Replica Set Topology · {selectedShard.replicaCount} Members
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1.5 font-semibold"
+                    style={{
+                      color:
+                        selectedShard.status === "degraded"
+                          ? "var(--lf-amber-ink)"
+                          : "var(--lf-spring)",
+                    }}
+                  >
+                    <span
+                      className="lf-leaf-pulse inline-block h-2 w-2 rounded-full"
+                      style={{
+                        backgroundColor:
+                          selectedShard.status === "degraded"
+                            ? "var(--warning)"
+                            : "var(--lf-spring)",
+                      }}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Quorum {selectedShard.replicaCount}/3 ·{" "}
+                      {selectedShard.status === "degraded" ? "Degraded" : "Synced"}
+                    </span>
+                  </span>
+                </div>
+
+                <div
+                  role="group"
+                  aria-label={`Replica set topology for ${selectedShard.id}`}
+                  className="flex flex-col"
+                >
+                  {inspectedReplicaMembers.map((member, idx) => {
+                    const isSelected = activeReplicaKey === member.key;
+                    const isUpstream =
+                      activeReplicaKey !== null &&
+                      activeReplicaKey !== "az-a" &&
+                      member.key === "az-a";
+                    const isDownstream =
+                      activeReplicaKey === "az-a" && member.key !== "az-a";
+                    const isDimmed =
+                      activeReplicaKey !== null &&
+                      !isSelected &&
+                      !isUpstream &&
+                      !isDownstream;
+                    const connectorActive =
+                      activeReplicaKey === "az-a" ||
+                      activeReplicaKey === member.key;
+
+                    const memberTone = TONE_TOKENS[member.tone];
+                    const ledTone = TONE_TOKENS[member.ledTone];
+                    const modeTone = TONE_TOKENS[member.modeTone];
+                    const barToneTokens = TONE_TOKENS[member.barTone];
+                    const connTone = TONE_TOKENS[member.connectorTone];
+
+                    return (
+                      <div key={member.key} className="flex flex-col">
+                        {idx > 0 && (
+                          <div
+                            aria-hidden="true"
+                            className="relative flex items-center gap-2 py-2 pl-3.5 pr-1 transition-opacity"
+                            style={{ opacity: connectorActive ? 1 : 0.88 }}
+                          >
+                            <span
+                              className="absolute inset-y-0 left-1.5 w-[2px]"
+                              style={{
+                                backgroundColor: connectorActive
+                                  ? "var(--lf-spring)"
+                                  : "var(--lf-border-strong)",
+                              }}
+                            />
+                            <span className="lf-mono shrink-0 text-[11px] font-semibold text-[var(--muted-foreground)]">
+                              az-a
+                            </span>
+                            <span className="relative h-[2px] min-w-[24px] flex-1 overflow-hidden rounded-full bg-[var(--lf-border-strong)]">
+                              <span
+                                className="lf-pipe-flow block h-full w-full rounded-full"
+                                style={{ backgroundColor: connTone.color }}
+                              />
+                            </span>
+                            <ArrowRight
+                              className="h-3 w-3 shrink-0"
+                              style={{ color: connTone.color }}
+                              weight="bold"
+                            />
+                            <span
+                              className="lf-mono shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold tabular-nums"
+                              style={{
+                                borderColor: connTone.border,
+                                backgroundColor: connTone.wash,
+                                color: connTone.color,
+                              }}
+                            >
+                              {member.connectorLabel}
+                            </span>
+                          </div>
+                        )}
+
+                        <button
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() =>
+                            setReplicaFocus((prev) =>
+                              prev?.shardId === selectedShard.id &&
+                              prev.key === member.key
+                                ? null
+                                : { shardId: selectedShard.id, key: member.key },
+                            )
+                          }
+                          className="flex w-full flex-col gap-2 rounded-[var(--radius)] border bg-[var(--popover)] px-3 py-2.5 text-left transition-all hover:bg-[var(--lf-surface-hover)]"
+                          style={{
+                            borderColor: isSelected
+                              ? "var(--lf-spring)"
+                              : isUpstream || isDownstream
+                                ? "var(--lf-cyan-border)"
+                                : member.tone === "spring" || member.tone === "coral"
+                                  ? memberTone.border
+                                  : "var(--border)",
+                            boxShadow: isSelected
+                              ? "0 0 0 1px var(--lf-spring)"
+                              : undefined,
+                            opacity: isDimmed ? 0.56 : 1,
+                          }}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={`inline-block h-2 w-2 shrink-0 rounded-full ${
+                                  member.pulse ? "lf-leaf-pulse" : ""
+                                }`}
+                                style={{
+                                  backgroundColor: ledTone.color,
+                                  boxShadow: `0 0 0 2px ${ledTone.wash}`,
+                                }}
+                                aria-hidden="true"
+                              />
+                              <span className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--foreground)]">
+                                {member.zone}
+                              </span>
+                              <span
+                                className="lf-mono rounded-[var(--radius-xs)] border px-1.5 py-0.5 text-[11px] font-semibold tracking-[0.04em]"
+                                style={{
+                                  borderColor: memberTone.border,
+                                  backgroundColor: memberTone.wash,
+                                  color: memberTone.color,
+                                }}
+                              >
+                                {member.roleLabel}
+                              </span>
+                              {isUpstream && (
+                                <span
+                                  className="lf-mono text-[11px] font-semibold tracking-[0.04em]"
+                                  style={{ color: "var(--lf-cyan-ink)" }}
+                                >
+                                  UPSTREAM
+                                </span>
+                              )}
+                              {isDownstream && (
+                                <span
+                                  className="lf-mono text-[11px] font-semibold tracking-[0.04em]"
+                                  style={{ color: "var(--lf-cyan-ink)" }}
+                                >
+                                  DOWNSTREAM
+                                </span>
+                              )}
+                            </div>
+
+                            <span
+                              className="lf-mono shrink-0 text-[11px] font-semibold tabular-nums"
+                              style={{ color: modeTone.color }}
+                            >
+                              {member.modeSummary}
+                            </span>
+                          </div>
+
+                          <div className="lf-mono flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+                            <span>{member.detailLeft}</span>
+                            <span>{member.detailRight}</span>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <span className="lf-mono shrink-0 text-[11px] text-[var(--muted-foreground)]">
+                              {member.barLabel}
+                            </span>
+                            <div className="h-1.5 min-w-[48px] flex-1 overflow-hidden rounded-full bg-[var(--app-bg)]">
+                              <div
+                                className="lf-shard-bar h-full rounded-full"
+                                style={{
+                                  width: `${member.barPct}%`,
+                                  backgroundColor: barToneTokens.bar,
+                                }}
+                              />
+                            </div>
+                            <span className="lf-mono min-w-[34px] shrink-0 text-right text-[11px] font-semibold tabular-nums text-[var(--foreground)]">
+                              {member.barValueText}
+                            </span>
+                          </div>
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <p className="lf-mono text-[11px] leading-[1.45] text-[var(--muted-foreground)]">
+                  {activeReplicaKey === "az-a"
+                    ? `Primary writer (az-a) replicates oplog to az-b (+${selectedShard.replicaLagMs}ms) and streams Raft heartbeats to az-c.`
+                    : activeReplicaKey === "az-b"
+                      ? `Secondary reader (az-b) tails az-a oplog at +${selectedShard.replicaLagMs}ms lag with ${selectedShard.memoryPct}% working set RAM.`
+                      : activeReplicaKey === "az-c"
+                        ? `Voting arbiter (az-c) maintains Raft election quorum (${selectedShard.replicaCount}/3) with zero storage volume.`
+                        : "Select any replica member card to trace upstream/downstream replication paths."}
+                </p>
+              </div>
+
               <div className="lf-mono grid grid-cols-2 gap-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-3.5 text-[12px]">
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  <div className="text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
                     Role
                   </div>
                   <div className="mt-1 font-semibold text-[var(--foreground)]">{selectedShard.role}</div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  <div className="text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
                     Replica Lag
                   </div>
                   <div className="mt-1 font-semibold tabular-nums text-[var(--foreground)]">
@@ -538,7 +1065,7 @@ export function ClusterTopologyGrid({
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  <div className="text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
                     p95 Read Latency
                   </div>
                   <div className="mt-1 font-semibold tabular-nums text-[var(--foreground)]">
@@ -546,7 +1073,7 @@ export function ClusterTopologyGrid({
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  <div className="text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
                     Throughput
                   </div>
                   <div className="mt-1 font-semibold tabular-nums text-[var(--foreground)]">
@@ -556,7 +1083,7 @@ export function ClusterTopologyGrid({
               </div>
 
               <div>
-                <div className="lf-mono mb-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                <div className="lf-mono mb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
                   Replica Diagnostic Transcript
                 </div>
                 <div

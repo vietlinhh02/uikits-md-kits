@@ -51,7 +51,7 @@ Every Newswire application is structured around one coherent editorial workflow:
 ## 6. Docs & Integration Guide
 
 - **Quickstart**: Copyable CLI (`npx uikits-md add newswire --platform all --out .`) and shadcn registry (`npx shadcn@latest add https://uikits.tech/r/newswire.json`) commands with clipboard confirmation AND graceful error fallback if clipboard API is denied.
-- **Live Inventory**: Displays exact pack version, 27-file contract, 7 starter templates, and direct `target="_top"` links back to `/kits/newswire#install-pack` and `/kits/newswire#skill-files`.
+- **Live Inventory**: Displays exact pack version, 27-file contract, 7 starter templates, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ---
 

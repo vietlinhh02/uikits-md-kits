@@ -75,3 +75,155 @@ Implement via `templates/TypewriterHeading.tsx`:
 Both CSS and React hooks MUST enforce reduced motion automatically:
 - **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` sets `animation: none` on `.h2-glitch`, `.hero-line-enter`, `.cta-rule`, and `.skeleton-shimmer`; forces `.scroll-reveal` to `opacity: 1; transform: none; transition: none;`; and disables `.accordion-body` transitions.
 - **React Hooks**: `ScrollReveal` and `TypewriterHeading` inspect `window.matchMedia("(prefers-reduced-motion: reduce)").matches` on mount and immediately jump to `shown = true` / `charCount = totalLen` without typing delay or glitch animation. `WireframeCanvas` renders a single crisp static frame (`time = 0.6`) and never schedules `requestAnimationFrame`.
+
+---
+
+## 5. Reference CSS Primitives & ScrollReveal Contract
+
+Registered **Canopy — Forest Technical** motion profiles: `scroll-blur-reveal`, `typewriter-glitch`, `sticky-3d-wireframe`, `css-grid-accordion`, `dashed-contour`. All primitives animate compositor-only properties (`transform`, `opacity`), pause ambient loops when `[data-offscreen="true"]`, and disable motion immediately under `prefers-reduced-motion: reduce`.
+
+### A. Kit Motion Tokens, Keyframes & Reduced-Motion Guard (`tokens.css`)
+
+```css
+:root {
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 780ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes h2glitch {
+  0% { clip-path: inset(0 0 62%); text-shadow: -2px 0 #ff005a99, 2px 0 #00dcff99; transform: translate3d(3px, 0, 0); }
+  25% { clip-path: inset(38% 0 22%); text-shadow: 1.5px 0 #ff005a99, -1.5px 0 #00dcff99; transform: translate3d(-3px, 0, 0); }
+  50% { clip-path: inset(74% 0 0); text-shadow: -1.5px 0 #ff005a80, 1.5px 0 #00dcff80; transform: translate3d(2px, 0, 0); }
+  75% { clip-path: inset(10% 0 45%); text-shadow: 2px 0 #ff005a80, -2px 0 #00dcff80; transform: translate3d(-1px, 0, 0); }
+  to { clip-path: none; text-shadow: none; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroGlitch {
+  0% { clip-path: inset(0 0 58%); text-shadow: -6px 0 #ff005ae6, 6px 0 #00dcffe6; transform: translate3d(5px, 0, 0); }
+  20% { clip-path: inset(30% 0); text-shadow: 5px 0 #ff005ae6, -5px 0 #00dcffe6; transform: translate3d(-5px, 0, 0); }
+  40% { clip-path: inset(66% 0 0); text-shadow: -4px 0 #ff005ad9, 4px 0 #00dcffd9; transform: translate3d(3px, 0, 0); }
+  60% { clip-path: inset(12% 0 50%); text-shadow: 4px 0 #ff005acc, -4px 0 #00dcffcc; transform: translate3d(-3px, 0, 0); }
+  80% { clip-path: inset(44% 0 8%); text-shadow: -2px 0 #ff005ab3, 2px 0 #00dcffb3; transform: translate3d(2px, 0, 0); }
+  to { clip-path: none; text-shadow: 0 -2px 2px rgba(255, 26, 29, 0.55), 0 2px 2px rgba(51, 99, 255, 0.55); transform: translate3d(0, 0, 0); }
+}
+
+html.js-ready .scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-ready .scroll-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-offscreen="true"] .cta-rule,
+[data-offscreen="true"] .skeleton-shimmer,
+.cta-rule[data-offscreen="true"],
+.skeleton-shimmer[data-offscreen="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h2-glitch,
+  .hero-line-enter,
+  .cta-rule,
+  .skeleton-shimmer {
+    animation: none;
+  }
+
+  html.js-ready .scroll-reveal,
+  .scroll-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .accordion-body {
+    transition: none;
+  }
+}
+```
+
+### B. Progressive `ScrollReveal` & Offscreen Pause (`IntersectionObserver`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-ready");
+    const el = ref.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the initial viewport
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--reveal-delay": `${delayMs}ms` } as CSSProperties}
+      className={`scroll-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// Toggle data-offscreen="true" on ambient containers to pause repeating keyframes offscreen
+useEffect(() => {
+  const el = ambientRef.current;
+  if (!el || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => el.setAttribute("data-offscreen", entry.isIntersecting ? "false" : "true"),
+    { threshold: 0 }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}, []);
+```

@@ -12,7 +12,12 @@
   - Headline: `oc-display text-[clamp(40px,5.2vw,72px)]` ultra-light weight-200 `Inter` (`Orchestrate every tool call in full sight`).
   - Subtitle: `text-[17px] font-light text-[var(--oc-ink-secondary)] max-w-2xl`.
   - Dual CTAs: `.oc-btn-primary px-5 py-2.5 text-xs` (`Start building`) + `.oc-btn-outline px-5 py-2.5 text-xs` (`Inspect live trace`).
-  - Hero Showcase Anchor: Full-width `.oc-deck` frame embedding a live interactive `<TraceWaterfallPanel />` paired with an SVG `.oc-trace-edge` node topology diagram.
+  - Hero Showcase Anchor: Full-width `.oc-deck` frame embedding a **DOM-first Interactive Agent Execution Graph** (never `<svg><rect><text>` boxes):
+    - Top bar with trace pill (`trc_9f4a21c`), graph title (`support-triage-router · Live Execution Graph`), and interactive `Pause flow` + `Step node` controls.
+    - Responsive CSS dot-matrix stage with a 4-column node grid (`minmax(0, 1fr)` cards separated by dedicated connector gutters) collapsing cleanly to 2 columns at `@container (max-width: 820px)` (with a full-span row-bridge connector strip) and 1 column at `@container (max-width: 520px)` with `0px` horizontal overflow.
+    - Each node is a real HTML/DOM `<button>` card featuring a `3px` top stage accent bar, step index + role tag (`01 · DAG ROUTER`, `>= 11px` mono), semantic status LED (pulsing emerald `.oc-node-ring` when active), crisp semibold title (`>= 12.5px`), mono tool identifier (`planner.route_intent`, `>= 11px`), proportional latency/token share micro-bar, `tabular-nums` telemetry footer (`28 ms · 496 tok`), and upstream/active/downstream relation highlighting.
+    - Dedicated hop-latency connector gutters (`+24ms`, `+34ms`, `+118ms`) carry opaque pills cleanly separated from hairline `.oc-trace-edge` directional tracks so no line ever crosses text or cards.
+    - Flush bottom live I/O JSON & guardrail verification strip (`ShieldCheck` policy verdict, structured JSON preview, and `Inspect in Traces` CTA).
 - **Alternating Feature & Connector Bands**: Step below-the-fold capability grids and `<ToolConnectorMatrix />` inside `<ScrollReveal delayMs={0..165}>` (alternating dark `#090d12` bands with optional `.light` `#f7fafc` ice-paper product spotlight sections).
 
 ---
@@ -41,7 +46,7 @@
 ## 4. Trace Detail & Waterfall Inspector (`/traces/[id]` — `templates/TraceWaterfallPanel.tsx`)
 
 - **Header Strip**: Breadcrumb (`Traces / trc_9f4a21c`), `<StatusBadge />`, `Replay from checkpoint` `.oc-btn-outline`, and `Export OTLP` action.
-- **Synchronized Waterfall Split**: Embed `<TraceWaterfallPanel />` pairing the collapsible span tree (`PLAN`, `LLM`, `TOOL`, `EVAL` filter tabs), `.oc-span-bar` latency bars, and the `.oc-drawer-slide` detail inspector showing structured JSON payloads and live-appendable `.oc-log-line` event streams.
+- **Synchronized Execution Graph & Waterfall Split**: Embed `<TraceWaterfallPanel />` pairing the DOM-first interactive execution node graph strip (4→2→1 responsive `<button>` node cards with dedicated hop-latency `.oc-trace-edge` gutters and `Step node` stepping) with the synchronized collapsible span tree (`PLAN`, `LLM`, `TOOL`, `EVAL` filter tabs), `.oc-span-bar` latency bars, and the `.oc-drawer-slide` detail inspector showing structured JSON payloads and live-appendable `.oc-log-line` event streams. Clicking any execution node card selects its linked span row (and vice versa).
 
 ---
 

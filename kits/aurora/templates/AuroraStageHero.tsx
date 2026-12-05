@@ -20,7 +20,7 @@ export interface AuroraStageHeroProps {
 export function AuroraStageHero({
   modelName = "AURORA GT-E",
   subtitle = "800-volt sculpted aerodynamics engineered for silent long-distance velocity.",
-  imageSrc = "/media/aurora-hero-ev.webp",
+  imageSrc = "/images/hero-ev.webp",
   imageAlt = "Aurora GT-E matte obsidian electric fastback under overhead cyan and amber studio aurora lighting",
   rangeLabel,
   sprintLabel,

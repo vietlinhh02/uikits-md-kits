@@ -32,7 +32,7 @@ Every route built with `uikit-microfeed` shares one unified dataset of sample au
 
 ## 6. Documentation & Pack Quickstart (`Docs`)
 - **CLI & Registry Copy**: One-click copy blocks for `npx uikits-md add microfeed --platform all --out .` and `npx shadcn@latest add https://uikits.tech/r/microfeed.json`, displaying `"Copied"` confirmation or graceful clipboard error messaging.
-- **Spec & Template Index**: Lists all 27 pack files, core semantic CSS variables, and direct `target="_top"` links back to `/kits/microfeed#install-pack` and `/kits/microfeed#skill-files`.
+- **Spec & Template Index**: Lists all 27 pack files, core semantic CSS variables, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing & Membership Tiers (`Verified Pro`)
 - **Tier Structure**: Three clean monochrome columns separated by `1px` hairlines (`Reader Free`, `Verified Pro` highlighted with a `#2563eb` cobalt badge and `#0a0a0a` primary pill CTA, and `Editorial Team`).
@@ -51,4 +51,4 @@ Every route built with `uikit-microfeed` shares one unified dataset of sample au
 - **Error Banner**: `1px solid var(--destructive-border)` frame over `var(--destructive-wash)` with crisp error cause and a working `"Retry sync"` button.
 
 ## 11. Shared Footer
-- **Consistent Across All Screens**: Displays the `Microfeed` mark, version pill (`v2.2.0`), direct links to all 6 preview screens, links to `/kits/microfeed#install-pack` and `#skill-files`, and a `"Back to top"` smooth-scroll action.
+- **Consistent Across All Screens**: Displays the `Microfeed` mark, version pill (`v2.2.0`), direct links to all 6 preview screens, standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation, and a `"Back to top"` smooth-scroll action.

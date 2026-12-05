@@ -34,8 +34,8 @@ export function SdkCodeTabs() {
   }
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius)] border border-[var(--st-code-border)] bg-[var(--st-code-bg)] text-[var(--st-code-foreground)] shadow-[var(--st-shadow-elevated)]">
-      <div className="flex items-center justify-between border-b border-[var(--st-code-border)] px-4 py-2.5">
+    <div className="overflow-hidden rounded-[var(--radius)] border border-[var(--ld-code-border)] bg-[var(--ld-code-bg)] text-[var(--ld-code-foreground)] shadow-[var(--ld-shadow-elevated)]">
+      <div className="flex items-center justify-between border-b border-[var(--ld-code-border)] px-4 py-2.5">
         <div role="tablist" aria-label="SDK language" className="flex items-center gap-1.5">
           {(["node", "python", "curl"] as Lang[]).map((key) => {
             const selected = lang === key;
@@ -49,7 +49,7 @@ export function SdkCodeTabs() {
                 className={`rounded-[var(--radius-sm)] px-2.5 py-1 font-mono text-[11px] uppercase transition-colors cursor-pointer ${
                   selected
                     ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                    : "text-[var(--st-code-muted)] hover:bg-[var(--st-code-border)] hover:text-[var(--st-code-foreground)]"
+                    : "text-[var(--ld-code-muted)] hover:bg-[var(--ld-code-border)] hover:text-[var(--ld-code-foreground)]"
                 }`}
               >
                 {key}
@@ -69,7 +69,7 @@ export function SdkCodeTabs() {
         </button>
       </div>
 
-      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--st-code-foreground)]">
+      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[var(--ld-code-foreground)]">
         <code>{SNIPPETS[lang]}</code>
       </pre>
     </div>

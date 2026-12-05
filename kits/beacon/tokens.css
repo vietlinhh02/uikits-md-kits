@@ -9,47 +9,47 @@
   color-scheme: dark;
 
   /* Brand & Obsidian Glass Tokens */
-  --rc-bg: #07080a;
-  --rc-app-bg: #0b0c10;
-  --rc-surface: #111215;
-  --rc-surface-glass: rgba(20, 21, 26, 0.78);
-  --rc-surface-hover: rgba(255, 255, 255, 0.08);
-  --rc-surface-active: rgba(255, 255, 255, 0.12);
-  --rc-panel-inset: rgba(0, 0, 0, 0.28);
-  --rc-footer-bg: rgba(0, 0, 0, 0.42);
-  --rc-ink: #ffffff;
-  --rc-ink-muted: #a1a1aa;
-  --rc-ink-faint: #71717a;
-  --rc-border: rgba(255, 255, 255, 0.1);
-  --rc-border-top: rgba(255, 255, 255, 0.18);
+  --bc-bg: #07080a;
+  --bc-app-bg: #0b0c10;
+  --bc-surface: #111215;
+  --bc-surface-glass: rgba(20, 21, 26, 0.78);
+  --bc-surface-hover: rgba(255, 255, 255, 0.08);
+  --bc-surface-active: rgba(255, 255, 255, 0.12);
+  --bc-panel-inset: rgba(0, 0, 0, 0.28);
+  --bc-footer-bg: rgba(0, 0, 0, 0.42);
+  --bc-ink: #ffffff;
+  --bc-ink-muted: #a1a1aa;
+  --bc-ink-faint: #71717a;
+  --bc-border: rgba(255, 255, 255, 0.1);
+  --bc-border-top: rgba(255, 255, 255, 0.18);
 
   /* Signature Accents */
-  --rc-crimson: #ff6363;
-  --rc-blue: #58a6ff;
-  --rc-mint: #59d499;
-  --rc-amber: #f59e0b;
-  --rc-violet: #a78bfa;
+  --bc-crimson: #ff6363;
+  --bc-blue: #58a6ff;
+  --bc-mint: #59d499;
+  --bc-amber: #f59e0b;
+  --bc-violet: #a78bfa;
 
   /* Physical Keycap & Glass Elevation */
-  --rc-kbd-bg: rgba(255, 255, 255, 0.08);
-  --rc-kbd-border: rgba(255, 255, 255, 0.14);
-  --rc-kbd-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-  --rc-kbd-ink: #e4e4e7;
-  --rc-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 64px rgba(0, 0, 0, 0.65);
+  --bc-kbd-bg: rgba(255, 255, 255, 0.08);
+  --bc-kbd-border: rgba(255, 255, 255, 0.14);
+  --bc-kbd-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --bc-kbd-ink: #e4e4e7;
+  --bc-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 64px rgba(0, 0, 0, 0.65);
 
   /* Optical Beams & Specular Depth */
-  --rc-beam-conic: conic-gradient(from -80deg at 0px 15px, transparent 0%, #eca5a7 20%, transparent 25%);
-  --rc-radial-top: radial-gradient(85.77% 49.97% at 51% 5.12%, rgba(255, 150, 150, 0.11) 0%, rgba(222, 226, 255, 0.08) 45.83%, rgba(241, 242, 255, 0.02) 100%);
-  --rc-specular: inset 0 1px 1px rgba(255, 255, 255, 0.15);
-  --rc-crimson-aura: 0 0 20px rgba(245, 48, 107, 0.14);
+  --bc-beam-conic: conic-gradient(from -80deg at 0px 15px, transparent 0%, #eca5a7 20%, transparent 25%);
+  --bc-radial-top: radial-gradient(85.77% 49.97% at 51% 5.12%, rgba(255, 150, 150, 0.11) 0%, rgba(222, 226, 255, 0.08) 45.83%, rgba(241, 242, 255, 0.02) 100%);
+  --bc-specular: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  --bc-crimson-aura: 0 0 20px rgba(245, 48, 107, 0.14);
 
   /* Motion Curves & Durations */
-  --rc-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
-  --rc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --rc-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --rc-dur-snap: 150ms;
-  --rc-dur-pop: 200ms;
-  --rc-dur-reveal: 440ms;
+  --bc-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --bc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bc-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --bc-dur-snap: 150ms;
+  --bc-dur-pop: 200ms;
+  --bc-dur-reveal: 440ms;
 
   /* shadcn/ui & Tailwind v4 Semantic Token Bridge */
   --background: #07080a;
@@ -99,6 +99,47 @@
   --chart-5: #a78bfa;
   --chart-grid: rgba(255, 255, 255, 0.08);
   --chart-axis: #a1a1aa;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --success: #59d499;
+  --warning: #f59e0b;
+
+  /* Backward-compatibility aliases */
+  --rc-bg: var(--bc-bg);
+  --rc-app-bg: var(--bc-app-bg);
+  --rc-surface: var(--bc-surface);
+  --rc-surface-glass: var(--bc-surface-glass);
+  --rc-surface-hover: var(--bc-surface-hover);
+  --rc-surface-active: var(--bc-surface-active);
+  --rc-panel-inset: var(--bc-panel-inset);
+  --rc-footer-bg: var(--bc-footer-bg);
+  --rc-ink: var(--bc-ink);
+  --rc-ink-muted: var(--bc-ink-muted);
+  --rc-ink-faint: var(--bc-ink-faint);
+  --rc-border: var(--bc-border);
+  --rc-border-top: var(--bc-border-top);
+  --rc-crimson: var(--bc-crimson);
+  --rc-blue: var(--bc-blue);
+  --rc-mint: var(--bc-mint);
+  --rc-amber: var(--bc-amber);
+  --rc-violet: var(--bc-violet);
+  --rc-kbd-bg: var(--bc-kbd-bg);
+  --rc-kbd-border: var(--bc-kbd-border);
+  --rc-kbd-shadow: var(--bc-kbd-shadow);
+  --rc-kbd-ink: var(--bc-kbd-ink);
+  --rc-glass-shadow: var(--bc-glass-shadow);
+  --rc-beam-conic: var(--bc-beam-conic);
+  --rc-radial-top: var(--bc-radial-top);
+  --rc-specular: var(--bc-specular);
+  --rc-crimson-aura: var(--bc-crimson-aura);
+  --rc-ease: var(--bc-ease);
+  --rc-ease-spring: var(--bc-ease-spring);
+  --rc-ease-expo: var(--bc-ease-expo);
+  --rc-dur-snap: var(--bc-dur-snap);
+  --rc-dur-pop: var(--bc-dur-pop);
+  --rc-dur-reveal: var(--bc-dur-reveal);
 }
 
 [data-theme="light"],
@@ -106,35 +147,35 @@
   color-scheme: light;
 
   /* Brand & Frosted Alabaster Glass Tokens */
-  --rc-bg: #f8f8fa;
-  --rc-app-bg: #f1f2f5;
-  --rc-surface: #ffffff;
-  --rc-surface-glass: rgba(255, 255, 255, 0.88);
-  --rc-surface-hover: rgba(17, 18, 21, 0.05);
-  --rc-surface-active: rgba(17, 18, 21, 0.09);
-  --rc-panel-inset: rgba(17, 18, 21, 0.03);
-  --rc-footer-bg: rgba(17, 18, 21, 0.045);
-  --rc-ink: #111215;
-  --rc-ink-muted: #52525b;
-  --rc-ink-faint: #71717a;
-  --rc-border: rgba(17, 18, 21, 0.12);
-  --rc-border-top: rgba(255, 255, 255, 0.92);
+  --bc-bg: #f8f8fa;
+  --bc-app-bg: #f1f2f5;
+  --bc-surface: #ffffff;
+  --bc-surface-glass: rgba(255, 255, 255, 0.88);
+  --bc-surface-hover: rgba(17, 18, 21, 0.05);
+  --bc-surface-active: rgba(17, 18, 21, 0.09);
+  --bc-panel-inset: rgba(17, 18, 21, 0.03);
+  --bc-footer-bg: rgba(17, 18, 21, 0.045);
+  --bc-ink: #111215;
+  --bc-ink-muted: #52525b;
+  --bc-ink-faint: #71717a;
+  --bc-border: rgba(17, 18, 21, 0.12);
+  --bc-border-top: rgba(255, 255, 255, 0.92);
 
   /* Light-Calibrated Accents */
-  --rc-crimson: #e11d48;
-  --rc-blue: #0284c7;
-  --rc-mint: #059669;
-  --rc-amber: #d97706;
-  --rc-violet: #7c3aed;
+  --bc-crimson: #e11d48;
+  --bc-blue: #0284c7;
+  --bc-mint: #059669;
+  --bc-amber: #d97706;
+  --bc-violet: #7c3aed;
 
   /* Light Keycap & Glass Elevation */
-  --rc-kbd-bg: rgba(17, 18, 21, 0.05);
-  --rc-kbd-border: rgba(17, 18, 21, 0.16);
-  --rc-kbd-shadow: inset 0 -1px 0 rgba(17, 18, 21, 0.14);
-  --rc-kbd-ink: #18181b;
-  --rc-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 48px rgba(17, 18, 21, 0.1);
-  --rc-specular: inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  --rc-crimson-aura: 0 0 24px rgba(225, 29, 72, 0.12);
+  --bc-kbd-bg: rgba(17, 18, 21, 0.05);
+  --bc-kbd-border: rgba(17, 18, 21, 0.16);
+  --bc-kbd-shadow: inset 0 -1px 0 rgba(17, 18, 21, 0.14);
+  --bc-kbd-ink: #18181b;
+  --bc-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 48px rgba(17, 18, 21, 0.1);
+  --bc-specular: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  --bc-crimson-aura: 0 0 24px rgba(225, 29, 72, 0.12);
 
   /* Semantic Token Bridge */
   --background: #f8f8fa;
@@ -169,9 +210,44 @@
   --chart-5: #7c3aed;
   --chart-grid: rgba(17, 18, 21, 0.08);
   --chart-axis: #52525b;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f1f2f5;
+  --border-strong: rgba(17, 18, 21, 0.18);
+  --success: #059669;
+  --warning: #d97706;
+  --disabled-opacity: 0.45;
+
+  /* Backward-compatibility aliases */
+  --rc-bg: var(--bc-bg);
+  --rc-app-bg: var(--bc-app-bg);
+  --rc-surface: var(--bc-surface);
+  --rc-surface-glass: var(--bc-surface-glass);
+  --rc-surface-hover: var(--bc-surface-hover);
+  --rc-surface-active: var(--bc-surface-active);
+  --rc-panel-inset: var(--bc-panel-inset);
+  --rc-footer-bg: var(--bc-footer-bg);
+  --rc-ink: var(--bc-ink);
+  --rc-ink-muted: var(--bc-ink-muted);
+  --rc-ink-faint: var(--bc-ink-faint);
+  --rc-border: var(--bc-border);
+  --rc-border-top: var(--bc-border-top);
+  --rc-crimson: var(--bc-crimson);
+  --rc-blue: var(--bc-blue);
+  --rc-mint: var(--bc-mint);
+  --rc-amber: var(--bc-amber);
+  --rc-violet: var(--bc-violet);
+  --rc-kbd-bg: var(--bc-kbd-bg);
+  --rc-kbd-border: var(--bc-kbd-border);
+  --rc-kbd-shadow: var(--bc-kbd-shadow);
+  --rc-kbd-ink: var(--bc-kbd-ink);
+  --rc-glass-shadow: var(--bc-glass-shadow);
+  --rc-specular: var(--bc-specular);
+  --rc-crimson-aura: var(--bc-crimson-aura);
 }
 
 /* Base Root & Monospace Helpers */
+.bc-root,
 .rc-root {
   background-color: var(--background);
   color: var(--foreground);
@@ -179,20 +255,23 @@
   -webkit-font-smoothing: antialiased;
 }
 
+.bc-mono,
 .rc-mono {
   font-family: var(--font-mono);
 }
 
 /* Frosted Specular Glass Panel */
+.bc-glass,
 .rc-glass {
-  background: var(--rc-surface-glass);
+  background: var(--bc-surface-glass);
   backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   border: 1px solid var(--border);
-  box-shadow: var(--rc-glass-shadow);
+  box-shadow: var(--bc-glass-shadow);
 }
 
 /* Physical Hotkey Keycap */
+.bc-kbd,
 .rc-kbd {
   display: inline-flex;
   align-items: center;
@@ -201,15 +280,16 @@
   height: 22px;
   padding: 0 5px;
   border-radius: 5px;
-  background: var(--rc-kbd-bg);
-  border: 1px solid var(--rc-kbd-border);
-  box-shadow: var(--rc-kbd-shadow);
+  background: var(--bc-kbd-bg);
+  border: 1px solid var(--bc-kbd-border);
+  box-shadow: var(--bc-kbd-shadow);
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--rc-kbd-ink);
+  color: var(--bc-kbd-ink);
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
+.bc-kbd:active,
 .rc-kbd:active {
   transform: translateY(1px) scale(0.96);
 }
@@ -259,7 +339,7 @@
 }
 
 .bc-launcher-pop {
-  animation: bcLauncherPop var(--rc-dur-pop) var(--rc-ease) both;
+  animation: bcLauncherPop var(--bc-dur-pop) var(--bc-ease) both;
 }
 
 .bc-beam-pulse {
@@ -268,7 +348,7 @@
 }
 
 .bc-keycap-snap {
-  animation: bcKeycapSnap var(--rc-dur-snap) var(--rc-ease-spring);
+  animation: bcKeycapSnap var(--bc-dur-snap) var(--bc-ease-spring);
 }
 
 .bc-skeleton {
@@ -285,16 +365,18 @@
 }
 
 /* Launcher Pop-In & Scroll Reveal (Progressive JS-Ready Safe) */
+html.js-ready .bc-reveal,
 html.js-ready .rc-reveal {
   opacity: 0;
   transform: translate3d(0, 10px, 0) scale(0.99);
   transition:
-    opacity var(--rc-dur-reveal) var(--rc-ease),
-    transform var(--rc-dur-reveal) var(--rc-ease);
-  transition-delay: var(--rc-delay, 0ms);
+    opacity var(--bc-dur-reveal) var(--bc-ease),
+    transform var(--bc-dur-reveal) var(--bc-ease);
+  transition-delay: var(--bc-delay, var(--rc-delay, 0ms));
   will-change: opacity, transform;
 }
 
+html.js-ready .bc-reveal.is-in,
 html.js-ready .rc-reveal.is-in {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
@@ -317,20 +399,25 @@ html.js-ready .rc-reveal.is-in {
     animation: none !important;
   }
 
+  .bc-reveal,
   .rc-reveal,
+  html.js-ready .bc-reveal,
   html.js-ready .rc-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
 
+  .bc-kbd,
   .rc-kbd {
     transition: none !important;
   }
 }
 
 @media (scripting: none) {
+  .bc-reveal,
   .rc-reveal,
+  html.js-ready .bc-reveal,
   html.js-ready .rc-reveal {
     opacity: 1;
     transform: none;

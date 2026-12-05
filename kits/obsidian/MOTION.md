@@ -8,12 +8,12 @@
 
 | Motion Token / Keyframe | Duration | Easing Curve | Purpose & Target Surface |
 | :--- | :--- | :--- | :--- |
-| `--duration-fast` / `.ln-row-hover` | `140ms` | `ease` | Step issue rows & nav items one luminance rung (`var(--surface)` -> `var(--secondary)`) |
-| `.ln-cta-primary` | `140ms` | `var(--ease-snap)` (`cubic-bezier(0.25, 1, 0.5, 1)`) | Crisp indigo hover shift without overshoot |
-| `.ln-arrow-cta` (`+3px` chevron) | `200ms` | `var(--ease-snap)` (`cubic-bezier(0.25, 1, 0.5, 1)`) | Editorial story links & hero text CTAs slide right chevron `+3px` |
+| `--duration-fast` / `.ob-row-hover` | `140ms` | `ease` | Step issue rows & nav items one luminance rung (`var(--surface)` -> `var(--secondary)`) |
+| `.ob-cta-primary` | `140ms` | `var(--ease-snap)` (`cubic-bezier(0.25, 1, 0.5, 1)`) | Crisp indigo hover shift without overshoot |
+| `.ob-arrow-cta` (`+3px` chevron) | `200ms` | `var(--ease-snap)` (`cubic-bezier(0.25, 1, 0.5, 1)`) | Editorial story links & hero text CTAs slide right chevron `+3px` |
 | `@keyframes obCmdkPop` (`.ob-cmdk-pop`) | `160ms` | `var(--ease-expo)` (`cubic-bezier(0.16, 1, 0.3, 1)`) | `⌘K` command palette & modal pop-in (`translateY(-6px) scale(0.97)` -> `1`) |
 | `--duration-base` | `220ms` | `var(--ease-out)` (`cubic-bezier(0.22, 1, 0.36, 1)`) | Switch thumb slides, tab underline shifts, drawer transitions |
-| `@keyframes obReveal` (`.ln-reveal`) | `420ms` | `var(--ease-out)` (`cubic-bezier(0.22, 1, 0.36, 1)`) | Compositor-only below-the-fold settle (`translateY(10px)` + `opacity: 0 -> 1`) |
+| `@keyframes obReveal` (`.ob-reveal`) | `420ms` | `var(--ease-out)` (`cubic-bezier(0.22, 1, 0.36, 1)`) | Compositor-only below-the-fold settle (`translateY(10px)` + `opacity: 0 -> 1`) |
 | `@keyframes obBeamSweep` (`.ob-beam::after`) | `3200ms` | `var(--ease-out)` `infinite` | Ambient `1px` silver-indigo hairline beam gliding along focal dividers |
 | `@keyframes obSkeletonShimmer` (`.ob-skeleton`) | `1600ms` | `ease-in-out infinite` | Subtle opacity pulse (`0.45 <-> 0.85`) for loading issue rows |
 
@@ -29,9 +29,9 @@
 | **Horizontal Scroll Tracks (`overflow-x-auto`)** | Entire outer track reveals once together | Wrap the **outer track container** in `<ScrollReveal>` (never per off-screen right card) |
 | **`⌘K` Command Palette & Modals** | `160ms` expo-out scale-in on open + instant `Esc` dismissal | `.ob-cmdk-pop` on dialog panel (`templates/CommandPalette.tsx`) |
 | **Focal Section Dividers / Stage Tops** | Subtle sweeping `1px` hairline beam | `.ob-beam` with `[data-offscreen="true"]` ambient pause observer |
-| **Editorial Story & Hero Links** | Chevron translates `+3px` right on hover | `.ln-arrow-cta` + `.ln-chevron` (`templates/CustomerEditorialGrid.tsx`) |
+| **Editorial Story & Hero Links** | Chevron translates `+3px` right on hover | `.ob-arrow-cta` + `.ob-chevron` (`templates/CustomerEditorialGrid.tsx`) |
 | **Editorial Stage Hover** | Gentle `scale(1.015)` over `300ms` (`var(--ease-snap)`) | `group-hover:scale-[1.015]` on `16:9` card wrapper |
-| **Issue Queue & Nav Rows** | Instant `140ms` surface-ladder highlight | `.ln-row-hover` / `transition-colors` stepping `var(--surface)` -> `var(--secondary)` |
+| **Issue Queue & Nav Rows** | Instant `140ms` surface-ladder highlight | `.ob-row-hover` / `transition-colors` stepping `var(--surface)` -> `var(--secondary)` |
 | **Yearly Billing Switch (`PricingColumns`)** | Smooth thumb translation + accent fill transition | `transition-colors` track + `transition-transform` thumb (`translate-x-0.5` <-> `translate-x-3.5`) |
 | **Loading Queue Skeletons** | Quiet opacity pulse matching `40px` row geometry | `.ob-skeleton` (`@keyframes obSkeletonShimmer`) |
 
@@ -67,12 +67,12 @@ In `tokens.css`, `[data-offscreen="true"] .ob-beam::after` and `[data-offscreen=
 ### C. Obsidian Signature Motion Details
 - **Zero Blur Lag**: Unlike dreamy consumer templates, Obsidian explicitly forbids `filter: blur(...)` inside scroll or modal keyframes so dense `13px` Inter typography stays razor-sharp on every frame.
 - **Command Palette Pop (`.ob-cmdk-pop`)**: Opens from `translateY(-6px) scale(0.97)` to `translateY(0) scale(1)` in `160ms` using `--ease-expo` so `⌘K` feels hardware-instant.
-- **Hairline Beam (`.ob-beam`)**: Sweeps a `38%`-wide `1px` `var(--ln-highlight)` glint across a panel's top hairline every `3.2s`, pausing offscreen and disabling completely under reduced motion.
+- **Hairline Beam (`.ob-beam`)**: Sweeps a `38%`-wide `1px` `var(--ob-highlight)` glint across a panel's top hairline every `3.2s`, pausing offscreen and disabling completely under reduced motion.
 
 ---
 
 ## 4. Accessibility (`prefers-reduced-motion: reduce`)
 
 Both CSS and React hooks MUST honor user motion preferences:
-- **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` forces `.ln-reveal` to `opacity: 1; transform: none; animation: none; transition: none;`, disables `.ob-cmdk-pop`, `.ob-beam::after`, and `.ob-skeleton` animations, and strips hover transition durations from `.ln-arrow-cta`, `.ln-cta-primary`, and `.ln-row-hover`.
+- **CSS (`tokens.css`)**: `@media (prefers-reduced-motion: reduce)` forces `.ob-reveal` to `opacity: 1; transform: none; animation: none; transition: none;`, disables `.ob-cmdk-pop`, `.ob-beam::after`, and `.ob-skeleton` animations, and strips hover transition durations from `.ob-arrow-cta`, `.ob-cta-primary`, and `.ob-row-hover`.
 - **React (`ScrollReveal.tsx`)**: Checks `window.matchMedia("(prefers-reduced-motion: reduce)").matches` on mount and immediately sets `visible = true` before creating any `IntersectionObserver`.

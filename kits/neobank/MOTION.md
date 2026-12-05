@@ -45,3 +45,173 @@ Neobank's motion language mirrors milled titanium and instant interbank settleme
 
 1. **Offscreen Pause**: Wrap repeating ambient elements (the brushed-metal sheen layer, live FX pulse dots, and SVG telemetry curves) inside an `IntersectionObserver`-tracked container setting `data-offscreen={isVisible ? "false" : "true"}`. `tokens.css` forces `animation-play-state: paused !important;` whenever `[data-offscreen="true"]` is active.
 2. **Reduced Motion**: `@media (prefers-reduced-motion: reduce)` zeroes all transitions and animations, locks `.nb-reveal` at `opacity: 1`, and freezes `.nb-metal-sheen` and `.nb-live-dot` cleanly without hiding content.
+
+---
+
+## 6. Reference CSS Primitives & ScrollReveal Contract
+
+Registered **Neobank — Metal Banking** motion profiles: `metal-card-shimmer`, `fx-rate-tick`, `pill-press-spring`, `sheet-rise-smooth`, `badge-glow-settle`. All primitives animate compositor-only properties (`transform`, `opacity`), pause ambient loops when `[data-offscreen="true"]`, and disable motion immediately under `prefers-reduced-motion: reduce`.
+
+### A. Kit Motion Tokens, Keyframes & Reduced-Motion Guard (`tokens.css`)
+
+```css
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-decel: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+
+@keyframes nbMetalCardShimmer {
+  0% {
+    transform: translate3d(-125%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(165%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(165%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes nbFxRateTick {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.js-ready .nb-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--nb-delay, 0ms);
+}
+
+html.js-ready .nb-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-offscreen="true"] .nb-metal-sheen,
+[data-offscreen="true"] .nb-skeleton,
+[data-offscreen="true"] .nb-live-dot,
+.nb-metal-sheen[data-offscreen="true"],
+.nb-skeleton[data-offscreen="true"],
+.nb-live-dot[data-offscreen="true"] {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .nb-reveal,
+  html.js-ready .nb-reveal.is-in,
+  .nb-reveal,
+  .nb-reveal.is-in,
+  .nb-btn-primary,
+  .nb-btn-contrast,
+  .nb-btn-outline,
+  .nb-metal-sheen,
+  .nb-fx-tick,
+  .nb-pill-spring,
+  .nb-sheet-rise,
+  .nb-badge-settle,
+  .nb-skeleton,
+  .nb-live-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+```
+
+### B. Progressive `ScrollReveal` & Offscreen Pause (`IntersectionObserver`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-ready");
+    const el = ref.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the initial viewport
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--nb-delay": `${delayMs}ms` } as CSSProperties}
+      className={`nb-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// Toggle data-offscreen="true" on ambient containers to pause repeating keyframes offscreen
+useEffect(() => {
+  const el = ambientRef.current;
+  if (!el || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => el.setAttribute("data-offscreen", entry.isIntersecting ? "false" : "true"),
+    { threshold: 0 }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}, []);
+```

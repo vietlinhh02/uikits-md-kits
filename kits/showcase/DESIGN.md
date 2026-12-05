@@ -70,7 +70,7 @@ Showcase unites two expressive typographic voices plus a tabular swatch monospac
 
 Showcase's hero adopts an asymmetric 2-column gallery exhibition layout (`1.05fr` editorial pitch + interactive search/discipline selector on the left; `0.95fr` locked-aspect studio media frame on the right):
 
-1. **Bespoke Studio Media Plinth**: Embeds verified local studio 3D artwork (`/media/showcase-hero-sculpture.webp`) inside a `16px`-rounded frame (`aspect-ratio: 4 / 3`, `object-fit: cover`, `fetchPriority="high"`, `CLS === 0`) framed by a subtle `1px solid var(--border)` and soft top specular highlight (`inset 0 1px 0 rgba(255, 255, 255, 0.7)`).
+1. **Bespoke Studio Media Plinth**: Embeds verified local studio 3D artwork (`/images/hero-sculpture.webp`) inside a `16px`-rounded frame (`aspect-ratio: 4 / 3`, `object-fit: cover`, `fetchPriority="high"`, `CLS === 0`) framed by a subtle `1px solid var(--border)` and soft top specular highlight (`inset 0 1px 0 rgba(255, 255, 255, 0.7)`).
 2. **Floating Author Credit & Live Swatch Capsule**: Anchored bottom-right over a calibrated contrast scrim (`rgba(13, 12, 34, 0.04)` to `0.36`), displaying a crisp white pill (`--sh-shadow-capsule`) with creator avatar, studio credit (`Sora Atelier`), and 5 extracted interactive color dots that copy hex codes directly from the hero.
 3. **Interactive Audience & Discipline Switcher**: Above the hero headline, a pill segmented control switches between `Explore Work` and `Hire Studios`, dynamically updating hero bullet cues and live spotlight filter presets.
 
@@ -107,3 +107,50 @@ Showcase's hero adopts an asymmetric 2-column gallery exhibition layout (`1.05fr
 | Use glossy near-black pills (`#0d0c22`) for primary actions and keep rose `#d92b6b` scarce. | Don't make every button bright pink or apply generic multi-stop neon gradients. |
 | Embed verified `.webp` studio photography/3D renders with locked `aspect-ratio` for physical artwork. | Don't draw physical sculptures, furniture, or interiors using clipart `<svg>` polygons. |
 | Keep shot metadata strictly to one compact row below thumbnails. | Don't stack multi-paragraph descriptions beneath every masonry thumbnail. |
+
+---
+
+## 7. Component State Recipes, Z-Index & Data-Viz Palette
+
+All component primitives below follow **Showcase — Masonry Gallery** full-pill actions paired with `var(--radius)` (`0.75rem`) containers (`--duration-fast: 150ms`, `--disabled-opacity: 0.45`) and bind 100% to semantic CSS custom properties so Light and Dark modes switch with zero hardcoded hex overrides.
+
+### Button State Recipes (`Primary` / `Secondary` / `Ghost`)
+- **Primary Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Secondary Button**: `inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+- **Ghost Button**: `inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors duration-150 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-[var(--disabled-opacity)]`
+
+### Input State Recipes (`Default` / `Focus` / `Error` / `Disabled`)
+- **Default**: `w-full rounded-[var(--radius)] border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors duration-150`
+- **Focus**: `focus:border-[var(--focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25`
+- **Error (`aria-invalid="true"`)**: `border-[var(--destructive)] text-[var(--foreground)] focus:border-[var(--destructive)] focus:ring-2 focus:ring-[var(--destructive)]/25` paired with `text-xs text-[var(--destructive)]` inline message
+- **Disabled**: `disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:border-[var(--border)] disabled:opacity-[var(--disabled-opacity)]`
+
+### Badge & Card / Surface Recipes
+- **Neutral Badge**: `inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--muted-foreground)]`
+- **Semantic Status Badges**: Pair `text-[var(--success)] border-[var(--success)]/35 bg-[var(--success)]/10`, `text-[var(--warning)] border-[var(--warning)]/35 bg-[var(--warning)]/10`, and `text-[var(--destructive)] border-[var(--destructive)]/35 bg-[var(--destructive)]/10` with a `1.5` dot or Phosphor icon.
+- **Resting Card**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-4 text-[var(--card-foreground)]`
+- **Interactive / Elevated Surface**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--border-strong)]`
+- **Recessed Muted Panel**: `rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-muted)] p-3 text-[var(--foreground)]`
+
+### Z-Index Scale
+| Layer | Token / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Base Canvas** | `z-0` | Page background, subtle grids, ambient backdrop graphics |
+| **Content** | `z-10` | Cards, tables, forms, inline metric rails |
+| **Sticky Chrome** | `z-20` / `z-30` | Sticky topbars, table headers, pinned side rails |
+| **Floating Overlays** | `z-40` | Dropdown menus, popovers, combobox listboxes, tooltips |
+| **Dialogs & Palette** | `z-50` | Modal dialogs, slide-over drawers, `⌘K` command palette |
+| **Notifications** | `z-[60]` | Live toast banners (`role="status"` / `aria-live="polite"`) |
+| **Skip Navigation** | `z-[100]` | Keyboard-only `Skip to main content` focus target |
+
+### Data Visualization Palette (`--chart-1` .. `--chart-5`)
+
+| Token | Light Mode | Dark Mode | Semantic Series Role |
+| :--- | :--- | :--- | :--- |
+| `--chart-1` | `#d92b6b` | `#f472b6` | Primary series & lead KPI trend |
+| `--chart-2` | `#0d0c22` | `#e4e4f0` | Secondary comparison series |
+| `--chart-3` | `#2563eb` | `#60a5fa` | Positive / throughput / cohort series |
+| `--chart-4` | `#047857` | `#34d399` | Warning / threshold / delta series |
+| `--chart-5` | `#d97706` | `#fbbf24` | Anomaly / error / cap series |
+| `--chart-grid` | `rgba(13, 12, 34, 0.08)` | `rgba(245, 245, 249, 0.09)` | Horizontal/vertical axis hairlines |
+| `--chart-axis` | `#5f5b70` | `#9b99ad` | Tabular tick labels & legend captions |

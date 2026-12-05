@@ -18,6 +18,8 @@
   --cn-chrome: #1c1b19;
   --cn-chrome-ink: #f5f4f0;
   --cn-chrome-muted: #b6b3ab;
+  --cn-chrome-blue: #60a5fa;
+  --cn-chrome-emerald: #34d399;
   --cn-chrome-border: rgba(245, 244, 240, 0.14);
   --cn-code-bg: #1c1b19;
   --cn-code-foreground: #f3f2ee;
@@ -130,6 +132,10 @@
   --chart-5: #be123c;
   --chart-grid: rgba(28, 27, 25, 0.09);
   --chart-axis: #635f57;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #efede7;
+  --border-strong: #c4c0b7;
 }
 
 [data-theme="dark"],
@@ -149,6 +155,8 @@
   --cn-chrome: #10100f;
   --cn-chrome-ink: #f3f2ee;
   --cn-chrome-muted: #aba89f;
+  --cn-chrome-blue: #60a5fa;
+  --cn-chrome-emerald: #34d399;
   --cn-chrome-border: #2e2d29;
   --cn-code-bg: #10100f;
   --cn-code-foreground: #f3f2ee;
@@ -236,6 +244,11 @@
   --chart-5: #fb7185;
   --chart-grid: rgba(243, 242, 238, 0.09);
   --chart-axis: #a3a097;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #252421;
+  --border-strong: #42403a;
+  --disabled-opacity: 0.45;
 }
 
 /* Structural Primitives */
@@ -434,6 +447,15 @@ html.js-ready .cn-reveal.is-in {
   }
 }
 
+@keyframes cnBusFlow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .cn-panel-settle {
   animation: cnGridPanelSettle 260ms var(--ease-settle) both;
 }
@@ -462,13 +484,27 @@ html.js-ready .cn-reveal.is-in {
   animation: cnSkeletonPulse 1.5s ease-in-out infinite;
 }
 
+.cn-bus-flow {
+  stroke-dasharray: 5 5;
+  animation: cnBusFlow 1.8s steps(20, end) infinite;
+}
+
+.cn-bus-flow-secondary {
+  stroke-dasharray: 3 5;
+  animation: cnBusFlow 2.6s steps(20, end) infinite;
+}
+
 /* Pause Ambient Animations Whenever Container Scrolls Offscreen */
 [data-offscreen="true"] .cn-query-pulse,
 [data-offscreen="true"] .cn-status-dot,
 [data-offscreen="true"] .cn-skeleton,
+[data-offscreen="true"] .cn-bus-flow,
+[data-offscreen="true"] .cn-bus-flow-secondary,
 .cn-query-pulse[data-offscreen="true"],
 .cn-status-dot[data-offscreen="true"],
-.cn-skeleton[data-offscreen="true"] {
+.cn-skeleton[data-offscreen="true"],
+.cn-bus-flow[data-offscreen="true"],
+.cn-bus-flow-secondary[data-offscreen="true"] {
   animation-play-state: paused !important;
 }
 
@@ -495,7 +531,9 @@ html.js-ready .cn-reveal.is-in {
   .cn-row-snap,
   .cn-drawer-open,
   .cn-status-dot,
-  .cn-skeleton {
+  .cn-skeleton,
+  .cn-bus-flow,
+  .cn-bus-flow-secondary {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

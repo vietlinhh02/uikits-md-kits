@@ -125,6 +125,10 @@
   --chart-5: #b7bdc6;
   --chart-grid: rgba(234, 236, 239, 0.08);
   --chart-axis: #848e9c;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #2b3139;
+  --border-strong: #474d57;
 }
 
 /* Light Transactional & Custody Mode Override */
@@ -224,6 +228,11 @@
   --chart-5: #474d57;
   --chart-grid: rgba(30, 35, 41, 0.08);
   --chart-axis: #5e6673;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #e6e8ec;
+  --border-strong: #cdd1d6;
+  --disabled-opacity: 0.45;
 }
 
 /* Structural & Trading-Floor Primitives */

@@ -39,7 +39,7 @@ Full blueprints for all 11 production screens sharing one coherent sample workfl
 
 ## 6. Docs & Streaming API Reference
 - Quickstart CLI & registry installation snippets (`npx uikits-md@latest add synthesizer`, `npx shadcn@latest add https://uikits.tech/r/synthesizer.json`) with clipboard Copy buttons and graceful clipboard-error feedback.
-- Streaming WebSocket / HTTP PCM reference (`api.synthesizer.example.com`), template API table, and direct links back to `/kits/synthesizer#install-pack` and `/kits/synthesizer#skill-files`.
+- Streaming WebSocket / HTTP PCM reference (`api.synthesizer.example.com`), template API table, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing & Character Credit Tiers
 - Monthly / Annual billing toggle recalculating tabular USD rates (`Starter $0`, `Creator $29`, `Studio $99`, `Enterprise Custom`) with `.toLocaleString("en-US")` character allowances (`10,000` / `150,000` / `1,000,000` chars/mo) and a specular highlighted `Studio` tier card.

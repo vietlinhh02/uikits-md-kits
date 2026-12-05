@@ -30,7 +30,7 @@ All hardware and showcase photography slots MUST embed verified local `.webp` st
 - Never embed external stock placeholder URLs or bare text boxes in place of media.
 
 ### Verified Included Hero Media
-- `/media/arena-hero-esports.webp` (`1280×714`, `aspect-ratio: 16 / 9`): Studio 3D render of a matte carbon-weave tactile wireless controller with brushed metallic plate and luminous emerald/gold accent seams hovering over an illuminated hexagonal esports plinth in a darkened arena.
+- `/images/hero-esports.webp` (`1280×714`, `aspect-ratio: 16 / 9`): Studio 3D render of a matte carbon-weave tactile wireless controller with brushed metallic plate and luminous emerald/gold accent seams hovering over an illuminated hexagonal esports plinth in a darkened arena.
 
 ---
 

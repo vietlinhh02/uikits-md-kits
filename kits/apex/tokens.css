@@ -126,6 +126,10 @@
   --ease-sweep: cubic-bezier(0.25, 0.8, 0.25, 1);
   --ease-calibrate: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-curtain: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #181a22;
+  --border-strong: rgba(247, 248, 250, 0.34);
 }
 
 /* Light Mode Parity — Daylight Hangar & Engineering Spec Sheet */
@@ -220,6 +224,11 @@
   --chart-5: #6d28d9;
   --chart-grid: rgba(9, 10, 13, 0.10);
   --chart-axis: #505664;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f0f2f5;
+  --border-strong: rgba(9, 10, 13, 0.34);
+  --disabled-opacity: 0.45;
 }
 
 /* Structural Primitives & Aerospace Showroom Surfaces */

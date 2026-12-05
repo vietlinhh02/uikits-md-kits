@@ -5,7 +5,7 @@ Every implementation built with `uikit-ledger` is scored out of **100 points**. 
 ## Scoring Rubric (100 Points)
 
 1. **Marketing Landing & Silk-Ribbon Hero (20 pts)**
-   - Renders 4-column dashed `.st-grid-frame` architecture (`max-w-[1180px]`), weight-300 dual-tone H1, single-voltage `var(--primary)` CTA, `<MeshHeroBackdrop />` `<canvas>` with bottom feather mask, `<BentoFlowCard />`, `<SplitPricingCards />`, and `<SdkCodeTabs />`.
+   - Renders 4-column dashed `.ld-grid-frame` architecture (`max-w-[1180px]`), weight-300 dual-tone H1, single-voltage `var(--primary)` CTA, `<MeshHeroBackdrop />` `<canvas>` with bottom feather mask, `<BentoFlowCard />`, `<SplitPricingCards />`, and `<SdkCodeTabs />`.
    - Deduct 10 pts if static CSS `clip-path` polygons or empty media boxes replace real visuals.
 
 2. **Payments Ledger Dashboard & App States (20 pts)**
@@ -15,7 +15,7 @@ Every implementation built with `uikit-ledger` is scored out of **100 points**. 
    - Toggling `.dark` / `[data-theme="dark"]` swaps `--background` to `#061b31`, `--surface`/`--card` to `#0a2540`, `--foreground` to `#f6f9fc`, `--primary` to `#7a73ff`, and `--accent` to `#00d4ff` with **zero** hardcoded light hex leaks across all 6 non-canvas TSX templates.
 
 4. **Motion Physics, ScrollReveal & Offscreen Pause (15 pts)**
-   - Verifies compositor-only keyframes (`ldDashFlow`, `ldCardReveal`, `ldPulseRing`), `.st-arrow-cta` `+3px` chevron slide, `<ScrollReveal />` immediate mount check + horizontal-track outer-wrapper safety (`0` elements stuck at `opacity: 0`), `[data-offscreen="true"]` ambient pause, and `prefers-reduced-motion: reduce` compliance.
+   - Verifies compositor-only keyframes (`ldDashFlow`, `ldCardReveal`, `ldPulseRing`), `.ld-arrow-cta` `+3px` chevron slide, `<ScrollReveal />` immediate mount check + horizontal-track outer-wrapper safety (`0` elements stuck at `opacity: 0`), `[data-offscreen="true"]` ambient pause, and `prefers-reduced-motion: reduce` compliance.
 
 5. **Keyboard, Screen Reader & WCAG 2.2 AA Audit (15 pts)**
    - Verifies skip-to-content link on every page, `aria-current="page"`, mobile drawer/modal `role="dialog"` + `Esc` + focus restore, `SdkCodeTabs` `role="tablist"` / `aria-selected`, `<Sparkline />` `<title>` + `sr-only` table fallback, and contrast ratios `>= 4.5:1`.

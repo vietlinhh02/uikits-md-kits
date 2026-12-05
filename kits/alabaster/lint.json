@@ -13,7 +13,7 @@
     "--surface",
     "--accent",
     "--border",
-    "--cl-bg"
+    "--al-bg"
   ],
   "forbidVibecodeGradients": true,
   "forbidPlaceholders": true,

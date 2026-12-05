@@ -26,7 +26,7 @@ All UI controls, gallery overlays, filter bars, and palette inspectors MUST use 
 
 Every physical gallery centerpiece and editorial photography slot MUST embed verified local `.webp` studio renders or high-craft photography (`fetchPriority="high"` on the hero LCP image, `object-fit: cover`, locked `aspect-ratio` such as `4 / 3` so `CLS === 0`, zero baked-in watermark text, and contrast-safe author capsules).
 
-- **Verified Local Hero Asset**: `/media/showcase-hero-sculpture.webp` — matte frosted glass, cobalt, and terracotta modular geometric sculpture hovering over a studio white plinth.
+- **Verified Local Hero Asset**: `/images/hero-sculpture.webp` — matte frosted glass, cobalt, and terracotta modular geometric sculpture hovering over a studio white plinth.
 
 ---
 

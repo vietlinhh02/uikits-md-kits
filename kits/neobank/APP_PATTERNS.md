@@ -32,7 +32,7 @@ All 11 full-stack screens below share one cohesive multi-currency digital bankin
 
 ## §6. Docs — Treasury API & Skill Pack Quickstart
 - **Install & Copy**: One-click CLI (`npx uikits-md@latest add neobank`), registry (`https://uikits.tech/r/neobank.json`), and MCP copy blocks with clipboard error fallback notice.
-- **Token Reference & Links**: Live Dark/Light color swatch table with WCAG ratios, 27-file kit manifest, and `target="_top"` links back to `/kits/neobank#install-pack` and `/kits/neobank#skill-files`.
+- **Token Reference & Links**: Live Dark/Light color swatch table with WCAG ratios, 27-file kit manifest, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## §7. Pricing — Metal Subscription Tiers
 - **4-Tier Grid**: `Standard ($0/mo)`, `Plus ($5/mo)`, **`Metal ($18/mo)`** (featured cobalt halo `.nb-panel-featured` with `Most Popular` badge), and `Ultra ($45/mo)`.
@@ -50,4 +50,4 @@ All 11 full-stack screens below share one cohesive multi-currency digital bankin
 - **Error**: Rose-tinted inline alert banner (`role="alert"`) with explicit `Retry Quote` action when an FX feed times out.
 
 ## §11. Global Footer
-- **Layout**: 3-column grid (Brand + version + regulatory notice, Interactive Screens links, Kit Resources linking back to `/kits/neobank#install-pack` & `#skill-files` with `target="_top"`), plus Back-to-Top button.
+- **Layout**: 3-column grid (Brand + version + regulatory notice, Interactive Screens links, and standard internal documentation routes `/docs/quickstart`, `/docs/tokens`, `/docs/components`), plus Back-to-Top button.

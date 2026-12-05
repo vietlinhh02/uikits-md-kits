@@ -20,7 +20,7 @@ Follow this exact lookup order whenever an Alabaster layout needs visual media:
    - Check `public/media/alabaster-*.webp` and `public/generated/alabaster-*.webp` before generating new files. Never reference unrelated kit media paths.
 2. **UI Icons (`14px`–`24px`)**:
    - Exclusively use `@phosphor-icons/react` with `weight="regular"` (and `weight="fill"` only for active state badges).
-   - Color icons via semantic tokens (`text-[var(--foreground)]`, `text-[var(--muted-foreground)]`, `text-[var(--accent)]`, `text-[var(--cl-info)]`, `text-[var(--cl-verified)]`) so dark mode adapts automatically.
+   - Color icons via semantic tokens (`text-[var(--foreground)]`, `text-[var(--muted-foreground)]`, `text-[var(--accent)]`, `text-[var(--al-info)]`, `text-[var(--al-verified)]`) so dark mode adapts automatically.
 3. **Organic Line Art, Diagrams & Inline SVGs**:
    - For lightweight document icons, empty-thread marks, and data curves (`templates/Sparkline.tsx`), author crisp inline SVGs using `stroke="var(--foreground)"`, `stroke="var(--accent)"`, or `stroke="var(--chart-1)"` with `strokeWidth="1.5"`–`"1.75"`.
 4. **Light & Dark Surface Image Harmony**:

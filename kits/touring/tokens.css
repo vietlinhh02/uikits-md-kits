@@ -115,6 +115,10 @@
   --chart-5: #fbbf24;
   --chart-grid: rgba(244, 246, 250, 0.08);
   --chart-axis: #95a0b5;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #181c26;
+  --border-strong: #3b455b;
 }
 
 [data-theme="light"],
@@ -202,6 +206,11 @@
   --chart-5: #b45309;
   --chart-grid: rgba(16, 18, 22, 0.08);
   --chart-axis: #555d6e;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #e9ecf1;
+  --border-strong: #b7c0d0;
+  --disabled-opacity: 0.45;
 }
 
 /* Motorsport Precision Helpers */

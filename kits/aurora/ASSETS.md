@@ -18,7 +18,7 @@ All showroom controls, battery configurators, and regional hub locators MUST use
 
 **NEVER draw automobiles, wheel rims, interiors, buildings, or charging stations using primitive clipart `<svg>` polygons.** Physical automotive subjects MUST embed verified local `.webp` studio renders or automotive photography (`fetchPriority="high"` on Hero LCP, `object-fit: cover`, locked `16:9` aspect ratio so `CLS === 0`, contrast-safe dark scrims, zero watermarks).
 
-- **Verified Local Hero Asset**: `/media/aurora-hero-ev.webp` — matte dark electric fastback profile positioned beneath a luminous cyan-to-amber studio aurora light ribbon against pure obsidian cyclorama.
+- **Verified Local Hero Asset**: `/images/hero-ev.webp` — matte dark electric fastback profile positioned beneath a luminous cyan-to-amber studio aurora light ribbon against pure obsidian cyclorama.
 
 ---
 

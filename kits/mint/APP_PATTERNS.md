@@ -12,6 +12,10 @@ All 11 screen blueprints below follow a single cohesive sample product workflow:
   - Tight-tracked `48px` `Inter` headline (`Build reliable webhooks and event pipelines in minutes.`).
   - Lead paragraph (`17px`, `max-w-[58ch]`, `var(--muted-foreground)`).
   - Single filled leaf-emerald primary button (`Read Quickstart`) paired with one hairline secondary button (`Explore REST API`) and an interactive `⌘K` search trigger.
+  - **Right-Column Interactive Code + DOM-First Request Trace Card**: Pair the multi-language SDK `.mt-code-slab` (`TypeScript` / `Python` / `cURL`) directly above a **DOM-First API Request Trace Waterfall & Header Inspector Card** (never a flat `<svg><rect><text>` 3-box schematic):
+    - **Request Header Bar**: `GET /v2/projects` · synced active SDK chip (`TypeScript SDK` / `Python SDK` / `cURL CLI`) · `200 OK · 64ms p95` status pill.
+    - **Proportional DOM Waterfall Stages**: 3 clickable `<button>` stage rows (`01 Client Auth · 12ms`, `02 Edge Gateway · 19ms`, `03 JSON Spec · 33ms`) with `>= 11px` mono IDs/metrics, `>= 12.5px` semibold titles, dedicated left gutter connectors + semantic LEDs (never crossing text), upstream/active/downstream highlighting, ruler ticks (`0ms`..`64ms`), and emerald/slate proportional timing bars.
+    - **Flush Hairline 3-Row Telemetry Strip**: Displays headers and validation checks for the selected stage (`x-request-id`, `cache-control`, `schema-validate`, synced `x-sdk-runtime`) with `tabular-nums` check timings and status dots—responding cleanly across `1440px`, `700px`, and `390px` with `0px` horizontal overflow.
 - **Below the Fold**:
   - 3-column Quickstart card grid (`.mt-sheet-card` inside `<ScrollReveal>` with `0ms` / `55ms` / `110ms` staggers): *Authentication*, *Webhook Verification*, *TypeScript & Go SDKs*.
   - 2-column split showcasing `<CalloutCodeCard />` (`client.ts` / `verify.py`) beside 3 stacked `<EndpointMetricCard />` telemetry tiles with `<Sparkline />` (`99.99%` Uptime, `64 ms` p95 Latency, `1.4M/min` Events).
@@ -45,7 +49,7 @@ All 11 screen blueprints below follow a single cohesive sample product workflow:
   - Blueprint-ruled **Path & Query Parameters** table (property name in `.mt-inline-code`, type badge `string | integer`, crimson `REQUIRED` pill, description).
   - **Request & Response Schema** collapsible object tree with copyable field paths.
   - `<CalloutCodeCard />` highlighting HMAC-SHA256 signature verification.
-- **Right Rail (`ApiPlaygroundPanel`)**: Live editable parameters, editable JSON payload, language switcher (`cURL`, `TS`, `Python`, `Go`), spring-confirmed `Copy`, and `Send Request` executing with `.mt-json-reveal` status + response body.
+- **Right Rail (`ApiPlaygroundPanel`)**: Live editable parameters, editable JSON payload, language switcher (`cURL`, `TS`, `Python`, `Go`), spring-confirmed `Copy`, and `Send Request` executing with a **DOM-First Request Trace Waterfall & Header Inspector** (3 clickable proportional HTML stages synced to response latency and active SDK tab + flush hairline 3-row header/check strip) paired with `.mt-json-reveal` status + response body.
 
 ---
 

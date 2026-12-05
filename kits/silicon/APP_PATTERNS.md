@@ -7,7 +7,7 @@ Every screen in a `uikit-silicon` application shares one unified sample domainâ€
 ## 1. Landing Page (`Home`)
 
 - **Flagship Hero Hardware Plinth**:
-  - Full-bleed dark carbon stage (`#0a0c0a`) embedding `/media/silicon-hero-gpu.webp` (`fetchPriority="high"`, locked aspect ratio, `CLS === 0`, directional dark scrim so display copy holds `> 15:1` AAA contrast).
+  - Full-bleed dark carbon stage (`#0a0c0a`) embedding `/images/hero-gpu.webp` (`fetchPriority="high"`, locked aspect ratio, `CLS === 0`, directional dark scrim so display copy holds `> 15:1` AAA contrast).
   - Left column: Eyebrow badge (`KESTREL-X4 ARCHITECTURE Â· 4NM COMPUTE DIE`), `Barlow Condensed` uppercase `H1`, 2-sentence engineering thesis, kinetic lime `#76b900` primary CTA (`#0a0c0a` ink) â†’ `Benchmarks`, and hairline outline secondary CTA â†’ `Drivers`.
   - Right / Lower Telemetry Rail: Live `FP4` / `FP8` / `FP16` toggle driving animated `benchmark-bar-surge` TFLOPS bars comparing `Kestrel-X4 288GB`, `Vesper-B2000 192GB`, and `Arbor-H800 80GB`.
 - **3-Step Compute Pipeline**: `Select Precision` â†’ `Inspect Speedup` â†’ `Deploy Certified Driver` sharing real numbers with the Benchmarks and Drivers screens.
@@ -42,7 +42,7 @@ Every screen in a `uikit-silicon` application shares one unified sample domainâ€
 ## 6. SDK & Design System Documentation (`Docs`)
 
 - Quickstart CLI install commands (`npx uikits-md add silicon --platform all --out .` and `npx shadcn@latest add https://uikits.tech/r/silicon.json`) with one-click clipboard copy confirmation (`Copied` for `1.8s` + graceful error state when clipboard API is blocked).
-- Design tokens table, 7 starter template inventory, and `target="_top"` links returning to `/kits/silicon#install-pack` and `/kits/silicon#skill-files`.
+- Design tokens table, 7 starter template inventory, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Cluster Allocation Tiers (`Cluster Tiers` / Pricing)
 
@@ -67,4 +67,4 @@ Every screen in a `uikit-silicon` application shares one unified sample domainâ€
 
 ## 11. Global Hardware Footer (`Footer`)
 
-- Deep carbon `#060806` band separated by `1px solid var(--border)` featuring the Silicon Compute mark, pack version (`v2.2.0`), direct screen links (`Home`, `Benchmarks`, `Drivers`, `Cluster Tiers`, `Settings`, `Docs`), resource links (`/kits/silicon#install-pack`, `/kits/silicon#skill-files`), and a `Back to top` smooth-scroll trigger.
+- Deep carbon `#060806` band separated by `1px solid var(--border)` featuring the Silicon Compute mark, pack version (`v2.2.0`), direct screen links (`Home`, `Benchmarks`, `Drivers`, `Cluster Tiers`, `Settings`, `Docs`), documentation links (`/docs/tokens`, `/docs/components`), and a `Back to top` smooth-scroll trigger.

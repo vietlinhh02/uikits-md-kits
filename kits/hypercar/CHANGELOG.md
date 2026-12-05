@@ -9,5 +9,5 @@ All notable commercial releases of **Hypercar — Bespoke Cathedral** (`uikit-hy
 - Dual-mode `tokens.css` supporting Cinema-Black cathedral default (`#050506` / `#101013` / `#f6f5f0` / `#d4af37`) and Limestone Gallery light companion (`#f7f6f2` / `#ffffff` / `#09090b` / `#7c6112`).
 - W3C DTCG `tokens/tokens.json` (61 leaf tokens), Tailwind CSS v4 `tokens/tailwind.css`, and dual-mode `tokens/figma-variables.json` (20 variables).
 - Seven strict TypeScript, CSS-variable-first templates: `CathedralShowroomShell.tsx`, `AeroDownforcePanel.tsx`, `CommissionSpecSheet.tsx`, `CommandPalette.tsx`, `StatusBadge.tsx`, `ScrollReveal.tsx`, and `Sparkline.tsx`.
-- Verified Hero Card & Visual Craft architecture combining full-bleed local studio photography (`/media/hypercar-hero-cathedral.webp`) with collision-free precision aerodynamic SVG telemetry.
+- Verified Hero Card & Visual Craft architecture combining full-bleed local studio photography (`/images/hero-cathedral.webp`) with collision-free precision aerodynamic SVG telemetry.
 - Comprehensive `EVALS.md`, `CHECKLIST.md`, `DATA_VIZ.md`, `ASSETS.md`, `CONTENT.md`, and `ACCESSIBILITY.md` specifications.

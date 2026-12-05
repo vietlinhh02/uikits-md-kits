@@ -60,3 +60,166 @@ Running pipeline pulses (`.gf-check-pulse`) and loading skeletons (`.gf-skeleton
 
 ### C. Reduced-Motion Compliance (`prefers-reduced-motion: reduce`)
 `@media (prefers-reduced-motion: reduce)` in `tokens.css` forces `opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important;` across `.gf-reveal`, `.gf-diff-row-enter`, `.gf-check-badge-pop`, `.gf-branch-snap`, `.gf-panel-fade`, `.gf-merge-bar`, `.gf-skeleton`, `.gf-check-pulse`, and all button/tab transitions so every state change remains crisp and instantaneous.
+
+---
+
+## 5. Reference CSS Primitives & ScrollReveal Contract
+
+Registered **Gitforge — Code Platform** motion profiles: `diff-row-reveal`, `check-badge-pop`, `branch-pill-snap`, `panel-hairline-fade`, `merge-bar-fill`. All primitives animate compositor-only properties (`transform`, `opacity`), pause ambient loops when `[data-offscreen="true"]`, and disable motion immediately under `prefers-reduced-motion: reduce`.
+
+### A. Kit Motion Tokens, Keyframes & Reduced-Motion Guard (`tokens.css`)
+
+```css
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-crisp: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@keyframes gfDiffRowReveal {
+  from {
+    opacity: 0.55;
+    transform: translate3d(-4px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gfCheckBadgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.js-ready .gf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--duration-slow, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--gf-delay, 0ms);
+}
+
+html.js-ready .gf-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-offscreen="true"] .gf-skeleton,
+[data-offscreen="true"] .gf-check-pulse,
+.gf-skeleton[data-offscreen="true"],
+.gf-check-pulse[data-offscreen="true"] {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .gf-reveal,
+  html.js-ready .gf-reveal.is-in,
+  .gf-reveal,
+  .gf-reveal.is-in,
+  .gf-btn-primary,
+  .gf-btn-merge,
+  .gf-btn-secondary,
+  .gf-tab,
+  .gf-tab[data-active="true"]::after,
+  .gf-diff-row-enter,
+  .gf-check-badge-pop,
+  .gf-branch-snap,
+  .gf-panel-fade,
+  .gf-merge-bar,
+  .gf-skeleton,
+  .gf-check-pulse {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+```
+
+### B. Progressive `ScrollReveal` & Offscreen Pause (`IntersectionObserver`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export function ScrollReveal({
+  children,
+  delayMs = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-ready");
+    const el = ref.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the initial viewport
+    if (el.getBoundingClientRect().top < window.innerHeight - 24) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--gf-delay": `${delayMs}ms` } as CSSProperties}
+      className={`gf-reveal ${visible ? "is-in" : ""} ${className}`.trim()}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+```tsx
+// Toggle data-offscreen="true" on ambient containers to pause repeating keyframes offscreen
+useEffect(() => {
+  const el = ambientRef.current;
+  if (!el || typeof IntersectionObserver === "undefined") return;
+  const io = new IntersectionObserver(
+    ([entry]) => el.setAttribute("data-offscreen", entry.isIntersecting ? "false" : "true"),
+    { threshold: 0 }
+  );
+  io.observe(el);
+  return () => io.disconnect();
+}, []);
+```

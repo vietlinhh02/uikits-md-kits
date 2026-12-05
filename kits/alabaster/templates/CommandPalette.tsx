@@ -70,7 +70,7 @@ function CategoryIcon({ category }: { category: CommandCategory }) {
     return <Sparkle className="h-4 w-4 shrink-0 text-[var(--accent)]" />;
   }
   if (category === "Artifacts") {
-    return <FileText className="h-4 w-4 shrink-0 text-[var(--cl-info)]" />;
+    return <FileText className="h-4 w-4 shrink-0 text-[var(--al-info)]" />;
   }
   return <BookOpen className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />;
 }
@@ -215,7 +215,7 @@ export function CommandPalette({
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--cl-backdrop)] backdrop-blur-xs px-4 pt-[12vh]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--al-backdrop)] backdrop-blur-xs px-4 pt-[12vh]"
           onClick={() => setOpen(false)}
         >
           <div
@@ -270,7 +270,7 @@ export function CommandPalette({
               {grouped.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
                   <Chat className="h-6 w-6 text-[var(--muted-foreground)]" />
-                  <p className="cl-display text-sm text-[var(--foreground)]">
+                  <p className="al-display text-sm text-[var(--foreground)]">
                     No matching prompts or artifacts
                   </p>
                   <p className="text-xs text-[var(--muted-foreground)]">
@@ -299,7 +299,7 @@ export function CommandPalette({
                             className={`flex w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors cursor-pointer ${
                               isSelected
                                 ? "bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border)]"
-                                : "border border-transparent text-[var(--cl-ink-soft)] hover:bg-[var(--surface)]/60"
+                                : "border border-transparent text-[var(--al-ink-soft)] hover:bg-[var(--surface)]/60"
                             }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">

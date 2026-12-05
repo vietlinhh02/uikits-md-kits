@@ -31,7 +31,7 @@
 ## 3. Screen-Reader & Photography Landmarks
 
 - Include `<a href="#main-content" className="sr-only focus:not-sr-only ...">Skip to main content</a>` targeting `<main id="main-content" tabIndex={-1}>`.
-- Provide descriptive `alt` text on `/media/sportline-hero-runner.webp` describing the white carbon-plated running shoe on its concrete plinth.
+- Provide descriptive `alt` text on `/images/hero-runner.webp` describing the white carbon-plated running shoe on its concrete plinth.
 - Announce live bag additions (`Added Stride Carbon 01 size US 10 to bag — 2 items, $490`) via `role="status" aria-live="polite"`.
 - Disable sold-out size chips semantically (`disabled` + explicit `aria-label="Size US 11.5 — Sold out"`).
 

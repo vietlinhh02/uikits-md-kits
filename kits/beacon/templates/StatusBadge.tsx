@@ -119,10 +119,10 @@ export function TelemetryCard({
   const cardStyle: CSSProperties = featured
     ? {
         borderColor: "color-mix(in srgb, var(--accent) 40%, transparent)",
-        boxShadow: "var(--rc-specular), var(--rc-crimson-aura)",
+        boxShadow: "var(--bc-specular), var(--bc-crimson-aura)",
       }
     : {
-        boxShadow: "var(--rc-specular)",
+        boxShadow: "var(--bc-specular)",
       };
 
   return (

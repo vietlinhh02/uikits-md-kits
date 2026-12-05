@@ -114,6 +114,11 @@
   --chart-5: #ef4444;
   --chart-grid: rgba(36, 47, 71, 0.08);
   --chart-axis: #5b677d;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f0f7ff;
+  --border-strong: #bdbfca;
+  --success: #15803d;
 }
 
 [data-theme="dark"],
@@ -205,6 +210,12 @@
   --chart-5: #f87171;
   --chart-grid: rgba(241, 245, 249, 0.10);
   --chart-axis: #94a3b8;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #1a243d;
+  --border-strong: rgba(241, 245, 249, 0.18);
+  --success: #4ade80;
+  --disabled-opacity: 0.45;
 }
 
 /* Structural Surface Primitives */

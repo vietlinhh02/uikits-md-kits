@@ -15,7 +15,7 @@
     "--primary",
     "--accent",
     "--border",
-    "--rc-crimson"
+    "--bc-crimson"
   ],
   "forbidVibecodeGradients": true,
   "forbidPlaceholders": true,

@@ -15,7 +15,7 @@ Verified domain icon set: `Archive`, `BookOpen`, `Certificate`, `ChartLineUp`, `
 Every physical automotive subject MUST render a verified local `.webp` studio photograph or 3D render from `public/media/` (`fetchPriority="high"` on the hero LCP asset, locked `aspect-ratio: 16 / 9` for `CLS === 0`, `object-fit: cover`, descriptive `alt` text, and calibrated chiaroscuro gradient scrims for WCAG AA/AAA copy legibility).
 
 Verified Hero Studio Plate:
-- `/media/scuderia-hero-heritage.webp` — Classic coachbuilt racing-crimson grand touring coupe photographed in pure side profile inside a stark chiaroscuro vault cut by a diagonal shaft of natural light.
+- `/images/hero-heritage.webp` — Classic coachbuilt racing-crimson grand touring coupe photographed in pure side profile inside a stark chiaroscuro vault cut by a diagonal shaft of natural light.
 
 ---
 

@@ -24,7 +24,7 @@ Edgehost visual surfaces stay clean, geometric, and unmistakably cloud-native: c
 For technical diagrams (edge PoP topologies, cache-layer diagrams, atomic swap timelines, and sparklines), prefer lightweight semantic SVGs bound to CSS variables so they adapt seamlessly between Light and Dark mode:
 
 - **Dot-Grid Background (`.eh-dot-panel`)**: Use `radial-gradient(circle, rgba(15, 34, 40, 0.14) 1px, transparent 1px)` at `16px 16px` spacing over `--eh-surface-muted` (`#e6eff2` Light / `#162d35` Dark).
-- **Edge Node Maps**: Draw PoP nodes (`iad1`, `fra1`, `sin1`, `hnd1`, `sfo1`) using `<circle fill="var(--highlight)" />` and subtle routes with `stroke="var(--border)" strokeDasharray="3 3"`. Never hardcode `#hex` fills inside reusable React SVGs.
+- **Anycast PoP Topologies (DOM-First Mandate)**: Render regional PoP nodes (`sfo1`, `iad1`, `fra1`, `sin1`, `hnd1`) as interactive HTML/DOM `<button>` cards with crisp `>= 11px` mono badges, `>= 12.5px` semibold city titles, proportional `scaleX(...)` warm-latency micro-bars, semantic status LEDs, dedicated flex/grid gutter hop connectors (`62ms`, `74ms`, `148ms`, `68ms`), and flush dark-slate telemetry footers. NEVER draw PoP routing maps as floating concentric SVG radar circles (`<svg><circle><text>`) over empty dotted panels.
 - **Sparklines & Telemetry**: Always declare `role="img"` and descriptive `aria-label` on data SVGs (see `templates/Sparkline.tsx`).
 - **Raster Image Verification**: Every `<img>` MUST resolve to a verified local asset (`/media/edgehost-*.webp` or `/generated/edgehost-*.webp`) with explicit `width` and `height`, descriptive `alt`, `fetchPriority="high"` on LCP hero artwork, and `loading="lazy" decoding="async"` below the fold.
 

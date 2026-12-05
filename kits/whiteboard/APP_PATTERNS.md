@@ -32,7 +32,7 @@ Eleven production screen blueprints organized around one cohesive workshop workf
   - Includes Draft indicator, `"Save settings"` toast confirmation, and `"Restore defaults"`.
 
 ## 6. Docs & Token Reference (`Docs`)
-- CLI install & check commands (`npx uikits-md add whiteboard --out .`) with working Copy button + clipboard error fallback, sticky contrast chart, 7 starter templates list, and links back to `/kits/whiteboard#install-pack` and `/kits/whiteboard#skill-files` (`target="_top"`).
+- CLI install & check commands (`npx uikits-md add whiteboard --out .`) with working Copy button + clipboard error fallback, sticky contrast chart, 7 starter templates list, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing Screen
 - Monthly / Annual pill toggle (`Save 20%` sunlit yellow badge with `#050038` ink), 3 plans (`Free`, `Team Studio` highlighted with cobalt border & lavender-tint header, `Enterprise`), tabular annual savings formatted with `.toLocaleString("en-US")`.

@@ -4,7 +4,7 @@
 
 ## Overview
 
-**Sportline — Athletic Retail** is a brand-safe commercial UI Skill Pack crafted for performance footwear stores, seasonal drop calendars, and monochrome DTC athletic flagships. It combines pure white galleries (`#ffffff`) and concrete plinths (`#f5f5f5`) with monumental uppercase `Barlow Condensed` display type, stark `#111111` black pill CTAs, sparse `#dc2626` drop-alert badges, and bespoke studio footwear photography (`/media/sportline-hero-runner.webp`).
+**Sportline — Athletic Retail** is a brand-safe commercial UI Skill Pack crafted for performance footwear stores, seasonal drop calendars, and monochrome DTC athletic flagships. It combines pure white galleries (`#ffffff`) and concrete plinths (`#f5f5f5`) with monumental uppercase `Barlow Condensed` display type, stark `#111111` black pill CTAs, sparse `#dc2626` drop-alert badges, and bespoke studio footwear photography (`/images/hero-runner.webp`).
 
 ## Quick Install
 

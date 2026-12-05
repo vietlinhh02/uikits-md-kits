@@ -134,6 +134,10 @@
   --chart-5: #fb7185;
   --chart-grid: rgba(245, 247, 251, 0.08);
   --chart-axis: #98a3ba;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #191e2b;
+  --border-strong: #323c54;
 }
 
 [data-theme="light"],
@@ -242,6 +246,11 @@
   --chart-5: #be123c;
   --chart-grid: rgba(14, 17, 24, 0.08);
   --chart-axis: #4a5568;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #eaeff6;
+  --border-strong: #b9c5d9;
+  --disabled-opacity: 0.45;
 }
 
 /* Structural & Typographic Primitives */

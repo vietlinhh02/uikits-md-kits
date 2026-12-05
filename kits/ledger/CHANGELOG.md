@@ -3,7 +3,7 @@
 ## [2.2.0] - 2026-12-04
 
 ### Added
-- `tokens.css`: Added compositor-only `@keyframes` (`ldDashFlow`, `ldCardReveal`, `ldPulseRing`), explicit `[data-theme="light"], .light` dual-mode overrides, `[data-offscreen="true"]` ambient animation pausing, `.ld-accordion-body` CSS Grid disclosures, and semantic tokens for dark navy pricing (`--st-navy-ink`, `--st-navy-muted`, `--st-navy-border`), SDK panels (`--st-code-foreground`, `--st-code-muted`, `--st-code-border`), and backdrop scrims (`--st-scrim`).
+- `tokens.css`: Added compositor-only `@keyframes` (`ldDashFlow`, `ldCardReveal`, `ldPulseRing`), explicit `[data-theme="light"], .light` dual-mode overrides, `[data-offscreen="true"]` ambient animation pausing, `.ld-accordion-body` CSS Grid disclosures, and semantic tokens for dark navy pricing (`--ld-navy-ink`, `--ld-navy-muted`, `--ld-navy-border`), SDK panels (`--ld-code-foreground`, `--ld-code-muted`, `--ld-code-border`), and backdrop scrims (`--ld-scrim`).
 - `lint.json`: Added full anti-vibecode validation schema (`forbidVibecodeGradients`, `forbidPlaceholders`, `requireIconLibrary`, expanded `bannedClasses` and `requiredTokens`).
 - `tokens/tokens.json` & `tokens/figma-variables.json`: Expanded W3C DTCG token tree to 55 leaf tokens across light, dark, chart, state, typography, radius, and motion groups, and harmonized 16 typed Light/Dark variables in `tokens/figma-variables.json`.
 - `ASSETS.md`: Documented curated kit media (`/media/ledger-studio-kettle.webp`, `/media/ledger-silk-ribbon.webp`), 5-tier asset resolution tree, and 6 brand-locked image-generation prompt templates.
@@ -19,14 +19,14 @@
 ## [2.1.0] - 2026-12-03
 
 ### Added
-- `templates/BentoFlowCard.tsx`: Live DOM marketplace flow card with concentric radar rings, animated `.st-dash-flow` SVG connector, and `tabular-nums` rows.
-- `templates/SplitPricingCards.tsx`: Split Light (`Standard`) vs Deep Navy (`#0a2540` / `#0f3459` `Custom`) pricing cards with 13-band `.st-shutter-bar` and `.st-arrow-cta` chevron slide.
-- Architectural 4-column dashed grid tokens/utilities (`.st-grid-frame`, `.st-dashed-v`, `.st-dashed-b`, `--st-border-dashed`), `--st-card-accent-bar`, `--st-shadow-elevated`, and extracted easing curves (`--ease-snap`, `--ease-bento`, `--ease-expo`, `--ease-accordion`).
+- `templates/BentoFlowCard.tsx`: Live DOM marketplace flow card with concentric radar rings, animated `.ld-dash-flow` SVG connector, and `tabular-nums` rows.
+- `templates/SplitPricingCards.tsx`: Split Light (`Standard`) vs Deep Navy (`#0a2540` / `#0f3459` `Custom`) pricing cards with 13-band `.ld-shutter-bar` and `.ld-arrow-cta` chevron slide.
+- Architectural 4-column dashed grid tokens/utilities (`.ld-grid-frame`, `.ld-dashed-v`, `.ld-dashed-b`, `--ld-border-dashed`), `--ld-card-accent-bar`, `--ld-shadow-elevated`, and extracted easing curves (`--ease-snap`, `--ease-bento`, `--ease-expo`, `--ease-accordion`).
 
 ### Improved
 - `templates/MeshHeroBackdrop.tsx`: Upgraded from static CSS `clip-path` polygon to animated HTML5 `<canvas>` silk-ribbon backdrop (`variant="home" | "payments" | "billing" | "connect"`) with `IntersectionObserver` pause, edge feather mask, and reduced-motion static fallback.
 - `templates/LedgerAppShell.tsx`: Replaced hardcoded light hexes with CSS variables (`var(--card)`, `var(--surface)`, `var(--border)`, `var(--foreground)`) for full Dark Mode parity and replaced bare square badge with `@phosphor-icons/react` `Vault` icon.
-- `tokens.css`: Removed blurry `blur(8px)` from `.st-reveal` in favor of crisp compositor-only `480ms` translate + opacity settle.
+- `tokens.css`: Removed blurry `blur(8px)` from `.ld-reveal` in favor of crisp compositor-only `480ms` translate + opacity settle.
 
 ## [2.0.0] - 2026-12-03
 

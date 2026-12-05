@@ -7,7 +7,7 @@ All 11 application screens share a unified atelier workflow: exploring the **Ves
 ## 1. Landing Page (Cathedral Showcase)
 
 - **Header**: Sticky `0px` cathedral navigation bar (`Vespera Atelier` wide-tracked wordmark, 6 screen tabs, `Cmd+K` search trigger, Cinema/Limestone theme toggle). Collapses cleanly into a 2-row container-queried header inside `720px–1160px` drawers and hides secondary shortcut badges at `<= 520px`.
-- **Hero Stage**: Full-bleed 16:9 `/media/hypercar-hero-cathedral.webp` plate with calibrated dark directional scrim, uppercase `Barlow Condensed` headline (`MONOLITH V16`), champagne-gold primary CTA (`Commission Chassis`), and monochrome outline CTA (`Inspect Registry`).
+- **Hero Stage**: Full-bleed 16:9 `/images/hero-cathedral.webp` plate with calibrated dark directional scrim, uppercase `Barlow Condensed` headline (`MONOLITH V16`), champagne-gold primary CTA (`Commission Chassis`), and monochrome outline CTA (`Inspect Registry`).
 - **Interactive Telemetry Card**: Embedded `AeroDownforcePanel` letting users toggle `Vmax` / `Corsa` / `Track` active aero maps and watch downforce curves and `Cd` metrics respond instantaneously.
 - **Three-Step Atelier Cadence**: `01. Wind-Tunnel Spec` → `02. Carbon Monocoque Build` → `03. Numbered Provenance Seal`.
 - **Design System Strip & FAQ Accordion**: Interactive palette swatch copy strip + 4 smooth architectural disclosure panels + final allocation CTA.
@@ -38,7 +38,7 @@ All 11 application screens share a unified atelier workflow: exploring the **Ves
 ## 6. Docs / Atelier Technical Reference
 
 - Quickstart CLI & shadcn registry commands with live copy confirmation (`Copied` for `1.8s`) and graceful clipboard error fallback.
-- Complete 27-file skill pack table and direct `target="_top"` links to `/kits/hypercar#install-pack` and `/kits/hypercar#skill-files`.
+- Complete 27-file skill pack table and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing (Private Allocation Tiers)
 

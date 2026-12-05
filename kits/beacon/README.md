@@ -2,7 +2,7 @@
 
 Frosted obsidian design system crafted for keyboard-first command launchers, extension marketplaces, hotkey consoles, telemetry dashboards, and atmospheric desktop utility landing pages.
 
-Features pitch obsidian `#07080a` surfaces, diagonal crimson `#ff6363` optical beams, specular-edged `.rc-glass` panels, tactile `.rc-kbd` physical keycaps, full Dark & Light dual-mode semantic CSS parity, compositor-only `@keyframes` (`bcLauncherPop`, `bcBeamPulse`, `bcKeycapSnap`, `bcSkeletonPulse`), W3C DTCG tokens, Tailwind v4 `@theme`, Figma Variables JSON, and **7 CSS-variable-first React/TSX templates**.
+Features pitch obsidian `#07080a` surfaces, diagonal crimson `#ff6363` optical beams, specular-edged `.bc-glass` panels, tactile `.bc-kbd` physical keycaps, full Dark & Light dual-mode semantic CSS parity, compositor-only `@keyframes` (`bcLauncherPop`, `bcBeamPulse`, `bcKeycapSnap`, `bcSkeletonPulse`), W3C DTCG tokens, Tailwind v4 `@theme`, Figma Variables JSON, and **7 CSS-variable-first React/TSX templates**.
 
 ---
 
@@ -37,9 +37,9 @@ Ask your coding agent to invoke:
 | **Primary Ink** | `--foreground` | `#ffffff` | `#111215` |
 | **Muted Metadata** | `--muted-foreground` | `#a1a1aa` | `#52525b` |
 | **Crimson Accent** | `--primary` / `--accent` | `#ff6363` | `#e11d48` |
-| **Utility Sky** | `--chart-2` / `--rc-blue` | `#58a6ff` | `#0284c7` |
-| **Verified Mint** | `--chart-3` / `--rc-mint` | `#59d499` | `#059669` |
-| **Telemetry Amber** | `--chart-4` / `--rc-amber` | `#f59e0b` | `#d97706` |
+| **Utility Sky** | `--chart-2` / `--bc-blue` | `#58a6ff` | `#0284c7` |
+| **Verified Mint** | `--chart-3` / `--bc-mint` | `#59d499` | `#059669` |
+| **Telemetry Amber** | `--chart-4` / `--bc-amber` | `#f59e0b` | `#d97706` |
 
 ---
 

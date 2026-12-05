@@ -7,7 +7,7 @@ Every Horizon surface shares one coherent sample workflow: a cinematography dire
 ## 1. Landing Page & Flagship Hero Stage
 
 - **Header (`64px` desktop, 2-row container-responsive in drawers)**: Left `Horizon Optics` geometric reticle mark + wordmark; center scrollable navigation (`Home`, `Specs`, `Firmware`, `Care Plans`, `Settings`, `Docs`); right `⌘K` search pill + Light/Dark studio toggle.
-- **Hero Centerpiece**: Full-bleed locked-aspect (`16 / 8.5`) stage rendering `/media/horizon-hero-drone.webp` (`fetchPriority="high"`, `CLS === 0`), calibrated `--hz-scrim`, top-left live GNSS/optical status badge, bottom-left `Space Grotesk` headline (`Kestrel 4 Cine — 8K Full-Frame Aerial Optics`) + `#0066cc` primary pill CTA (`Compare Cinema Rigs`) + crisp ghost pill (`View Firmware`), and bottom-right translucent specular flight telemetry box (46 min endurance, 4/3 & Full-Frame sensor, 15 km OcuLink range, Level 6 wind hold).
+- **Hero Centerpiece**: Full-bleed locked-aspect (`16 / 8.5`) stage rendering `/images/hero-drone.webp` (`fetchPriority="high"`, `CLS === 0`), calibrated `--hz-scrim`, top-left live GNSS/optical status badge, bottom-left `Space Grotesk` headline (`Kestrel 4 Cine — 8K Full-Frame Aerial Optics`) + `#0066cc` primary pill CTA (`Compare Cinema Rigs`) + crisp ghost pill (`View Firmware`), and bottom-right translucent specular flight telemetry box (46 min endurance, 4/3 & Full-Frame sensor, 15 km OcuLink range, Level 6 wind hold).
 - **3-Column Studio Product Plinths**: `#f5f6f8` tiles (`8px` radius) presenting `Kestrel 4 Cine`, `Vesper 3 Pro`, and `Arbor Mini Air` with warm amber tier eyebrows (`Flagship`, `Dual-Tele`, `Sub-249g`), 3-metric inline bars, and pill CTAs.
 - **3-Step Workflow Strip**: `Select Airframe -> Calibrate Optics & Wind -> Verify Flight Firmware`.
 - **Token Swatch Bar & FAQ Accordion**: Accessible swatch table with contrast ratios + 4 product/installation FAQs.
@@ -53,7 +53,7 @@ Every Horizon surface shares one coherent sample workflow: a cinematography dire
 ## 6. Docs & Quickstart
 
 - CLI (`npx uikits-md add horizon --platform all --out .`) and shadcn registry (`npx shadcn@latest add https://uikits.tech/r/horizon.json`) copy blocks with clipboard confirmation and graceful error feedback if `navigator.clipboard` is unavailable.
-- Token architecture table, template reference list, and direct top-level links (`target="_top"`) back to `/kits/horizon#install-pack` and `/kits/horizon#skill-files`.
+- Token architecture table, template reference list, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ---
 
@@ -86,4 +86,4 @@ Every Horizon surface shares one coherent sample workflow: a cinematography dire
 ## 11. Global Obsidian Footer
 
 - Anchored in `--hz-studio-dark` (`#14171c`) with crisp `#f2f5f9` headings and `#a6b2c2` muted links (`>= 7.1:1`).
-- Columns: Brand identity + kit version, Screen shortcuts (`Home`, `Specs`, `Firmware`, `Care Plans`, `Settings`, `Docs`), Registry resources (`/kits/horizon#install-pack`, `/kits/horizon#skill-files`), and a `"Back to top"` anchor button.
+- Columns: Brand identity + kit version, Screen shortcuts (`Home`, `Specs`, `Firmware`, `Care Plans`, `Settings`, `Docs`), Documentation routes (`/docs/tokens`, `/docs/components`), and a `"Back to top"` anchor button.

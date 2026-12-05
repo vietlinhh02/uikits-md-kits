@@ -9,7 +9,7 @@ Eleven production screen blueprints organized around one consistent café workfl
 - **Sticky Header**: Brand leaf mark (`Coffeehouse Craft`), 6 screen tabs (`Home`, `Order`, `Rewards`, `Subscriptions`, `Settings`, `Docs`), `⌘K` search pill trigger, Light/Dark toggle, and animated Pickup Bag pill counter (`.cf-bag-pop`).
 - **Editorial Split Hero**:
   - Left column: Seasonal badge (`Autumn Harvest · Small-Batch`), tight-tracked `Plus Jakarta Sans` display headline, 2-sentence roast origin narrative, primary `#00754a` full-pill CTA (`Customize Drink`), outlined secondary pill (`Explore Rewards`), and live Loyalty Star Ring summary (`340 / 400 ★ to Reserve Roaster`).
-  - Right column: Verified local studio photograph `/media/coffeehouse-hero-pour.webp` (`fetchPriority="high"`, `aspect-ratio: 4/3`, `object-fit: cover`, warm espresso gradient scrim) displaying an opaque tasting tag strip (`Arbor Oat Honey Latte · 210 kcal · $5.85`) with zero overlapping labels.
+  - Right column: Verified local studio photograph `/images/hero-pour.webp` (`fetchPriority="high"`, `aspect-ratio: 4/3`, `object-fit: cover`, warm espresso gradient scrim) displaying an opaque tasting tag strip (`Arbor Oat Honey Latte · 210 kcal · $5.85`) with zero overlapping labels.
 - **Color-Block Section Rhythm**: Cream hero (`#f7f5f0`) → 3-up pure white featured seasonal menu cards (`#ffffff`, `12px` radius) → Deep House Green (`#1e3932`) Rewards Ceremony band with roasted-gold `#cba258` milestones → Roastery FAQ accordion → House Green footer.
 
 ## 2. Workspace — Interactive Beverage & Roast Customizer (`Order`)
@@ -43,7 +43,7 @@ Eleven production screen blueprints organized around one consistent café workfl
 ## 6. Docs & Storefront Integration Guide (`Docs`)
 
 - CLI & registry install snippets (`npx uikits-md@latest add coffeehouse --platform all --out .`) with clipboard copy buttons and graceful error feedback if clipboard API is denied.
-- Direct links back to `/kits/coffeehouse#install-pack` and `/kits/coffeehouse#skill-files` (`target="_top"`), palette contrast swatches, and template inventory table.
+- Standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation, palette contrast swatches, and template inventory table.
 
 ## 7. Pricing — Whole-Bean Roastery Subscriptions (`Subscriptions`)
 

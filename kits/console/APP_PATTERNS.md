@@ -12,7 +12,7 @@
   - Headline: `cn-display text-[clamp(36px,4.6vw,64px)]` calm weight-300 `Inter` (`Build internal tools and ship pipelines in one console`).
   - Subtitle: `text-[17px] leading-[1.55] text-[var(--cn-ink-secondary)] max-w-2xl`.
   - Dual Pill CTAs: `.cn-btn-primary px-5 py-2.5 text-[13px]` (`Open workspace`) + `.cn-btn-outline px-5 py-2.5 text-[13px]` (`Inspect SQL runner`).
-  - Hero Showcase Anchor: Full-width `.cn-pane` hairline-framed live workbench embedding `<QueryBuilderPanel />` directly above a hairline metrics strip.
+  - Hero Showcase Anchor: Full-width `.cn-pane` hairline-framed live workbench embedding a **DOM-first 3-Column Data Bus & Query Binding Canvas** (`01 · DATASOURCES` clickable cards -> dark-charcoal `02 · QUERY ENGINE` SQL Planner live hub -> `03 · BOUND SURFACES` clickable cards, connected strictly via orthogonal hairlines inside dedicated column gutters) directly above `<QueryBuilderPanel />` and a hairline metrics strip.
 - **Hairline Capability & Matrix Bands**: Below-the-fold sections divide cleanly with `1px solid var(--border)` rules and wrap in `<ScrollReveal delayMs={0..180}>` showcasing `<BuildPipelineMatrix />`, RBAC controls, and operational audit feeds.
 
 ---
@@ -40,6 +40,11 @@
 
 ## 4. Query Workbench & Job Log Detail (`/queries/[id]` & `/pipelines/[id]`)
 
+- **DOM-First 3-Column Data Bus & Query Binding Canvas (`templates/QueryBuilderPanel.tsx`)**: Frame the active query pipeline on a `var(--cn-gutter)` architectural hairline grid with a 5-track CSS grid (`minmax(0, 1.08fr) 34px minmax(196px, 0.94fr) 34px minmax(0, 1.08fr)`):
+  - **Left Column (`01 · DATASOURCES`)**: 3 clickable HTML/DOM `<button>` cards (`postgres-prod-ro SQL`, `rest-api-v2 API`, `iam.operator_grants RO`) with `>= 12.5px` semibold mono titles, `>= 11px` latency/throughput telemetry, semantic status LED, inline load micro-bar, and active decisive-blue outline synced with the active query preset.
+  - **Center Column (`02 · QUERY ENGINE`)**: Crisp dark-charcoal live execution hub (`var(--cn-chrome)`, `var(--cn-chrome-ink)`, `var(--cn-chrome-blue)`, `var(--cn-chrome-emerald)`) showing engine mode (`SQL Planner` / `REST Gateway`), active preset name, bound row count, execution time (`24 ms`), and `.cn-query-pulse` progress rail.
+  - **Right Column (`03 · BOUND SURFACES`)**: 3 clickable HTML/DOM `<button>` cards (`table_deployments TABLE`, `row_inspector CRUD`, `ci_job_ledger TRACE`) highlighting the bound table and syncing with `Results` / `JSON` / `Explain Plan` inspection views.
+  - **Gutter-Isolated Connectors & Responsive Collapse**: Render orthogonal `<svg><path vectorEffect="non-scaling-stroke">` bus tracks (`cn-bus-flow` / `cn-bus-flow-secondary`) strictly inside the `34px` left/right gutters—NEVER `<svg><rect><text>` node boxes and NEVER crossing text. Collapse cleanly to a single-column vertical pipeline with inline vertical connectors at `<= 820px` and `<= 520px` (`0px` horizontal overflow).
 - **SQL / API Workbench (`templates/QueryBuilderPanel.tsx`)**: Switch between saved SQL and REST queries, edit query bodies inside the warm charcoal `var(--cn-code-bg)` editor with line-number gutter, press `Cmd/Ctrl+Enter` or click `Run Query` (activating `.cn-query-pulse`), and inspect results across `Results`, `JSON`, and `Explain Plan` tabs with `.cn-row-snap` selection bars.
 - **Job Log Inspector Drawer**: Selecting any row inside `<BuildPipelineMatrix />` slides open `.cn-drawer-open` showing commit metadata, runner pool specs, scrollable monospace console transcripts in `var(--cn-code-bg)`, and an interactive `Re-run Job` utilitarian pill action.
 

@@ -27,3 +27,18 @@ Run these 6 assertions on every build using `uikit-newswire` before release.
 ## Eval 6 — Motion, Offscreen Pause & Brand Safety
 - **Check**: Toggle `prefers-reduced-motion: reduce` -> all animations halt while content stays `opacity: 1`. Scroll telemetry hero offscreen -> `[data-offscreen="true"]` pauses ambient animations. Run brand-safety scan across all pack and preview files.
 - **Pass Criteria**: `0` brand leaks, `0` clipart SVGs of real-world subjects, `0` SVG text collisions, `0` TypeScript or ESLint errors.
+
+---
+
+## 100-Point Grading Rubric (Newswire — Global News)
+
+Ship only at **>= 90 / 100** with **0** P0 disqualifiers (contrast failure, broken media, undefined CSS variables, third-party brand leak, or CLI/TypeScript error).
+
+| Dimension | Max Score | Passing Criteria |
+| :--- | :---: | :--- |
+| **Tokens** | **25** | Exact Light (`#ffffff` / `#f6f6f6` / `#111111` / `#c81e1e`) & Dark (`#101010` / `#1a1a1a` / `#f2f2f2` / `#ef4444`) semantic parity; full Backbone Bridge Tokens (`--surface-muted`, `--border-strong`, `--success`, `--warning`, `--focus-ring`, `--disabled-opacity`, `--chart-1..5`, `--chart-grid`, `--chart-axis`); zero undefined `var(--*)` references; exact `0.25rem` (`rounded`) geometry. |
+| **Accessibility** | **25** | `0` `@axe-core/playwright` WCAG 2.2 AA violations across Light & Dark modes; verified `>= 4.5:1` body contrast; keyboard skip link (`#main-content`); visible `2px` `--focus-ring` outlines; nested `Escape` dismissal & focus restoration on overlays; `@media (forced-colors: active)` support. |
+| **Motion** | **15** | Compositor-only animations matching registered profiles (`live-dot-beacon`, `headline-row-fade`, `ticker-smooth-glide`, `section-rule-draw`, `reader-drawer-slide`); `ScrollReveal` (`.nw-reveal`) leaves `0` stuck `opacity: 0` elements after scrolling; `[data-offscreen="true"]` pauses repeating ambient keyframes; `@media (prefers-reduced-motion: reduce)` and `@media (scripting: none)` verified. |
+| **Hygiene** | **20** | `npx uikits-md check newswire --dir .` exits `0`; `tsc --noEmit` exits `0`; `100%` `@phosphor-icons/react` icons (zero `lucide-react`); zero banned classes (`rounded-2xl`, `rounded-3xl`, `bg-gradient-to-r from-indigo-500`, `bg-gradient-to-r from-purple-500`); zero hardcoded `#hex` UI overrides; zero third-party trademarks, preview links, or external placeholder URLs. |
+| **Craft** | **15** | Authentic **Newswire — Global News** visual hierarchy (`Instrument Serif` display, `Inter` UI, `JetBrains Mono` `tabular-nums`); zero horizontal overflow at `390px`, `768px`, and `1440px`; DOM-first dense tables/metric rails or verified local `.webp` photography (`naturalWidth > 0`, `CLS === 0`) with zero clipart SVGs. |
+| **Total** | **100** | **Minimum Passing Score: 90 / 100** |

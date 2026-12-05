@@ -71,7 +71,7 @@ Depth is sculpted exclusively through **brightness-step plinth layering** (`#050
 The flagship hero pairs two complementary visual anchors on a single monolithic stage:
 
 1. **Full-Bleed Cathedral Studio Plate (Primary Visual)**:
-   - Renders `/media/hypercar-hero-cathedral.webp` via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked `aspect-ratio: 16 / 9`, zero CLS).
+   - Renders `/images/hero-cathedral.webp` via `<img>` (`fetchPriority="high"`, `object-fit: cover`, locked `aspect-ratio: 16 / 9`, zero CLS).
    - Framed with a `1px` architectural hairline and calibrated cinema-black directional scrim (`rgba(5, 5, 6, 0.88)` bottom-left to transparent center-right) so warm ivory headlines achieve `> 12:1` AAA legibility without obscuring the sunlit carbon monocoque.
 2. **Interactive Aerodynamic Telemetry Card (Secondary Workbench)**:
    - Sits directly beneath or beside the hero plate with specular top hairline (`inset 0 1px 0 rgba(246, 245, 240, 0.14)`).

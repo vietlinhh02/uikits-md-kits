@@ -17,7 +17,7 @@ export interface DropCountdownHeroCardProps {
 
 /**
  * Monochrome campaign hero frame embedding bespoke studio footwear photography
- * (/media/sportline-hero-runner.webp) with locked 16/10 aspect ratio,
+ * (/images/hero-runner.webp) with locked 16/10 aspect ratio,
  * fetchPriority="high", contrast-safe dark scrim, and uppercase Barlow Condensed display.
  */
 export function DropCountdownHeroCard({
@@ -26,7 +26,7 @@ export function DropCountdownHeroCard({
   priceUsd = 245,
   countdownLabel = "02:14:38",
   showCountdown = true,
-  imageSrc = "/media/sportline-hero-runner.webp",
+  imageSrc = "/images/hero-runner.webp",
   imageAlt = "Sculpted white carbon-plated running shoe suspended over a brutalist concrete plinth",
   onShopDrop,
   onInspectSpecs,

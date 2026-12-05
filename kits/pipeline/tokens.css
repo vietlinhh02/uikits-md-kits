@@ -87,6 +87,8 @@
   --destructive: #be123c;
   --destructive-foreground: #ffffff;
   --border: #e5dfd2;
+  --border-strong: var(--pp-border-strong);
+  --border-subtle: var(--pp-border-subtle);
   --input: #c9c0ae;
   --ring: #d94300;
 
@@ -121,6 +123,13 @@
   --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
   --ease-connector: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f2ece0;
+  --focus-ring: #d94300;
+  --disabled-opacity: 0.45;
+  --chart-grid: rgba(32, 30, 26, 0.08);
+  --chart-axis: #635d52;
 }
 
 [data-theme="dark"],
@@ -204,6 +213,8 @@
   --destructive: #fb7185;
   --destructive-foreground: #141210;
   --border: #332e27;
+  --border-strong: var(--pp-border-strong);
+  --border-subtle: var(--pp-border-subtle);
   --input: #4a4339;
   --ring: #fb923c;
 
@@ -212,6 +223,13 @@
   --chart-3: #60a5fa;
   --chart-4: #fbbf24;
   --chart-5: #c084fc;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #26221d;
+  --focus-ring: #fb923c;
+  --disabled-opacity: 0.45;
+  --chart-grid: rgba(250, 247, 242, 0.10);
+  --chart-axis: #aba396;
 }
 
 /* Base Helpers */

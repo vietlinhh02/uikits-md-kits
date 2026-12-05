@@ -138,9 +138,14 @@
   --chart-axis: #45474d;
 
   /* Typography */
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-jakarta, "Plus Jakarta Sans"), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta, "Plus Jakarta Sans"), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, monospace;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #f0f1f5;
+  --border-strong: rgba(33, 34, 38, 0.18);
+  --success: #0ebc5f;
 }
 
 [data-theme="dark"],
@@ -220,6 +225,12 @@
   --chart-5: #b2bbc5;
   --chart-grid: rgba(230, 234, 240, 0.12);
   --chart-axis: #b2bbc5;
+
+  /* Backbone Bridge Tokens */
+  --surface-muted: #24262b;
+  --border-strong: rgba(230, 234, 240, 0.24);
+  --success: #81c995;
+  --disabled-opacity: 0.45;
 }
 
 .ae-root {

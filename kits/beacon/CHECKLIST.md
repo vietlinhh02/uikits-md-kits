@@ -8,7 +8,7 @@ Run every binary gate below before declaring any `uikit-beacon` build complete.
 - [ ] `Inter` (`--font-inter`) and `JetBrains_Mono` (`--font-jetbrains-mono`) loaded via `next/font/google` and attached to `<html>`.
 - [ ] `tokens.css` (and `tokens/tailwind.css` if using `@theme`) imported after `@import "tailwindcss";` with full `:root` / `[data-theme="dark"]` / `.dark` AND `[data-theme="light"]` / `.light` parity.
 - [ ] All layouts, cards, inputs, modals, and buttons bind to semantic CSS variables (`var(--background)`, `var(--surface)`, `var(--card)`, `var(--foreground)`, `var(--muted-foreground)`, `var(--border)`, `var(--accent)`, `var(--primary)`, `var(--chart-1..5)`) with zero hardcoded `#hex` literals in component TSX.
-- [ ] Obsidian default `#07080a` canvas, `.rc-glass` frosted blur (`blur(22px) saturate(135%)`), specular top rim catchlights (`var(--rc-specular)`), and `12px`–`14px` radii preserved (no `rounded-3xl`, no `bg-slate-900`, no indigo/purple CSS gradients).
+- [ ] Obsidian default `#07080a` canvas, `.bc-glass` frosted blur (`blur(22px) saturate(135%)`), specular top rim catchlights (`var(--bc-specular)`), and `12px`–`14px` radii preserved (no `rounded-3xl`, no `bg-slate-900`, no indigo/purple CSS gradients).
 - [ ] Every hotkey chord, install counter, latency KPI, timestamp, and price uses `font-mono tabular-nums`.
 
 ## 2. Automatic Motion, Keyframes & Zero Stuck Reveals (`MOTION.md`)
@@ -43,15 +43,15 @@ Run every binary gate below before declaring any `uikit-beacon` build complete.
 Run this check against your running production build before handoff:
 
 ```python
-# Assert 0 broken images, 0 stuck .rc-reveal elements, 0 horizontal overflow, and active Beacon CSS tokens
+# Assert 0 broken images, 0 stuck .bc-reveal elements, 0 horizontal overflow, and active Beacon CSS tokens
 assert page.evaluate("""() => {
   const brokenImgs = Array.from(document.querySelectorAll('img'))
     .filter(img => !img.complete || img.naturalWidth === 0);
-  const stuckReveals = Array.from(document.querySelectorAll('.rc-reveal'))
+  const stuckReveals = Array.from(document.querySelectorAll('.bc-reveal'))
     .filter(el => parseFloat(getComputedStyle(el).opacity) < 0.99);
   const overflowX = document.documentElement.scrollWidth > window.innerWidth;
   const hasTokens = getComputedStyle(document.documentElement)
-    .getPropertyValue('--rc-crimson').trim().length > 0;
+    .getPropertyValue('--bc-crimson').trim().length > 0;
   return brokenImgs.length === 0 && stuckReveals.length === 0 && !overflowX && hasTokens;
 }""")
 ```

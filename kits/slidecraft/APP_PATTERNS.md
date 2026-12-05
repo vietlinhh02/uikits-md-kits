@@ -32,7 +32,7 @@ Eleven production screen blueprints centered on one end-to-end storytelling work
   - Includes Draft change indicator, `"Save settings"` confirmation toast, and `"Restore defaults"`.
 
 ## 6. Docs & Token Reference (`Docs`)
-- CLI install snippet (`npx uikits-md add slidecraft --out .`) with working Copy button + clipboard fallback notice, interactive token table, template inventory, and links back to `/kits/slidecraft#install-pack` and `/kits/slidecraft#skill-files` (`target="_top"`).
+- CLI install snippet (`npx uikits-md add slidecraft --out .`) with working Copy button + clipboard fallback notice, interactive token table, template inventory, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## 7. Pricing Screen
 - Monthly / Annual pill toggle (`Save 24%` green badge), 3 clear plan cards (`Starter`, `Studio Pro` highlighted with sky border & `"Most popular"` badge, `Team Enterprise`), tabular annual savings math formatted with `.toLocaleString("en-US")`, and concise feature checklist.

@@ -50,7 +50,7 @@ All 11 core screens share one consistent consumer banking workflow: **a househol
 ## §6. Documentation & Integration Hub (`Docs`)
 
 - Quickstart CLI & registry install snippets with clipboard copy button and graceful clipboard error fallback banner.
-- Token swatch list (color hex, WCAG contrast ratios, semantic role), typography scale preview, template inventory table, and direct `target="_top"` links back to `/kits/bankline#install-pack` and `/kits/bankline#skill-files`.
+- Token swatch list (color hex, WCAG contrast ratios, semantic role), typography scale preview, template inventory table, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ---
 

@@ -13,7 +13,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-09090b?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/UI_Skill_Packs-84-09090b?style=flat-square" alt="84 UI Skill Packs" />
   <img src="https://img.shields.io/badge/Release-v2.2.0-09090b?style=flat-square" alt="v2.2.0" />
-  <img src="https://img.shields.io/badge/Accessibility-WCAG_2.2_AA%2B-09090b?style=flat-square" alt="WCAG 2.2 AA+" />
+  <img src="https://img.shields.io/badge/Accessibility-WCAG_2.2_AA_%2B_APCA-09090b?style=flat-square" alt="WCAG 2.2 AA + APCA" />
+  <img src="https://img.shields.io/badge/Eval_Score-100%2F100-10b981?style=flat-square" alt="Eval 100/100" />
   <img src="https://img.shields.io/badge/Tokens-W3C_DTCG_%2B_Tailwind_v4-09090b?style=flat-square" alt="W3C DTCG + Tailwind v4" />
   <a href="https://www.npmjs.com/package/uikits-md"><img src="https://img.shields.io/badge/npm-uikits--md-09090b?style=flat-square" alt="npm uikits-md" /></a>
   <a href="https://uikits.tech"><img src="https://img.shields.io/badge/Live_Preview-uikits.tech-09090b?style=flat-square" alt="uikits.tech" /></a>
@@ -32,12 +33,26 @@ Most AI-generated interfaces converge on the same generic gradient cards and uns
 
 ---
 
+## Measured Quality Lift (`30.4 → 100/100`)
+
+<p align="center">
+  <img src="assets/eval-proof.png" alt="Reproducible 5-task Playwright A/B benchmark: 30.4 to 100/100 mean lift, 71 to 0 WCAG AA contrast errors" width="100%" />
+</p>
+
+Across 5 real headless Chromium tasks (1440px desktop & 390px mobile), loading a UI Skill Pack lifts static craft scores from **30.4 → 100/100 (+69.6 pts)**, drops WCAG AA contrast errors from **71 → 0**, eliminates **5/5 → 0/5** mobile overflows, and passes **30/30** runtime checks.
+
+---
+
 ## Quickstart
+
+<p align="center">
+  <img src="assets/cli-mcp-speedrun.gif" alt="CLI and MCP installation speedrun for uikits-md" width="100%" />
+</p>
 
 ### 1. Install via CLI (Recommended)
 
 ```bash
-# Install any pack for all supported AI agents (Claude Code, Cursor, Codex, VS Code, Windsurf)
+# Install any pack for all supported AI agents (Claude Code, Cursor, Codex, Antigravity, VS Code, Windsurf)
 npx uikits-md@latest add canopy --platform all
 
 # Browse all 84 available packs
@@ -49,7 +64,7 @@ npx uikits-md@latest recommend "developer analytics dashboard"
 # Inspect a pack's palette, typography, and manifest
 npx uikits-md@latest inspect canopy
 
-# Run the anti-vibecode UI linter against your project
+# Run the dual-lens anti-vibecode UI linter (WCAG + APCA + micro-craft) against your project
 npx uikits-md@latest check canopy --dir .
 ```
 
@@ -87,7 +102,11 @@ Read kits/canopy/SKILL.md and follow DESIGN.md, MOTION.md, APP_PATTERNS.md, and 
 ## All 84 Production UI Skill Packs (`v2.2.0`)
 
 <p align="center">
-  <img src="assets/kits-showcase.png" alt="84 Production UI Skill Packs Showcase across 10 categories" width="100%" />
+  <img src="assets/kits-showcase.png" alt="84 Production UI Skill Packs Mosaic across 10 categories" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/interactive-preview.png" alt="Standalone CSS @container interactive preview websites at 1440px, 768px and 390px" width="100%" />
 </p>
 
 **Jump to category:** [AI & Agents (10)](#ai--agents-10) · [DevTools & Cloud (20)](#devtools--cloud-20) · [Fintech & Crypto (7)](#fintech--crypto-7) · [SaaS & Productivity (9)](#saas--productivity-9) · [Design & Creative (6)](#design--creative-6) · [Commerce & Retail (7)](#commerce--retail-7) · [Enterprise (4)](#enterprise-4) · [Media & Social (5)](#media--social-5) · [Hardware & Auto (9)](#hardware--auto-9) · [Lifestyle & Gaming (7)](#lifestyle--gaming-7)

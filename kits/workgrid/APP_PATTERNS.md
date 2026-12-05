@@ -29,7 +29,7 @@ Every screen in a **Workgrid — Multi-Status OS** application shares one unifie
   - **Theme Polarity**: Switch between Crisp White Light and Deep Navy Dark mode.
 
 ## §6. Docs / Help — Schema API & Pack Quickstart
-- **Developer & Admin Reference**: CLI/registry install commands (`npx uikits-md@latest add workgrid`, `npx shadcn@latest add https://uikits.tech/r/workgrid.json`), copy buttons with clipboard error handling, status color token swatch table (showing Light + Dark pairs and WCAG contrast), and `target="_top"` links back to `/kits/workgrid#install-pack` and `/kits/workgrid#skill-files`.
+- **Developer & Admin Reference**: CLI/registry install commands (`npx uikits-md@latest add workgrid`, `npx shadcn@latest add https://uikits.tech/r/workgrid.json`), copy buttons with clipboard error handling, status color token swatch table (showing Light + Dark pairs and WCAG contrast), and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## §7. Pricing — Seat & Automation Tiers
 - **Billing Switch**: Monthly / Annual (`Save 20%`) updating per-seat prices live (`.toLocaleString("en-US")`).

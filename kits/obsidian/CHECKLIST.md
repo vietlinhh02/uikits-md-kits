@@ -5,7 +5,7 @@ Run every binary verification check below before declaring any `uikit-obsidian` 
 ---
 
 ## 1. Visual Tokens & Structural Grammar (`DESIGN.md`)
-- [ ] `Inter` (`400`, `500`, `600`, `--font-inter`) and `JetBrains_Mono` (`--font-jetbrains-mono`) are loaded via `next/font/google`, attached to `<html>`, and `.ln-root` enables `"cv01" 1, "ss03" 1`.
+- [ ] `Inter` (`400`, `500`, `600`, `--font-inter`) and `JetBrains_Mono` (`--font-jetbrains-mono`) are loaded via `next/font/google`, attached to `<html>`, and `.ob-root` enables `"cv01" 1, "ss03" 1`.
 - [ ] Dark default (`:root, [data-theme="dark"], .dark`) uses `#08090a` canvas, `#0f1011`–`#191a1b` surface steps, `#f7f8f8` primary ink, `#d0d6e0` silver secondary ink, `#8a8f98` muted ink, `#5e6ad2` indigo accent, and `rgba(255,255,255,0.08)` hairlines.
 - [ ] Light mode (`[data-theme="light"], .light`) uses `#fafafa` canvas, `#ffffff` / `#f4f4f6` / `#eceef2` surface steps, `#111214` ink, `#5c606b` muted ink, and `#5e6ad2` accent with >= 4.5:1 contrast.
 - [ ] Zero banned vibecode classes (`rounded-3xl`, `rounded-2xl`, `shadow-xl`, `blur-3xl`, `bg-gradient-to-r from-indigo-500`, `from-purple-500`) exist anywhere in templates or pages.
@@ -15,9 +15,9 @@ Run every binary verification check below before declaring any `uikit-obsidian` 
 ## 2. Automatic Motion & Offscreen Safety (`MOTION.md`)
 - [ ] `tokens.css` defines compositor-only `@keyframes obReveal`, `obCmdkPop`, `obBeamSweep`, and `obSkeletonShimmer` with zero `blur()` scroll reveals.
 - [ ] Above-the-fold hero copy and primary workspace shell render immediately without blocking reveal gates.
-- [ ] Below-the-fold sections use `<ScrollReveal />` with `55ms`–`75ms` sibling stagger and **zero** `.ln-reveal:not(.is-in)` elements remain stuck at `opacity: 0` after scrolling top-to-bottom.
+- [ ] Below-the-fold sections use `<ScrollReveal />` with `55ms`–`75ms` sibling stagger and **zero** `.ob-reveal:not(.is-in)` elements remain stuck at `opacity: 0` after scrolling top-to-bottom.
 - [ ] Horizontal scroll tracks (`overflow-x-auto`) wrap the outer track in `<ScrollReveal />` rather than individual off-screen cards.
-- [ ] `<CommandPalette />` animates via `.ob-cmdk-pop`, editorial links slide chevrons `+3px` via `.ln-arrow-cta`, and offscreen ambient beams pause via `[data-offscreen="true"]`.
+- [ ] `<CommandPalette />` animates via `.ob-cmdk-pop`, editorial links slide chevrons `+3px` via `.ob-arrow-cta`, and offscreen ambient beams pause via `[data-offscreen="true"]`.
 - [ ] `@media (prefers-reduced-motion: reduce)` disables keyframes and transitions in CSS and short-circuits `ScrollReveal` in React.
 
 ## 3. Full App UI & Interactive States (`APP_PATTERNS.md`)
@@ -46,7 +46,7 @@ Run this verification assertion against your running app before handoff:
 # Assert 0 broken images, 0 stuck reveals, 0 horizontal overflow, and clean Cmd+K toggle
 assert page.evaluate("""() => {
   const broken = Array.from(document.querySelectorAll('img')).filter(i => !i.complete || i.naturalWidth === 0);
-  const stuck = Array.from(document.querySelectorAll('.ln-reveal')).filter(el => getComputedStyle(el).opacity === '0');
+  const stuck = Array.from(document.querySelectorAll('.ob-reveal')).filter(el => getComputedStyle(el).opacity === '0');
   const overflow = document.documentElement.scrollWidth > window.innerWidth;
   return broken.length === 0 && stuck.length === 0 && !overflow;
 }""")

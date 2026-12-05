@@ -38,9 +38,9 @@
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
 
-  --shadow-card: var(--st-shadow-card);
-  --shadow-elevated: var(--st-shadow-elevated);
-  --shadow-button: var(--st-shadow-button);
+  --shadow-card: var(--ld-shadow-card);
+  --shadow-elevated: var(--ld-shadow-elevated);
+  --shadow-button: var(--ld-shadow-button);
 
   --ease-snap: var(--ease-snap);
   --ease-bento: var(--ease-bento);

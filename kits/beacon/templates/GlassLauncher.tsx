@@ -55,7 +55,7 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
   }
 
   return (
-    <div className="bc-launcher-pop overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--rc-surface-glass)] text-[var(--foreground)] shadow-[var(--rc-glass-shadow)] backdrop-blur-2xl">
+    <div className="bc-launcher-pop overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--bc-surface-glass)] text-[var(--foreground)] shadow-[var(--bc-glass-shadow)] backdrop-blur-2xl">
       {/* Search Row */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
         <div className="flex min-w-[160px] flex-1 items-center gap-2.5">
@@ -83,8 +83,8 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
               aria-pressed={typeFilter === t}
               className={`rounded-[6px] px-2 py-1 font-mono text-[10.5px] transition-colors duration-150 cursor-pointer ${
                 typeFilter === t
-                  ? "bg-[var(--rc-surface-active)] text-[var(--foreground)]"
-                  : "text-[var(--muted-foreground)] hover:bg-[var(--rc-surface-hover)] hover:text-[var(--foreground)]"
+                  ? "bg-[var(--bc-surface-active)] text-[var(--foreground)]"
+                  : "text-[var(--muted-foreground)] hover:bg-[var(--bc-surface-hover)] hover:text-[var(--foreground)]"
               }`}
             >
               {t}
@@ -118,8 +118,8 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
                   onClick={() => setSelectedId(entry.id)}
                   className={`flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-left transition-colors duration-150 cursor-pointer ${
                     selected
-                      ? "bg-[var(--rc-surface-active)] text-[var(--foreground)]"
-                      : "text-[var(--muted-foreground)] hover:bg-[var(--rc-surface-hover)] hover:text-[var(--foreground)]"
+                      ? "bg-[var(--bc-surface-active)] text-[var(--foreground)]"
+                      : "text-[var(--muted-foreground)] hover:bg-[var(--bc-surface-hover)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
@@ -156,7 +156,7 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
           )}
         </div>
 
-        <div className="flex flex-col justify-between bg-[var(--rc-panel-inset)] p-4">
+        <div className="flex flex-col justify-between bg-[var(--bc-panel-inset)] p-4">
           {active ? (
             <>
               <div className="flex flex-1 items-center justify-center py-3">
@@ -166,7 +166,7 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
                     style={{ backgroundColor: active.swatchHex }}
                   />
                 ) : (
-                  <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4 text-center shadow-[var(--rc-specular)]">
+                  <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4 text-center shadow-[var(--bc-specular)]">
                     <div className="text-sm font-medium text-[var(--foreground)]">{active.title}</div>
                     <div className="mt-1 text-xs text-[var(--muted-foreground)]">
                       {active.subtitle}
@@ -195,7 +195,7 @@ export function GlassLauncher({ entries }: { entries: LauncherEntry[] }) {
       </div>
 
       {/* Footer Action Bar */}
-      <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--rc-footer-bg)] px-4 py-2 text-[11px] text-[var(--muted-foreground)]">
+      <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--bc-footer-bg)] px-4 py-2 text-[11px] text-[var(--muted-foreground)]">
         <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
           Beacon Glass Launcher
         </span>

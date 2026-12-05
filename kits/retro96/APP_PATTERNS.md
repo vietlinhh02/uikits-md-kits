@@ -55,7 +55,7 @@ Grouped strictly by target screen with explicit session-persistence disclosure, 
 ## 6. Technical Docs & Pack Reference (`Docs`)
 
 - Quickstart CLI install strip (`npx uikits-md add retro96 --platform all --out .`) with real copy-to-clipboard state (`Copied` for `1.8s`, graceful error fallback when clipboard is restricted).
-- Palette & contrast verification strip, 7-template inventory, and direct `<Link target="_top">` references back to `/kits/retro96#install-pack` and `/kits/retro96#skill-files`.
+- Palette & contrast verification strip, 7-template inventory, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ---
 

@@ -47,7 +47,7 @@ export const DEFAULT_PACKSHOT_PIECES: PackshotPiece[] = [
       { id: "chalk", label: "Chalk Felt", swatchVar: "var(--at-swatch-chalk)" },
     ],
     silhouetteKind: "coat",
-    imageSrc: "/media/atelier-hero-coat.webp",
+    imageSrc: "/images/hero-coat.webp",
     imageAlt: "Double-Faced Wool Overcoat staged in pale travertine gallery light",
   },
   {
@@ -95,7 +95,7 @@ export const DEFAULT_PACKSHOT_PIECES: PackshotPiece[] = [
       { id: "slate", label: "Architectural Slate", swatchVar: "var(--at-swatch-slate)" },
     ],
     silhouetteKind: "dress",
-    imageSrc: "/media/atelier-hero-coat.webp",
+    imageSrc: "/images/hero-coat.webp",
     imageAlt: "Tailored obsidian evening silhouette on warm limestone plinth",
   },
   {

@@ -48,7 +48,7 @@ npm install @phosphor-icons/react
 | `meta.json` | Registry metadata, palette summary, motion profiles, and file manifest |
 | `templates/EvShowcaseShell.tsx` | Sticky `0px` nocturnal showroom chrome, command trigger, theme toggle, and footer |
 | `templates/RangeChargingConfigurator.tsx` | Live Trim/Wheel/Paint configurator recalculating WLTP range, 0–100s, kW & price |
-| `templates/AuroraStageHero.tsx` | Locked `16:9` studio EV stage embedding `/media/aurora-hero-ev.webp` with contrast scrim |
+| `templates/AuroraStageHero.tsx` | Locked `16:9` studio EV stage embedding `/images/hero-ev.webp` with contrast scrim |
 | `templates/CommandPalette.tsx` | Global `⌘K` showroom navigation dialog with nested Escape |
 | `templates/StatusBadge.tsx` | Fast-charge hub & allocation status badges (`0px` sharp) |
 | `templates/ScrollReveal.tsx` | Mount-safe progressive scroll reveal with reduced-motion and no-JS safety |

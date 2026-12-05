@@ -29,7 +29,7 @@ Every screen in a **Pipeline — Automation Studio** application shares one cohe
   - **Theme Polarity**: Switch between Warm Ivory Light and Warm Obsidian Dark mode immediately.
 
 ## §6. Docs / Help — Webhook Reference & Quickstart
-- **Two-Column Reference**: Quickstart install snippets (`npx uikits-md@latest add pipeline`, `npx shadcn@latest add https://uikits.tech/r/pipeline.json`), signed webhook HMAC header verification snippet, copy buttons with explicit error fallback if `navigator.clipboard` fails, token swatch preview, and direct links back to `/kits/pipeline#install-pack` and `/kits/pipeline#skill-files` (`target="_top"`).
+- **Two-Column Reference**: Quickstart install snippets (`npx uikits-md@latest add pipeline`, `npx shadcn@latest add https://uikits.tech/r/pipeline.json`), signed webhook HMAC header verification snippet, copy buttons with explicit error fallback if `navigator.clipboard` fails, token swatch preview, and standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ## §7. Pricing — Task Volume Tiers
 - **Billing Toggle**: Monthly / Annual (`Save 20%`) segmented switch updating all prices live (`.toLocaleString("en-US")`, `tabular-nums`).

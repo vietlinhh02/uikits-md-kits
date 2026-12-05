@@ -53,7 +53,7 @@ All 11 screens share one coherent workflow: a product designer inspects and tune
 
 - **CLI Quickstart**: Copyable `npx uikits-md add vectorlab` and `npx uikits-md check vectorlab --dir .` blocks with clipboard success AND explicit fallback error notice if clipboard permissions fail.
 - **Interactive Swatch List**: Single hairline-divided palette list showing Light/Dark hex values, WCAG contrast ratios, and click-to-copy feedback.
-- **Direct Pack Links**: External/top-frame links (`target="_top"`) back to `/kits/vectorlab#install-pack` and `/kits/vectorlab#skill-files`.
+- **Direct Pack Links**: Standard internal documentation links (`/docs/tokens`, `/docs/components`) using in-app navigation.
 
 ---
 
